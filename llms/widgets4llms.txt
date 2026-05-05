@@ -1,0 +1,258 @@
+Widgets padrão do projeto (fonte operacional para IA)
+
+Escopo:
+- Descrever quais widgets padrão existem em `lib/core/widgets`.
+- Mostrar como usar cada um e suas variações públicas.
+- Servir de catálogo obrigatório para uso de IA.
+
+Regra de manutenção (obrigatória):
+- Sempre que um novo widget (ou grupo de widgets) for criado em `lib/core/widgets`, este arquivo DEVE ser atualizado no mesmo PR/alteração.
+- Se não atualizar este arquivo, a alteração de widget está incompleta.
+
+Regra de nomenclatura:
+- Todo widget em `core/widgets` deve seguir o padrão `AbelyNomeDoWidget`
+- Exemplos: `AbelyDialog`, `AbelyButton`, `AbelyField`, `AbelySelector`
+- A primeira letra após "Abely" deve ser maiúscula (PascalCase)
+
+Widgets padrão de estrutura (scaffold):
+- Widgets que compõem a estrutura base de telas (appbar, container, title, loading)
+- Devem ficar em `core/widgets/scaffold/`
+- Exemplos: `AbelyAppBar`, `AbelyContainer`, `AbelyTitle`, `AbelyLoading`
+
+---
+
+## INSTRUÇÕES PARA CRIAÇÃO DE WIDGETS
+
+Quando criar widgets em `lib/core/widgets`:
+
+1. Nomenclatura obrigatória: `AbelyNomeDoWidget` (PascalCase após "Abely")
+
+2. Organização por pastas:
+   - `scaffold/` - estrutura base (appbar, container, loading, etc)
+   - `buttons/` - botões e ações
+   - `inputs/` - campos de entrada e formulários
+   - `dialogs/` - dialogs, sheets e snackbars
+   - `cards/` - cards e containers de conteúdo
+   - `lists/` - listas e tiles
+   - `navigation/` - navegação (bottom nav, drawer, tabs)
+   - `media/` - imagens e avatares
+   - `spacing/` - espaçamentos e divisores
+   - Outras pastas conforme necessário
+
+3. Estrutura de documentação (quando criar widget):
+   - Arquivo base
+   - Descrição breve e direta
+   - Parâmetros (obrigatórios e opcionais)
+   - Variações (factories, se houver)
+   - Métodos estáticos (se houver)
+   - Exemplo de uso básico
+
+4. Regra de simplicidade:
+   - Antes de criar, perguntar: versão simples ou com factories?
+   - Versão simples = apenas parâmetros essenciais
+   - Factories apenas se houver variações REAIS e NECESSÁRIAS
+   - Widgets de features específicas devem ser ainda mais simples
+
+5. Manutenção:
+   - Sempre atualizar este arquivo quando criar novo widget em `core/widgets`
+   - Manter consistência visual e de comportamento
+   - Preferir API pública do arquivo base
+   - Verificar se widget equivalente já existe antes de criar novo
+
+---
+
+-> Regra de simplicidade para widgets novos:
+
+Antes de criar um widget novo:
+1. PERGUNTAR ao usuário: "Devo criar com factories/customizações ou versão simples?"
+2. Versão simples = apenas parâmetros essenciais (sem factories, sem customização excessiva)
+3. Só adicionar factories se houver variações REAIS e NECESSÁRIAS
+4. Widget específico de feature (não core) deve ser ainda mais simples
+
+Checklist de simplicidade:
+- Precisa de factory? Se sim, quantas variações reais existem?
+- Todos os parâmetros são essenciais ou são "nice to have"?
+- Está criando em core/widgets ou em feature? Feature = mais simples ainda.
+
+---
+
+-> Observações importantes:
+- Preferir sempre a API pública do arquivo base do grupo.
+- Se o grupo possui variações, usar apenas as factories/helpers públicos.
+- Não instanciar classes internas de `*_types` direto fora do grupo, exceto quando o próprio arquivo base exigir composição interna.
+- Antes de criar widget novo, verificar se já existe equivalente no catálogo acima.
+
+---
+
+## HELPERS RELACIONADOS
+
+### SnackbarService
+**Arquivo:** `lib/core/helpers/snackbar_service.dart`
+**Descrição:** Serviço centralizado para exibição de snackbars
+
+**Métodos:**
+- `SnackbarService.success(String message, {Duration? duration})`
+- `SnackbarService.error(String message, {Duration? duration})`
+- `SnackbarService.info(String message, {Duration? duration})`
+- `SnackbarService.warning(String message, {Duration? duration})`
+
+**Uso:** AbelySnackbar usa este serviço internamente
+
+### Logger
+**Arquivo:** `lib/core/helpers/logger.dart`
+**Descrição:** Serviço de logs padronizado
+
+**Métodos:**
+- `Logger.erro(String message)` - Log de erro
+- `Logger.aviso(String message)` - Log de aviso
+- `Logger.info(String message)` - Log informativo
+
+**Formato:** `[ClassName] action — context`
+
+---
+
+## REGRAS DE DESIGN E INTEGRAÇÃO
+
+### Cores e Tema
+- **NUNCA** usar cores hardcoded (`Colors.red`, `Color(0x...)`)
+- **SEMPRE** usar `Get.theme.colorScheme` para cores principais
+- **SEMPRE** usar `Get.theme.semanticColors` para cores semânticas
+- Cores disponíveis:
+  - Primary: `#1DD3B0` (verde água)
+  - Secondary: `#086375` (azul)
+  - Background: `#EEF7F5` (fundo padrão claro)
+  - Semantic: success (verde), error (vermelho), warning (amarelo), info (azul)
+
+### Tipografia
+- **SEMPRE** usar `Get.textTheme` para estilos de texto
+- Estilos disponíveis: `bodyLarge`, `bodyMedium`, `titleLarge`, `titleMedium`, etc.
+
+### Espaçamento
+- **APENAS** usar valores: 12px, 6px ou 3px
+- Usar `AbelySpacer` para espaçamento vertical
+- Padding padrão: 12px
+- Margin padrão: 12px
+
+### Bordas
+- **SEMPRE** usar borderRadius de 12px
+- Aplicar em todos os containers, cards, buttons, inputs
+
+### Interação
+- **NUNCA** usar `InkWell`
+- **SEMPRE** usar `GestureDetector` para interações de toque
+- Manter feedback visual com Container e decoration
+
+---
+
+## DEPENDÊNCIAS
+
+Packages utilizados pelos widgets:
+
+```yaml
+dependencies:
+  get: ^4.6.6                      # State management e navegação
+  font_awesome_flutter: latest     # Ícones
+  mask_text_input_formatter: latest # Máscaras de input
+  wolt_modal_sheet: latest         # Bottom sheets multi-página
+```
+
+---
+
+## IMPORTAÇÃO
+
+Todos os widgets são importados diretamente de seus arquivos:
+
+```dart
+// Scaffold
+import 'package:abely/core/widgets/scaffold/appbar_widget.dart';
+import 'package:abely/core/widgets/scaffold/container_widget.dart';
+
+// Buttons
+import 'package:abely/core/widgets/buttons/button_widget.dart';
+
+// Inputs
+import 'package:abely/core/widgets/inputs/textfield_widget.dart';
+
+// Dialogs
+import 'package:abely/core/widgets/dialogs/dialog_widget.dart';
+
+// Cards
+import 'package:abely/core/widgets/cards/card_widget.dart';
+
+// Lists
+import 'package:abely/core/widgets/lists/listtile_widget.dart';
+
+// Navigation
+import 'package:abely/core/widgets/navigation/bottomnav_widget.dart';
+
+// Media
+import 'package:abely/core/widgets/media/avatar_widget.dart';
+
+// Outros
+import 'package:abely/core/widgets/badge_widget.dart';
+import 'package:abely/core/widgets/rating_widget.dart';
+
+// Helpers
+import 'package:abely/core/helpers/snackbar_service.dart';
+import 'package:abely/core/helpers/logger.dart';
+```
+
+---
+
+## RESUMO POR CATEGORIA
+
+| Categoria | Quantidade | Localização |
+|-----------|------------|-------------|
+| Scaffold | 8 | `lib/core/widgets/scaffold/` |
+| Buttons | 3 | `lib/core/widgets/buttons/` |
+| Inputs | 9 | `lib/core/widgets/inputs/` |
+| Dialogs | 3 | `lib/core/widgets/dialogs/` |
+| Cards | 9 | `lib/core/widgets/cards/` |
+| Lists | 2 | `lib/core/widgets/lists/` |
+| Navigation | 5 | `lib/core/widgets/navigation/` |
+| Media | 3 | `lib/core/widgets/media/` |
+| Outros | 2 | `lib/core/widgets/` (raiz) |
+| **TOTAL** | **50** | |
+
+---
+
+## CHECKLIST DE MANUTENÇÃO
+
+Ao adicionar novo widget em `core/widgets`:
+
+- [ ] Seguir nomenclatura `AbelyNomeDoWidget`
+- [ ] Usar tema centralizado (nunca hardcode cores)
+- [ ] Aplicar borderRadius 12px
+- [ ] Usar espaçamento 12/6/3
+- [ ] Documentar com `///` e exemplo
+- [ ] Atualizar este arquivo `widgets.md`
+- [ ] Atualizar `lib/core/widgets/z_llms.txt`
+- [ ] Verificar se widget equivalente já existe
+
+---
+
+## OBSERVAÇÕES FINAIS
+
+### Preferências de Uso
+- Preferir sempre a API pública do arquivo base do grupo
+- Se o grupo possui variações, usar apenas as factories/helpers públicos
+- Não instanciar classes internas de `*_types` direto fora do grupo
+- Antes de criar widget novo, verificar se já existe equivalente neste catálogo
+
+### Regra de Simplicidade
+Antes de criar um widget novo:
+1. PERGUNTAR ao usuário: "Devo criar com factories/customizações ou versão simples?"
+2. Versão simples = apenas parâmetros essenciais (sem factories, sem customização excessiva)
+3. Só adicionar factories se houver variações REAIS e NECESSÁRIAS
+4. Widget específico de feature (não core) deve ser ainda mais simples
+
+### Checklist de Simplicidade
+- Precisa de factory? Se sim, quantas variações reais existem?
+- Todos os parâmetros são essenciais ou são "nice to have"?
+- Está criando em core/widgets ou em feature? Feature = mais simples ainda.
+
+---
+
+**Última atualização:** 28/03/2026
+**Total de componentes documentados:** 50
+**Status:** Completo ✓

@@ -1,0 +1,431 @@
+Nossa arquitetura é baseada em módulos e dividida em `features`:
+
+- `core_features`: funcionalidades principais (prioridade máxima).
+- `inner_features`: funcionalidades internas ao core (prioridade máxima).
+- `border_features`: funcionalidades externas ao core (prioridade média/baixa).
+
+Objetivo geral: código limpo, previsível e fácil de manter.
+
+---
+
+Regras obrigatórias globais
+
+1) Validação de formulário
+- Toda validação de negócio deve acontecer apenas no `on_submit`.
+- Em `on_changed` só pode:
+  - aplicar máscara/formatter;
+  - atualizar UI auxiliar não-bloqueante;
+  - disparar autocomplete/preenchimento opcional.
+- Não mostrar erro de validação de negócio a cada digitação.
+
+2) Streams
+- Nenhuma feature deve usar `stream` sem necessidade real.
+- Padrão: preferir leitura pontual (`Future`) + atualização explícita.
+- Só usar stream quando a funcionalidade exigir tempo real de verdade.
+- Se usar stream, justificar no código e garantir descarte/cleanup no ciclo de vida.
+
+3) Nomenclatura (padrão snake_case com exceções)
+
+Regra geral: português para negócio, inglês para termos técnicos universais.
+
+a) Arquivos e pastas
+- Padrão: `nome_sufixo.dart` (minúsculo, máximo um `_`)
+- Sufixo indica função técnica: `_controller`, `_view`, `_model`, `_repository`
+- Quando precisar de 2 palavras no nome, juntar sem `_` antes do sufixo
+- Exemplos corretos:
+  - `usuario_model.dart`
+  - `editarperfil_controller.dart` (2 palavras juntas)
+  - `auth_service.dart` (termo técnico em inglês aceitável)
+- Exemplos incorretos:
+  - `editar_perfil_controller.dart` (mais de um `_`)
+  - `cadastro_usuario_final.dart` (mais de um `_`)
+
+b) Variáveis e atributos
+- Padrão: `nome_variavel` (snake_case, máximo um `_`)
+- Português para dados de negócio: `preco_total`, `nome_cliente`, `data_nascimento`
+- Inglês para termos técnicos universais, exemplos:
+  - Estados: `is_loading`, `has_error`, `has_data`
+  - Índices: `current_index`, `item_list`, `total_count`
+  - IDs: `user_id`, `token_key`
+  - Controles: `text_controller`, `input_value`, `is_selected`
+  - Config: `api_url`, `debug_mode`
+- Exemplos incorretos:
+  - `valor_total_pedido` (mais de um `_`) → usar `total_pedido`
+  - `carregando_agora` (tradução desnecessária) → usar `is_loading`
+  - `indice_do_item` (tradução técnica) → usar `current_index`
+
+c) Métodos e funções
+- Padrão: `acaoMetodo()` (camelCase, sem underscores)
+- Português para ações de negócio
+- Exemplos corretos:
+  - `calcularTotal()`
+  - `salvarCadastro()`
+  - `validarCpf()`
+  - `atualizarEstoque()`
+- Exemplos incorretos:
+  - `calcular_total()` (snake_case não permitido)
+  - `Salvar()` (começando com maiúscula)
+
+d) Classes e tipos
+- Padrão: `NomeClasse` (PascalCase, sem underscores)
+- Exemplos corretos:
+  - `ClienteModel`
+  - `VendaController`
+  - `ExtratoBancario`
+- Exemplos incorretos:
+  - `Cliente_Model` (contém underscore)
+  - `clienteModel` (começa com minúscula)
+
+Guia rápido: "É regra da empresa ou ferramenta da computação?"
+- Regra da empresa → português: `valor_frete`, `tipo_assinatura`
+- Ferramenta da computação → inglês: `is_active`, `current_page`, `error_message`
+
+4) Fluxo de formulário sem rascunho
+- Nenhum fluxo de `add/edit` deve usar "rascunhos".
+- Regra funcional: abriu -> preencheu -> salvou.
+- Ao fechar/cancelar, descarta estado em memória.
+- Não persistir progresso parcial local/remoto.
+
+5) Inferência de tipo obrigatória em declarações
+- Não declarar tipo explícito em variáveis e atributos da implementação.
+- Padrão obrigatório: usar inferência com `final`, `var` e `const` sempre que declarar.
+- Exemplos corretos:
+  - `final _repository = CalculatorRepository();`
+  - `final controller = Get.find<NomeController>();`
+- Exemplo proibido:
+  - `final CalculatorRepository _repository = CalculatorRepository();`
+
+6) Padronização obrigatória de formatadores, money, snackbar e validação
+- Máscaras e formatadores de texto de formulário devem ser centralizados em `lib/core/helpers/default_formatters.dart` e implementados com `MaskTextInputFormatter`.
+- É proibido criar máscara/formatter diretamente em feature sem antes adicionar e reutilizar pelo `DefaultFormatters`.
+- Todo valor monetário (input, parse e exibição) deve usar somente `MoneyFormatter` em `lib/core/helpers/money_formatter.dart`.
+- É proibido criar formatação monetária paralela com `NumberFormat` ou parse manual fora de `MoneyFormatter`.
+- Toda snackbar do app deve passar por `SnackbarService` em `lib/core/helpers/snackbar_service.dart`.
+- É proibido usar `Get.snackbar`, `ScaffoldMessenger` direto ou `SnackBar` manual fora do `SnackbarService`.
+- Toda validação reutilizável/genérica deve passar por `ValidationsHelper` em `lib/core/helpers/validations_helper.dart`.
+- É proibido duplicar validações genéricas em view/controller; quando faltar regra, criar no `ValidationsHelper` e reutilizar.
+
+7) Número de arquivos em pastas
+- Evitar pastas com apenas 1 ou 2 arquivos.
+OBS: Avaliar sempre o contexto para decidir se é uma boa decisão.
+
+8) Variáveis de ambiente (.env)
+- Todas as configurações sensíveis e variáveis de ambiente devem estar no arquivo `.env` na raiz do projeto.
+- Nunca hardcodar chaves de API, URLs de produção, tokens ou credenciais no código.
+- Usar o package `flutter_dotenv` para carregar variáveis.
+- Estrutura do `.env`:
+  ```
+  BACKEND_API_KEY=sua_chave_aqui
+  API_BASE_URL=https://api.exemplo.com
+  ```
+- Acessar variáveis via `dotenv.env['NOME_VARIAVEL']`.
+- O arquivo `.env` deve estar no `.gitignore` (nunca commitar).
+- Criar `.env.example` com as chaves (sem valores) para documentação.
+- Carregar o `.env` no `main.dart` antes de iniciar o app:
+  ```dart
+  await dotenv.load(fileName: ".env");
+  ```
+
+---
+
+Organização da feature (por complexidade)
+
+1) Feature simples (exemplo real: `publicidade`)
+
+Quando usar:
+- 1 fluxo pequeno.
+- 1 widget principal.
+- Pouca regra de negócio.
+
+Estrutura:
+`lib/features/inner_features/publicidade/`
+- `publicidade_widget.dart`
+- `publicidade_controller.dart`
+- `publicidade_model.dart`
+
+Regra:
+- Sem subpastas por padrão.
+- Só criar pasta nova quando houver ganho real de organização.
+
+2) Feature média com formulário/estado maior (exemplo real: `perfil`)
+
+Quando usar:
+- Formulário grande.
+- Estado reativo local da tela.
+- Possibilidade de subwidgets específicos.
+
+Estrutura:
+`lib/features/inner_features/perfil/`
+- `perfil_view.dart`
+- `perfil_controller.dart`
+- `perfil_repository.dart`
+- `perfil_model.dart`
+- `widgets/`
+  - `avatar_widget.dart` (ou outros widgets específicos da feature)
+
+Regra:
+- Se o arquivo de view crescer demais, quebrar em subwidgets e mover para `widgets/`.
+- `widgets/` só para coisas específicas da feature (não genéricas do app).
+
+3) Feature complexa com múltiplos fluxos (exemplo real: `auth`)
+
+Quando usar:
+- Mais de uma jornada (login, cadastro, wrapper, etc).
+- Múltiplos controllers/helpers.
+- Regras de erro/validação mais robustas.
+
+Estrutura:
+`lib/features/core_features/auth/`
+- `auth_binding.dart`
+- `authenticate/`
+  - `login/`
+    - `login_view.dart`
+    - `login_controller.dart`
+  - `register/`
+    - `register_view.dart`
+    - `register_controller.dart`
+- `helpers/`
+  - `auth_repository.dart`
+  - `auth_validators.dart`
+  - `auth_errortranslator.dart`
+  - `auth_error_codes.dart`
+  - `testeremails_repository.dart`
+- `wrapper/`
+  - `wrapper_view.dart`
+  - `wrapper_binding.dart`
+  - `helpers/`
+    - `wrapper_controller.dart`
+    - `userstate_repository.dart`
+    - `userstate_helpers.dart`
+
+Regra:
+- Separar por subdomínio/fluxo (`authenticate`, `wrapper`, etc).
+- `helpers/` da feature para utilidades específicas dela.
+
+---
+
+Padrão de nomenclatura de arquivos
+
+- View: `nome_view.dart`
+- Page específica: `nome_page.dart`
+- Controller: `nome_controller.dart`
+- Repository: `nome_repository.dart`
+- Model: `nome_model.dart`
+- Binding: `nome_binding.dart`
+- Helper: `nome_helper.dart` (ou nome explícito do domínio)
+- Widget específico: `nome_widget.dart`
+- Fluxo de adição/edição/deleção com controller único: `edit<nomefluxo>_controller.dart`
+  - Ex.: `editatendimento_controller.dart`, `edittipojoia_controller.dart`
+
+Observação:
+- Quando houver várias telas internas de um mesmo widget/fluxo, usar `pages/`.
+- Se a tela principal for a principal da feature, pode ficar na raiz da feature.
+
+---
+
+Responsabilidades por camada
+
+Views
+- Renderizar UI.
+- Disparar ações do controller.
+- Não acessar Backend/API diretamente.
+- Não conter regra de negócio pesada.
+- Não conter regra final de validação (somente `on_submit` no controller).
+- **Dialogs, sheets, snackbars e widgets de UI devem ser implementados/chamados na view, nunca no controller.**
+- Controller só retorna dados/estados; a view decide como apresentar (dialog, sheet, snackbar, navegação etc).
+- **Nunca instanciar controller dentro do `build()`.**
+- **Seguir inferência de tipo também para controller:** `final controller = Get.find<NomeController>();` ou `final controller = Get.put(NomeController());` (não usar `final NomeController controller = ...`).
+- **Nenhum widget (Stateless/Stateful, subwidget, page ou component) pode receber `controller` por parâmetro/construtor.**
+- **Todo widget deve obter controller via GetX, usando `Get.find<NomeController>()` e `Get.put(...)` apenas no ponto de entrada do fluxo.**
+- Em fluxo `edit<nomefluxo>`, view/sheet/dialog de formulário deve executar apenas adicionar/editar.
+- Deleção em UI deve ser feita pelo dialog padrão de delete (`AbelyDialog.delete`) chamando o método de deletar do controller.
+
+Controllers (base no `perfil` e `auth`)
+- Orquestrar estado de tela (`Rx`, `TextEditingController`, loading etc).
+- Coordenar fluxo de tela e submissão.
+- Validar no `on_submit`.
+- Montar objeto final para salvar.
+- Conter métodos privados para manter métodos públicos limpos.
+- Fazer `dispose` de controllers/focus nodes no `onClose`.
+- Não manter estado de rascunho entre sessões da tela.
+- Não armazenar TODAS AS INFORMAÇÕES de uma feature, exemplo:
+
+Regra obrigatória:
+- controller é por tela/fluxo (não por “feature inteira”)
+- Controller não é “dono da feature”. Controller é dono de um fluxo/tela.
+- Uma feature pode ter vários controllers.
+- Controllers diferentes podem (e devem) compartilhar o mesmo repository/model, quando fizer sentido.
+- Um controller não deve orquestrar UI/estado de outra tela “só porque é a mesma feature”.
+- Em fluxo de adição/edição/deleção com controller único, usar o padrão `edit<nomefluxo>_controller`.
+- Esse controller deve concentrar as ações de `adicionar`, `editar` e `deletar` da mesma entidade/fluxo.
+O que é proibido (exemplo)
+- Um perfil_controller controlar elementos específicos mesmo que sejam dele (ex.: "avatar na home") só porque o avatar vem do perfil.
+- Um controller virar "central de dados" e "central de ações" de tudo da feature (tela A, tela B, componente X, componente Y).
+- Um único controller crescer para cobrir múltiplos fluxos grandes (ex.: editar perfil + adicionar item + lista + detalhes).
+- Controller exibir `Get.dialog()`, `Get.bottomSheet()`, `Get.snackbar()` ou qualquer componente de UI. Use callbacks/estados e deixe a view apresentar.
+
+Repositories (base no `perfil` e `auth`)
+- Centralizar integração com Backend/Auth/API externa.
+- Expor métodos focados por ação (carregar, salvar, autenticar, etc).
+- Receber/devolver dados preparados para model/controller.
+- Tratar fallback local quando fizer sentido; caso contrário propagar erro.
+- Controller não deve duplicar regra de acesso a dados.
+- Evitar stream em repository sem necessidade real.
+
+Models (base no `perfil`)
+- Enxutos, imutáveis (`final`) e com construtores simples.
+- Cada parte de domínio separada em classes pequenas (ex.: pessoal/contato/endereço).
+- Ter parse (`from_map`, `from_firestore`) e serialização (`to_firestore`) quando necessário.
+- Conter mapeamentos de estrutura de dados quando isso simplifica repository/controller.
+- Sem dependência de UI, `Get`, `Snackbar`, contexto etc.
+
+Helpers
+- Só criar helper dentro da feature se for específico daquele domínio.
+- Não criar helper local para:
+  - money/formatters genéricos;
+  - validações genéricas;
+  - utilidades visuais/widgets genéricos.
+- Esses casos vão para `core/helpers` ou `core/widgets`.
+
+---
+
+Widgets da feature
+
+Regra principal:
+- Widget genérico/reutilizável no app inteiro -> `core/widgets`.
+- Widget específico da feature -> `features/.../widgets`.
+- Widget de qualquer camada não deve expor nem receber `controller` no construtor.
+- Quando precisar acessar estado/ações do fluxo, usar `Get.find<NomeController>()` no próprio widget.
+
+Estrutura recomendada (detalhes em `lib/core/widgets/z_llms.txt`):
+`widgets/<widget_nome>/`
+- `<widget_nome>.dart` (entrada pública)
+- `pages/` (etapas internas)
+- `components/` (partes reutilizáveis internas)
+- `*_types/` (variações)
+
+Exemplo de sheet com múltiplas páginas:
+- Implementação base do sheet fica no core (`core/widgets/sheets/...`).
+- Feature cria apenas conteúdo/fluxo específico em `widgets/<nome_sheet>/pages/...`.
+
+---
+
+Bindings e ciclo de vida
+
+Ciclo de vida por tipo de controller:
+
+a) Controllers específicos/pontuais (logout, wrapper, dialogs)
+- Padrão: instancia → usa → fecha imediatamente
+- Exemplo: `LogoutController` instancia, mostra dialog, desloga, fecha
+- Exemplo: `WrapperController` instancia, verifica estado, navega, fecha
+- Não manter em memória após uso
+
+b) Controllers principais de feature (home, dashboard)
+- Padrão: instancia no binding → mantém aberto enquanto feature estiver ativa
+- Registrar no binding da feature (ex: `HomeBinding`)
+- Carrega apenas dados resumidos/principais (ex: contagem de clientes)
+- Fecha quando sair da feature
+
+c) Controllers de detalhes/listagem
+- Padrão: instancia ao abrir → usa → fecha ao sair
+- Exemplo: `ListaClientesController` para listagem completa
+- Exemplo: `DetalhesClienteController` para detalhes de um cliente
+- Não registrar no binding principal
+
+Regra de instanciação no build:
+- Declarar variável FORA do build
+- Instanciar (Get.find/Get.put) DENTRO do build
+- Exemplo correto:
+  ```dart
+  class MinhaView extends StatelessWidget {
+    @override
+    Widget build(BuildContext context) {
+      final controller = Get.put(MeuController()); // instancia dentro
+      return Scaffold(...);
+    }
+  }
+  ```
+- Exemplo incorreto:
+  ```dart
+  class MinhaView extends StatelessWidget {
+    final controller = Get.put(MeuController()); // ❌ fora do build
+    @override
+    Widget build(BuildContext context) {
+      return Scaffold(...);
+    }
+  }
+  ```
+
+Regras gerais:
+- Binding só quando há múltiplos controllers que precisam ser instanciados juntos
+- Telas simples (edit, add, details): instanciar controller na entrada da view (dentro do build)
+- Não usar `permanent: true` ou `fenix: true` por padrão
+- Padrão para fluxo com subviews/pages:
+  - 1 controller dono do fluxo registrado no ponto de entrada
+  - Subviews usam apenas `Get.find<NomeController>()`
+  - Não usar `Get.put`/`Get.lazyPut` dentro de subviews do mesmo fluxo
+  - Garantir `Get.delete<NomeController>()` ao fechar fluxo não gerenciado por rota
+
+---
+
+Regras de limpeza e tamanho de arquivo
+
+- Nenhum arquivo deve passar de 500 linhas após `dart format` (limite flexível, não exagerar).
+- Se passou de 500:
+  - View: extrair subwidgets para `widgets/` ou `views/pages/`.
+  - Controller: delegar persistência para repository e mapeamento para model.
+  - Repository: quebrar por responsabilidades.
+- Evitar arquivo "faz tudo".
+- Preferir funções privadas curtas e com nomes claros.
+
+---
+
+Checklist final (obrigatório)
+
+Checklist de nova feature:
+- Está na camada certa (`inner`, `core` ou `border`)?
+- Estrutura está proporcional ao tamanho (simples, média ou complexa)?
+- Nomes estão em português e com `_`?
+- Existe separação clara entre view/controller/repository/model?
+- Só criou `widgets/` e `helpers/` quando necessário?
+
+Checklist de controller:
+- Não acessa banco/API direto (salvo exceções pequenas e justificadas)?
+- Faz `dispose` de tudo no `on_close`?
+- Validação de negócio está só no `on_submit`?
+- Evitou stream desnecessário?
+- Não mantém rascunho?
+- Não exibe dialogs/sheets/snackbars (isso é responsabilidade da view)?
+- Em fluxo com subviews/pages, existe 1 controller do fluxo e subviews usam apenas `Get.find`?
+- Nenhum widget do fluxo recebe `controller` por parâmetro/construtor?
+- Em fluxo CRUD único, nome segue `edit<nomefluxo>_controller` e o controller concentra `adicionar/editar/deletar`?
+
+Checklist de repository:
+- Cada método tem responsabilidade única?
+- Regras de acesso a dados não vazaram para a view?
+- Tratamento de erro/fallback está consistente?
+- Evitou stream sem necessidade real?
+
+Checklist de model:
+- Parse e serialização estão no próprio model?
+- Sem dependência de UI/framework de navegação?
+- Classes pequenas, sem acumular regra de fluxo?
+
+Checklist de widgets:
+- Widget é específico da feature? (se não, mover para `core/widgets`)
+- Arquivo está limpo e com responsabilidades separadas?
+- Seguiu guia de `lib/core/widgets/z_llms.txt`?
+- Evitou receber `controller` por parâmetro e usou `Get.find`/`Get.put` conforme regras?
+- A ação de deletar foi mantida no dialog padrão de delete (`AbelyDialog.delete`)?
+
+Checklist técnico final:
+- Rodar apenas lint/análise dos arquivos Dart alterados.
+- Nunca gerar build só para validar arquitetura/código.
+- Diretrizes visuais/UX ficam no `llms/design-llms.txt` (quando criado).
+- Declarações novas seguem inferência de tipo (sem tipagem explícita em variável/atributo)?
+- Máscaras/formatters de texto estão centralizados no `DefaultFormatters` com `MaskTextInputFormatter`?
+- Valores monetários usam exclusivamente `MoneyFormatter`?
+- Snackbars passam exclusivamente por `SnackbarService`?
+- Validações reutilizáveis passam exclusivamente por `ValidationsHelper`?
+- Nenhuma chave de API, token ou credencial está hardcodada no código?
+- Todas as variáveis sensíveis estão no `.env`?

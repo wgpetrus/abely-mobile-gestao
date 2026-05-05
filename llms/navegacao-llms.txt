@@ -1,0 +1,246 @@
+# Navegação e Rotas
+
+## Contexto
+
+O projeto Abely usa **sistema híbrido de navegação**:
+- **Rotas checkpoint/âncoras principais:** Configuradas em `getPages` do `GetMaterialApp` e navegadas com `Get.toNamed()`, `Get.offNamed()`, `Get.offAllNamed()`
+- **Rotas secundárias/detalhes:** Navegação direta com `Get.to()`, `Get.off()`, `Get.offAll()`
+
+### Por que sistema híbrido?
+
+**Decisão de arquitetura do projeto:**
+
+1. **Rotas checkpoint:** Telas principais do fluxo (wrapper, auth, home) são âncoras que precisam ser acessíveis de qualquer lugar
+2. **Flexibilidade:** Navegação direta para telas secundárias permite passar parâmetros facilmente
+3. **Simplicidade:** Não precisa configurar todas as rotas, apenas as principais
+4. **Deep linking:** Rotas checkpoint facilitam implementação futura de deep linking
+
+### Rotas Checkpoint (configuradas)
+
+São as **telas âncoras principais** do app:
+- `/` - Ponto de entrada (Wrapper/Splash)
+- `/auth` - Autenticação (Login)
+- `/home` - Aplicação principal
+
+**Importante:** Essas rotas DEVEM estar configuradas em `getPages` do `GetMaterialApp`.
+
+## Rotas Definidas
+
+```dart
+class AppRoutes {
+  static const String wrapper = '/';
+  static const String auth = '/auth';
+  static const String home = '/home';
+}
+```
+
+**Configuração no GetMaterialApp:**
+
+```dart
+GetMaterialApp(
+  home: const WrapperView(),
+  getPages: [
+    GetPage(name: AppRoutes.wrapper, page: () => const WrapperView()),
+    GetPage(name: AppRoutes.auth, page: () => const SignInView()),
+    GetPage(name: AppRoutes.home, page: () => const HomeView()),
+  ],
+)
+```
+
+## Regras de Navegação
+
+### 1. Rotas Checkpoint (usar Get.toNamed)
+
+**Para telas âncoras principais (wrapper, auth, home):**
+
+```dart
+// ✅ Correto - navegação para checkpoint
+Get.offNamed(AppRoutes.auth);
+Get.offAllNamed(AppRoutes.home);
+
+// ❌ Errado - não usar navegação direta para checkpoints
+Get.off(() => const SignInView());  // Usar Get.offNamed(AppRoutes.auth)
+```
+
+### 2. Rotas Secundárias (usar navegação direta)
+
+**Para todas as outras telas (detalhes, formulários, etc):**
+
+```dart
+// ✅ Correto - navegação direta
+Get.to(() => const PasswordRecoveryView());
+Get.off(() => const OtpView());
+Get.back();
+
+// ❌ Errado - não criar rota nomeada para tela secundária
+Get.toNamed('/password-recovery');  // Usar navegação direta
+```
+
+### 3. Quando usar cada tipo
+
+**Usar Get.toNamed/offNamed/offAllNamed quando:**
+- Navegar para wrapper, auth ou home
+- Tela é checkpoint/âncora principal do fluxo
+- Precisa garantir que pode acessar de qualquer lugar
+
+**Usar Get.to/off/offAll quando:**
+- Navegar para telas secundárias (detalhes, formulários, etc)
+- Tela de recuperação de senha, OTP, perfil, configurações
+- Qualquer tela que não seja checkpoint principal
+
+### 4. Padrão de Navegação por Tipo
+
+#### Navegação simples (pode voltar)
+```dart
+// Tela secundária
+Get.to(() => const PasswordRecoveryView());
+
+// Checkpoint (não aplicável - checkpoints não permitem voltar)
+```
+
+#### Substituir tela atual (não pode voltar para anterior)
+```dart
+// Tela secundária
+Get.off(() => const OtpView());
+
+// Checkpoint
+Get.offNamed(AppRoutes.auth);
+```
+
+#### Limpar pilha e ir para nova tela (não pode voltar)
+```dart
+// Tela secundária (raro, geralmente usa checkpoint)
+Get.offAll(() => const SomeView());
+
+// Checkpoint
+Get.offAllNamed(AppRoutes.home);
+```
+
+#### Voltar para tela anterior
+```dart
+Get.back();
+```
+
+## Estrutura de Navegação do Projeto
+
+```
+Wrapper (checkpoint - home do GetMaterialApp)
+  ↓ Get.offNamed(AppRoutes.auth)
+Auth/Login (checkpoint)
+  ↓ Get.to() - navegação direta
+PasswordRecovery (secundária - pode voltar)
+  ↓ Get.to() - navegação direta
+OTP (secundária)
+  ↓ Get.offAllNamed(AppRoutes.home)
+Home (checkpoint)
+  ↓ Get.to() - navegação direta
+Detail Pages (secundárias - podem voltar)
+```
+
+**Regra:** Checkpoints sempre usam `Get.*Named()`, secundárias sempre usam navegação direta.
+
+## Checklist de Navegação
+
+Antes de implementar navegação:
+
+- [ ] É tela checkpoint (wrapper, auth, home)? → Usar `Get.toNamed()`, `Get.offNamed()` ou `Get.offAllNamed()`
+- [ ] É tela secundária? → Usar `Get.to()`, `Get.off()` ou `Get.offAll()` com widget direto
+- [ ] A navegação faz sentido no fluxo (pode voltar ou não)?
+- [ ] Se for checkpoint, está usando `AppRoutes.nomeRota`?
+- [ ] Se for secundária, está passando widget com `() => const NomeView()`?
+
+## Exemplos Completos
+
+### Navegação de Checkpoints
+
+```dart
+// ✅ Correto - Wrapper para Auth
+class WrapperController extends GetxController {
+  void navegarParaLogin() {
+    Get.offNamed(AppRoutes.auth);
+  }
+  
+  void navegarParaHome() {
+    Get.offAllNamed(AppRoutes.home);
+  }
+}
+
+// ❌ Errado - não usar navegação direta para checkpoint
+void navegarParaLogin() {
+  Get.off(() => const SignInView());  // Usar Get.offNamed(AppRoutes.auth)
+}
+```
+
+### Navegação de Telas Secundárias
+
+```dart
+// ✅ Correto - Login para Password Recovery (secundária)
+class SignInController extends GetxController {
+  void esqueceuSenha() {
+    Get.to(() => const PasswordRecoveryView());
+  }
+  
+  void irParaOtp() {
+    Get.to(() => const OtpView());
+  }
+}
+
+// ✅ Correto - OTP para Home (checkpoint)
+class OtpController extends GetxController {
+  void verificarCodigo() {
+    // Após verificar OTP, vai para home (checkpoint)
+    Get.offAllNamed(AppRoutes.home);
+  }
+  
+  void voltarParaLogin() {
+    // Volta para login (checkpoint)
+    Get.offNamed(AppRoutes.auth);
+  }
+}
+
+// ❌ Errado - não criar rota nomeada para tela secundária
+void esqueceuSenha() {
+  Get.toNamed('/password-recovery');  // Usar navegação direta
+}
+```
+
+## Observações Importantes
+
+1. **Wrapper Controller:** Deve usar `Get.offNamed(AppRoutes.auth)` ou `Get.offAllNamed(AppRoutes.home)`
+2. **Detail Pages:** Sempre usar `Get.to()` com navegação direta (podem voltar)
+3. **Checkpoints:** Sempre usar `Get.*Named()` com `AppRoutes`
+4. **Imports circulares:** Evitar importando views diretamente nas views (usar closures inline)
+5. **Adicionar novos checkpoints:** Apenas se for tela âncora principal do app (raro)
+
+## Quando Adicionar Novo Checkpoint
+
+Adicionar rota checkpoint apenas quando:
+- ✅ Tela é âncora principal do fluxo do app
+- ✅ Precisa ser acessível de qualquer lugar
+- ✅ Será usada para deep linking no futuro
+- ❌ Não adicionar para telas de detalhes, formulários ou fluxos secundários
+
+## Quando Atualizar Este Documento
+
+- Se adicionar/remover checkpoint principal
+- Se houver mudança na estratégia de navegação
+- Se novas regras de navegação forem definidas
+
+## Perguntas Frequentes
+
+**P: Quando usar rota nomeada vs navegação direta?**
+R: Rota nomeada apenas para checkpoints (wrapper, auth, home). Navegação direta para todo o resto.
+
+**P: Posso adicionar mais rotas em AppRoutes?**
+R: Apenas se for checkpoint principal do app. Telas secundárias usam navegação direta.
+
+**P: Como sei se minha tela é checkpoint?**
+R: Se é tela âncora principal (wrapper, auth, home) que precisa ser acessível de qualquer lugar. Caso contrário, é secundária.
+
+**P: E se eu precisar de deep linking?**
+R: Checkpoints já estão preparados. Para telas secundárias, avaliar se devem virar checkpoint ou usar navegação direta com parâmetros.
+
+---
+
+**Última atualização:** 05/05/2026
+**Status:** Sistema híbrido - checkpoints com rotas nomeadas, secundárias com navegação direta

@@ -1,0 +1,42 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
+import 'package:abely_mobile_gestao/app_theme.dart';
+
+import 'wrapper_controller.dart';
+
+/// Tela inicial (splash) que verifica autenticação
+class WrapperView extends StatelessWidget {
+  const WrapperView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final controller = Get.put(WrapperController());
+
+    return Scaffold(
+      backgroundColor: Get.theme.colorScheme.primary,
+      body: Center(
+        child: SvgPicture.asset(
+          'lib/assets/images/abely-logo.svg',
+          width: Get.width * 0.5,
+        ),
+      ),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: 46),
+          child: Container(
+            height: Get.height * 0.075,
+            alignment: Alignment.center,
+            child: Obx(
+              () => controller.isLoading.value
+                  ? const CircularProgressIndicator(
+                      color: AppColors.neutralWhite,
+                    )
+                  : const SizedBox.shrink(),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
