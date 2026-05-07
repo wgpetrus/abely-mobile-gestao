@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Espaçamentos padronizados (escala 12/6/3).
 class AppSpacing {
   static const double xs = 3.0;
   static const double sm = 6.0;
@@ -10,15 +9,14 @@ class AppSpacing {
   static const double xxl = 48.0;
 }
 
-/// Border radius padronizados.
 class AppRadius {
+  static const double none = 0.0;
   static const double small = 4.0;
   static const double medium = 8.0;
   static const double large = 16.0;
   static const double circular = 999.0;
 }
 
-/// Paleta de cores do Figma.
 class AppColors {
   // ========== PRIMARY (Roxo) ==========
   static const Color primary50 = Color(0xFFF3E5FF);
@@ -87,7 +85,7 @@ class AppColors {
   static const Color neutralMuted = Color(0xFF717171); // texto terciário
   static const Color neutralSubdued = Color(0xFFA0A0A0); // texto desabilitado
   static const Color neutralDisabled = Color(0xFFD4D4D4); // texto muito desabilitado
-  static const Color neutralInputBackground = Color(0xFFF5F5F5); // fundo de inputs
+  static const Color neutralInputBackground = Color(0xFFF8F8F8); // fundo de inputs
 
   // ========== BACKGROUND ==========
   static const Color background = Color(0xFFEEF7F5); // fundo padrão claro
@@ -98,7 +96,6 @@ class AppColors {
   static const Color purpleLight = Color(0xFF9F7AEA); // roxo claro para links
 }
 
-/// Tema claro do aplicativo.
 class AppTheme {
   static ThemeData get lightTheme {
     return ThemeData(

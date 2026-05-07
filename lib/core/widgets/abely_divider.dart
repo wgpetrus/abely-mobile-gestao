@@ -2,15 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
 
 /// Divisor com texto no centro
-/// 
-/// Linha horizontal com texto centralizado
-/// 
-/// Exemplo:
-/// ```dart
-/// AbelyDivider(texto: 'Opções alternativas')
-/// ```
 class AbelyDivider extends StatelessWidget {
-  /// Texto a ser exibido no centro
   final String texto;
 
   const AbelyDivider({

@@ -3,14 +3,12 @@ import 'package:get/get.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:icons_plus/icons_plus.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
-import 'package:abely_mobile_gestao/core/widgets/abely_logo.dart';
+import 'package:abely_mobile_gestao/core/widgets/scaffold/abely_appbar.dart';
 import 'package:abely_mobile_gestao/core/widgets/inputs/abely_textfield.dart';
-import 'package:abely_mobile_gestao/core/widgets/inputs/abely_passwordfield.dart';
 import 'package:abely_mobile_gestao/core/widgets/buttons/abely_button.dart';
 import 'package:abely_mobile_gestao/core/widgets/abely_divider.dart';
 import 'package:abely_mobile_gestao/features/core_features/auth/signin/signin_controller.dart';
 
-/// Tela de login da clínica
 class SignInView extends StatelessWidget {
   const SignInView({super.key});
 
@@ -20,34 +18,14 @@ class SignInView extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.neutralWhite,
+      appBar: const AbelyAppBar(),
       body: SafeArea(
-        child: Column(
-          children: [
-            // Header com logo e divisor
-            Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.all(AppSpacing.lg),
-                  child: const Center(
-                    child: AbelyLogo(texto: ' .Clínica'),
-                  ),
-                ),
-                const Divider(
-                  color: AppColors.neutralDisabled,
-                  thickness: 1,
-                  height: 1,
-                ),
-              ],
-            ),
-            
-            // Conteúdo scrollável
-            Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.all(AppSpacing.lg),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    const SizedBox(height: AppSpacing.lg),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(AppSpacing.lg),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const SizedBox(height: AppSpacing.lg),
               
               // Título
               Text(
@@ -101,10 +79,11 @@ class SignInView extends StatelessWidget {
               const SizedBox(height: AppSpacing.lg),
               
               // Campo Senha
-              AbelyPasswordField(
+              AbelyTextField(
                 label: 'Senha',
                 placeholder: 'Sua senha',
                 controller: controller.senha_controller,
+                is_password: true,
               ),
               
               const SizedBox(height: AppSpacing.md),
@@ -158,9 +137,6 @@ class SignInView extends StatelessWidget {
             ],
           ),
         ),
-      ),
-    ],
-  ),
       ),
     );
   }

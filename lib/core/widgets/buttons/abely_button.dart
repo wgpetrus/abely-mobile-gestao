@@ -1,42 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
 
-/// Botão customizado do Abely
-/// 
-/// Botão com variações de estilo (primary, outline)
-/// Suporta ícone opcional
-/// 
-/// Exemplo:
-/// ```dart
-/// AbelyButton.primary(
-///   texto: 'Entrar',
-///   onTap: fazerLogin,
-///   icone: Icons.arrow_forward,
-/// )
-/// 
-/// AbelyButton.outline(
-///   texto: 'Entrar com Google',
-///   onTap: loginGoogle,
-///   icone: Image.asset('assets/google.png'),
-/// )
-/// ```
+/// Botão customizado do Abely com variações de estilo
 class AbelyButton extends StatelessWidget {
-  /// Texto do botão
   final String texto;
-  
-  /// Callback ao tocar
   final VoidCallback? onTap;
-  
-  /// Ícone opcional (Widget para suportar Image ou Icon)
   final Widget? icone;
-  
-  /// Cor de fundo
   final Color backgroundColor;
-  
-  /// Cor do texto
   final Color textColor;
-  
-  /// Cor da borda (opcional)
   final Color? borderColor;
 
   const AbelyButton({
@@ -49,7 +20,6 @@ class AbelyButton extends StatelessWidget {
     this.borderColor,
   });
 
-  /// Botão primário (verde água)
   factory AbelyButton.primary({
     required String texto,
     required VoidCallback? onTap,
@@ -64,7 +34,6 @@ class AbelyButton extends StatelessWidget {
     );
   }
 
-  /// Botão outline (borda verde água)
   factory AbelyButton.outline({
     required String texto,
     required VoidCallback? onTap,
