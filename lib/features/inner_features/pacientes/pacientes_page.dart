@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
 import 'package:abely_mobile_gestao/core/widgets/inputs/abely_textfield.dart';
-import 'package:abely_mobile_gestao/features/inner_features/home/pages/pacientes/pacientes_controller.dart';
+import 'package:abely_mobile_gestao/features/inner_features/pacientes/pacientes_controller.dart';
 
 class PacientesPage extends StatelessWidget {
   const PacientesPage({super.key});

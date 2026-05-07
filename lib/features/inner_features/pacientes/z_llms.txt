@@ -1,0 +1,29 @@
+Feature: Pacientes
+
+Objetivo: Gerenciar cadastro, listagem e perfil de pacientes da clínica.
+
+Fluxos principais:
+- Listagem de pacientes com busca, filtros e ordenação
+- Visualização de perfil completo do paciente
+- Navegação para detalhes e ações (ligar, email)
+
+Estrutura:
+- PacientesController: gerencia listagem, busca e navegação
+- PacientesPage: interface de listagem com cards de pacientes
+- PerfilPacienteController: gerencia visualização e edição de perfil
+- PerfilPacienteView: tela completa de perfil com abas (Dados, Histórico, Pagamentos)
+
+Dependências:
+- MockData para dados temporários
+- SnackbarService para feedback
+- Widgets do core (AbelyTextField, AbelyAvatar, AbelyChip, etc.)
+
+Integração:
+- Registrado no HomeBinding como PacientesController
+- Acessível via aba "Pacientes" na HomeView
+- FloatingActionButton para adicionar paciente aparece apenas na aba Pacientes
+
+Restrições:
+- Dados mockados (sem backend real ainda)
+- Funcionalidades de ação (ligar, email, salvar) em desenvolvimento
+- Abas do perfil com conteúdo placeholder

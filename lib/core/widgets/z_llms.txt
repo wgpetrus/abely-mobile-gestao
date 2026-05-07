@@ -1,0 +1,186 @@
+Widgets padrão do projeto (fonte operacional para IA)
+
+Escopo:
+- Descrever quais widgets padrão existem em `lib/core/widgets`.
+- Mostrar como usar cada um e suas variações públicas.
+- Servir de catálogo obrigatório para uso de IA.
+
+Regra de manutenção (obrigatória):
+- Sempre que um novo widget (ou grupo de widgets) for criado em `lib/core/widgets`, este arquivo DEVE ser atualizado no mesmo PR/alteração.
+- Se não atualizar este arquivo, a alteração de widget está incompleta.
+
+Regra de nomenclatura:
+- Todo widget em `core/widgets` deve seguir o padrão `AbelyNomeDoWidget`
+- Exemplos: `AbelyDialog`, `AbelyButton`, `AbelyField`, `AbelySelector`
+- A primeira letra após "Abely" deve ser maiúscula (PascalCase)
+
+## WIDGETS IMPLEMENTADOS
+
+### Scaffold (estrutura base)
+**Localização:** `lib/core/widgets/scaffold/`
+
+#### AbelyAppBar
+**Arquivo:** `scaffold/abely_appbar.dart`
+**Descrição:** AppBar padrão com suporte para diferentes layouts
+
+**Parâmetros:**
+- `mostrar_voltar` (bool): exibe botão de voltar
+- `ao_voltar` (VoidCallback?): ação do botão voltar
+- `acoes` (List<Widget>?): ações à direita
+- `fundo_escuro` (bool): tema escuro/claro
+- `mostrar_divisor` (bool): linha divisória inferior
+- `texto_logo` (String): texto ao lado do logo
+- `titulo` (String?): título alternativo ao logo
+
+**Uso:**
+```dart
+AbelyAppBar(
+  mostrar_voltar: true,
+  ao_voltar: () => Get.back(),
+  titulo: 'Perfil',
+)
+```
+
+### Buttons (botões e ações)
+**Localização:** `lib/core/widgets/buttons/`
+
+#### AbelyActionButton
+**Arquivo:** `buttons/abely_actionbutton.dart`
+**Descrição:** Botão de ação com ícone e texto
+
+**Parâmetros:**
+- `icone` (IconData): ícone do botão
+- `texto` (String): texto do botão
+- `onTap` (VoidCallback?): ação ao tocar
+- `cor_fundo` (Color): cor de fundo
+- `cor_icone` (Color): cor do ícone
+- `cor_texto` (Color): cor do texto
+
+**Uso:**
+```dart
+AbelyActionButton(
+  icone: FluentIcons.call_24_regular,
+  texto: 'Ligar',
+  onTap: fazerLigacao,
+)
+```
+
+### Media (imagens e avatares)
+**Localização:** `lib/core/widgets/media/`
+
+#### AbelyAvatar
+**Arquivo:** `media/abely_avatar.dart`
+**Descrição:** Avatar circular com iniciais
+
+**Parâmetros:**
+- `iniciais` (String): iniciais a exibir
+- `cor_fundo` (Color): cor de fundo
+- `cor_texto` (Color): cor do texto
+- `tamanho` (double): tamanho do avatar
+
+**Factories:**
+- `AbelyAvatar.pequeno()` - 40px
+- `AbelyAvatar.medio()` - 60px
+- `AbelyAvatar.grande()` - 80px
+
+**Uso:**
+```dart
+AbelyAvatar.grande(
+  iniciais: 'MS',
+  cor_fundo: AppColors.primary,
+)
+```
+
+### Navigation (navegação)
+**Localização:** `lib/core/widgets/navigation/`
+
+#### AbelyTabSelector
+**Arquivo:** `navigation/abely_tabselector.dart`
+**Descrição:** Seletor de abas horizontal com indicador
+
+**Parâmetros:**
+- `abas` (List<String>): lista de nomes das abas
+- `indice_selecionado` (int): índice da aba ativa
+- `ao_selecionar` (Function(int)): callback de seleção
+
+**Uso:**
+```dart
+AbelyTabSelector(
+  abas: ['Dados', 'Histórico', 'Pagamentos'],
+  indice_selecionado: 0,
+  ao_selecionar: (indice) => controller.mudarAba(indice),
+)
+```
+
+### Outros (utilitários)
+**Localização:** `lib/core/widgets/` (raiz)
+
+#### AbelyChip
+**Arquivo:** `abely_chip.dart`
+**Descrição:** Chip para exibir tags ou convênios
+
+**Parâmetros:**
+- `texto` (String): texto do chip
+- `cor_fundo` (Color): cor de fundo
+- `cor_texto` (Color): cor do texto
+
+**Uso:**
+```dart
+AbelyChip(
+  texto: 'Unimed',
+  cor_fundo: AppColors.primary50,
+  cor_texto: AppColors.primary,
+)
+```
+
+## REGRAS DE DESIGN E INTEGRAÇÃO
+
+### Cores e Tema
+- **NUNCA** usar cores hardcoded (`Colors.red`, `Color(0x...)`)
+- **SEMPRE** usar `AppColors` para cores principais
+- **SEMPRE** usar `Get.textTheme` para estilos de texto
+
+### Espaçamento
+- **SEMPRE** usar `AppSpacing` (xs/sm/md/lg/xl/xxl)
+- **SEMPRE** usar `AppRadius` (small/medium/large/circular)
+
+### Ícones
+- **SEMPRE** usar `fluentui_system_icons` como padrão
+- Usar `icons_plus` apenas quando Fluent não atender
+
+### Interação
+- **NUNCA** usar `InkWell`
+- **SEMPRE** usar `GestureDetector` para interações
+
+## IMPORTAÇÃO
+
+```dart
+// Scaffold
+import 'package:abely_mobile_gestao/core/widgets/scaffold/abely_appbar.dart';
+
+// Buttons
+import 'package:abely_mobile_gestao/core/widgets/buttons/abely_actionbutton.dart';
+
+// Media
+import 'package:abely_mobile_gestao/core/widgets/media/abely_avatar.dart';
+
+// Navigation
+import 'package:abely_mobile_gestao/core/widgets/navigation/abely_tabselector.dart';
+
+// Outros
+import 'package:abely_mobile_gestao/core/widgets/abely_chip.dart';
+```
+
+## RESUMO ATUAL
+
+| Categoria | Quantidade | Localização |
+|-----------|------------|-------------|
+| Scaffold | 1 | `lib/core/widgets/scaffold/` |
+| Buttons | 1 | `lib/core/widgets/buttons/` |
+| Media | 1 | `lib/core/widgets/media/` |
+| Navigation | 1 | `lib/core/widgets/navigation/` |
+| Outros | 1 | `lib/core/widgets/` (raiz) |
+| **TOTAL** | **5** | |
+
+**Última atualização:** Hoje
+**Status:** Em desenvolvimento ativo

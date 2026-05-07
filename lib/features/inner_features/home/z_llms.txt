@@ -1,0 +1,44 @@
+Feature: Home (Dashboard Principal)
+
+Objetivo: Gerenciar navegação principal do app com múltiplas abas (Dashboard, Agenda, Pacientes, Profissionais, Configurações).
+
+Fluxos principais:
+- Navegação entre abas via bottom navigation
+- Exibição de conteúdo específico por aba
+- FloatingActionButton contextual (aparece apenas na aba Pacientes)
+
+Estrutura:
+- HomeController: gerencia índice da aba ativa e navegação
+- HomeView: tela principal com IndexedStack e bottom navigation
+- HomeBinding: registra HomeController e PacientesController
+- HomeAppBar: appbar customizada com fundo escuro
+- widgets/: componentes específicos da feature
+
+Controllers:
+- HomeController: orquestra navegação entre abas, gerencia estado de índice
+- PacientesController: gerencia listagem de pacientes (registrado no binding)
+
+Dependências:
+- HomeBinding para registrar controllers
+- PacientesController (registrado no binding)
+- Widgets do core (AbelyAppBar, etc.)
+- Ícones do fluentui_system_icons
+
+Fluxo de navegação:
+Home (checkpoint)
+  ↓ (aba Pacientes)
+PacientesPage (dentro de Home)
+  ↓ (clica em paciente)
+PerfilPacienteView (secundária)
+
+Integração:
+- HomeView é checkpoint do app
+- Registrado no HomeBinding com PacientesController
+- Bottom navigation com 5 abas
+- FloatingActionButton para adicionar paciente (aba Pacientes)
+- HomeAppBar customizada com logo, notificações e perfil
+
+Restrições:
+- Dados mockados
+- Abas de Dashboard, Agenda, Profissionais e Configurações com placeholder
+- Apenas aba Pacientes com conteúdo real

@@ -5,8 +5,8 @@ import 'package:abely_mobile_gestao/app_theme.dart';
 import 'package:abely_mobile_gestao/features/inner_features/home/home_controller.dart';
 import 'package:abely_mobile_gestao/features/inner_features/home/home_binding.dart';
 import 'package:abely_mobile_gestao/features/inner_features/home/widgets/home_appbar.dart';
-import 'package:abely_mobile_gestao/features/inner_features/home/pages/pacientes/pacientes_page.dart';
-import 'package:abely_mobile_gestao/features/inner_features/home/pages/pacientes/pacientes_controller.dart';
+import 'package:abely_mobile_gestao/features/inner_features/pacientes/pacientes_page.dart';
+import 'package:abely_mobile_gestao/features/inner_features/pacientes/pacientes_controller.dart';
 
 class HomeView extends StatelessWidget {
   const HomeView({super.key});

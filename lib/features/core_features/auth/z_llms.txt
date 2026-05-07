@@ -1,0 +1,54 @@
+Feature: Auth (Autenticação)
+
+Objetivo: Gerenciar fluxo completo de autenticação, incluindo login, recuperação de senha e verificação OTP.
+
+Fluxos principais:
+1. Wrapper: Verifica estado de autenticação e redireciona para login ou home
+2. SignIn: Tela de login com email/senha
+3. PasswordRecovery: Fluxo de recuperação de senha
+4. OTP: Verificação de código OTP (usado em recuperação de senha)
+
+Estrutura:
+- wrapper/
+  - WrapperController: verifica autenticação e redireciona
+  - WrapperView: tela de splash/verificação
+- signin/
+  - SignInController: gerencia login e validação
+  - SignInView: interface de login
+- passwordrecovery/
+  - PasswordRecoveryController: gerencia recuperação de senha
+  - PasswordRecoveryView: interface de recuperação
+- otp/
+  - OtpController: gerencia verificação de OTP
+  - OtpView: interface de entrada de código OTP
+
+Controllers:
+- WrapperController: checkpoint do app, verifica se usuário está autenticado
+- SignInController: valida credenciais, faz login
+- PasswordRecoveryController: inicia fluxo de recuperação
+- OtpController: valida código OTP e completa recuperação
+
+Dependências:
+- SnackbarService para feedback
+- Navegação via Get.to/Get.off/Get.offAll
+
+Fluxo de navegação:
+Wrapper (checkpoint)
+  ↓ (não autenticado)
+SignIn (checkpoint)
+  ↓ (esqueceu senha)
+PasswordRecovery (secundária)
+  ↓ (após enviar email)
+OTP (secundária)
+  ↓ (após verificar código)
+Home (checkpoint)
+
+Integração:
+- WrapperView é home do GetMaterialApp
+- SignInView é checkpoint para autenticação
+- Fluxos secundários usam navegação direta (Get.to/Get.off)
+- Após login bem-sucedido, vai para Home com Get.offAllNamed()
+
+Restrições:
+- Dados mockados em desenvolvimento
+- Validações básicas implementadas

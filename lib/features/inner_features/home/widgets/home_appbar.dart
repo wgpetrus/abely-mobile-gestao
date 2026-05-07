@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
 import 'package:abely_mobile_gestao/core/widgets/abely_logo.dart';
@@ -63,7 +64,7 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
                     ),
                     child: Text(
                       'CC',
-                      style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                      style: Get.textTheme.labelMedium?.copyWith(
                             color: AppColors.neutralLoud,
                             fontWeight: FontWeight.w600,
                           ),
@@ -86,7 +87,7 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
                     child: Center(
                       child: Text(
                         'JB',
-                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                        style: Get.textTheme.labelLarge?.copyWith(
                               color: AppColors.neutralWhite,
                               fontWeight: FontWeight.w600,
                             ),
@@ -100,8 +101,8 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
           
           // Divisor
           Divider(
-            color: AppColors.neutralNormal.withOpacity(0.2),
-            thickness: 1,
+            color: AppColors.neutralMuted,
+            thickness: 2,
             height: 1,
           ),
         ],

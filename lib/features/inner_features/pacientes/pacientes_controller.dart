@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:abely_mobile_gestao/core/data/mock_data.dart';
 import 'package:abely_mobile_gestao/core/helpers/snackbar_service.dart';
+import 'package:abely_mobile_gestao/features/inner_features/pacientes/perfil/perfilpaciente_view.dart';
 
 /// Gerencia o estado e fluxo da página de Pacientes
 class PacientesController extends GetxController {
@@ -28,7 +29,7 @@ class PacientesController extends GetxController {
   }
 
   void abrirDetalhesPaciente(Map<String, dynamic> paciente) {
-    SnackbarService.info('Detalhes do paciente em desenvolvimento');
+    Get.to(() => const PerfilPacienteView());
   }
 
   void adicionarPaciente() {
