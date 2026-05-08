@@ -5,6 +5,8 @@ import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
 import 'package:abely_mobile_gestao/core/widgets/scaffold/abely_appbar.dart';
 import 'package:abely_mobile_gestao/core/widgets/buttons/abely_button.dart';
+import 'package:abely_mobile_gestao/core/widgets/buttons/abely_backbutton.dart';
+import 'package:abely_mobile_gestao/core/widgets/abely_divider.dart';
 import 'package:abely_mobile_gestao/features/core_features/auth/otp/otp_controller.dart';
 
 class OtpView extends StatelessWidget {
@@ -20,108 +22,157 @@ class OtpView extends StatelessWidget {
       textStyle: const TextStyle(
         fontSize: 28,
         fontWeight: FontWeight.w600,
-        color: AppColors.textPrimary,
+        color: AppColors.neutral90,
       ),
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: AppColors.neutral10,
-        border: Border.all(color: AppColors.neutral30),
+        border: Border(
+          bottom: BorderSide(
+            color: AppColors.neutral90,
+            width: 2,
+          ),
+        ),
       ),
     );
 
     final focusedPinTheme = defaultPinTheme.copyWith(
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: AppColors.neutral10,
-        border: Border.all(color: AppColors.primary, width: 2),
+        border: Border(
+          bottom: BorderSide(
+            color: AppColors.primary,
+            width: 2,
+          ),
+        ),
       ),
     );
 
     final submittedPinTheme = defaultPinTheme.copyWith(
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: AppColors.neutral10,
-        border: Border.all(color: AppColors.primary),
+        border: Border(
+          bottom: BorderSide(
+            color: AppColors.neutral90,
+            width: 2,
+          ),
+        ),
       ),
     );
 
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: AbelyAppBar(
-        mostrar_voltar: true,
-        ao_voltar: controller.voltarParaLogin,
-      ),
+      appBar: const AbelyAppBar(),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(AppSpacing.space16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+
+              const SizedBox(height: AppSpacing.space16),
+              
+              // Back button
+              AbelyBackButton(
+                onTap: controller.voltarParaLogin,
+              ),
+              
               const SizedBox(height: AppSpacing.space16),
                     
-                    Text(
-                      'Verificação em duas etapas',
-                      style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                            color: AppColors.textPrimary,
-                            fontSize: 40,
-                            fontWeight: FontWeight.bold,
-                          ),
-                    ),
-                    
-                    const SizedBox(height: AppSpacing.space12),
-                    
-                    Text(
-                      'Enviamos um código de 5 dígitos para o seu e-mail. Digite o código abaixo para continuar.',
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: AppColors.textSecondary,
-                            fontSize: 14,
-                          ),
-                    ),
-                    
-                    const SizedBox(height: AppSpacing.space32),
-                    
-                    // Input de OTP
-                    Pinput(
-                      controller: controller.otp_controller,
-                      length: 5,
-                      defaultPinTheme: defaultPinTheme,
-                      focusedPinTheme: focusedPinTheme,
-                      submittedPinTheme: submittedPinTheme,
-                      onCompleted: (pin) => controller.verificarCodigo(),
-                      pinputAutovalidateMode: PinputAutovalidateMode.onSubmit,
-                      showCursor: true,
-                      cursor: Container(
-                        width: 2,
-                        height: 24,
-                        color: AppColors.primary,
+              Text(
+                'Verifique seu e-mail',
+                style: Theme.of(context).textTheme.headlineLarge?.copyWith(
+                  color: AppColors.textPrimary,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              
+              const SizedBox(height: AppSpacing.space12),
+              
+              Obx(() => RichText(
+                text: TextSpan(
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
+                  children: [
+                    const TextSpan(text: 'Enviamos um código de 6 dígitos para '),
+                    TextSpan(
+                      text: controller.email.value,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.textPrimary,
                       ),
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     ),
-                    
-                    const SizedBox(height: AppSpacing.space16),
-                    
-                    Center(
-                      child: Obx(() => GestureDetector(
-                        onTap: controller.can_resend.value 
-                            ? controller.reenviarCodigo 
-                            : null,
-                        child: Text(
-                          'Não recebeu o código? Reenviar',
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                color: controller.can_resend.value 
-                                    ? AppColors.primary 
-                                    : AppColors.textTertiary,
-                                fontSize: 14,
-                              ),
-                        ),
-                      )),
-                    ),
-                    
-                    const SizedBox(height: AppSpacing.space32),
-                    
+                    const TextSpan(text: '. Verifique sua caixa de entrada'),
+                  ],
+                ),
+              )),
+              
+              const SizedBox(height: AppSpacing.space24),
+              
+              // Divisor
+              AbelyDivider.simples(),
+              
+              const SizedBox(height: AppSpacing.space32),
+              
+              // Input de OTP
+              Pinput(
+                controller: controller.otp_controller,
+                length: 6,
+                defaultPinTheme: defaultPinTheme,
+                focusedPinTheme: focusedPinTheme,
+                submittedPinTheme: submittedPinTheme,
+                onChanged: (value) => controller.atualizarEstadoBotao(value),
+                pinputAutovalidateMode: PinputAutovalidateMode.disabled,
+                showCursor: true,
+                cursor: Container(
+                  width: 2,
+                  height: 24,
+                  color: AppColors.primary,
+                ),
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              ),
+              
+              const SizedBox(height: AppSpacing.space32),
+              
               // Botão Verificar
               Obx(() => AbelyButton.primary(
                 texto: controller.is_loading.value ? 'Verificando...' : 'Verificar código',
-                onTap: controller.is_loading.value ? null : controller.verificarCodigo,
-                icone: FluentIcons.checkmark_24_regular,
+                onTap: controller.pode_verificar.value && !controller.is_loading.value 
+                    ? controller.verificarCodigo 
+                    : null,
+                icone: FluentIcons.arrow_right_24_regular,
               )),
+              
+              const SizedBox(height: AppSpacing.space16),
+              
+              // Texto de reenvio
+              Center(
+                child: Obx(() => Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      'Não recebeu o código? ',
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: AppColors.textTertiary,
+                      ),
+                    ),
+                    GestureDetector(
+                      onTap: controller.can_resend.value 
+                          ? controller.reenviarCodigo 
+                          : null,
+                      child: Text(
+                        'Reenviar',
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: controller.can_resend.value 
+                              ? AppColors.primary 
+                              : AppColors.textTertiary,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
+                )),
+              ),
             ],
           ),
         ),

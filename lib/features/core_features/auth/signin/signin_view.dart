@@ -29,11 +29,10 @@ class SignInView extends StatelessWidget {
               
               Text(
                 'Efetue login na Plataforma',
-                style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                      color: AppColors.textPrimary,
-                      fontSize: 40,
-                      fontWeight: FontWeight.bold,
-                    ),
+                style: Theme.of(context).textTheme.headlineLarge?.copyWith(
+                  color: AppColors.textPrimary,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               
               const SizedBox(height: AppSpacing.space12),
@@ -64,6 +63,11 @@ class SignInView extends StatelessWidget {
                 ),
               ),
               
+              const SizedBox(height: AppSpacing.space24),
+
+              // Divisor
+              AbelyDivider.simples(),
+
               const SizedBox(height: AppSpacing.space24),
               
               AbelyTextField(
@@ -109,7 +113,7 @@ class SignInView extends StatelessWidget {
               
               const SizedBox(height: AppSpacing.space24),
               
-              const AbelyDivider(texto: 'Opções alternativas'),
+              AbelyDivider.comTexto(texto: 'Opções alternativas'),
               
               const SizedBox(height: AppSpacing.space16),
               

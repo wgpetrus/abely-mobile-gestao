@@ -1,29 +1,40 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:abely_mobile_gestao/core/helpers/snackbar_service.dart';
 
 /// Gerencia o estado e fluxo da tela de recuperação de senha
 class PasswordRecoveryController extends GetxController {
-  final email_controller = TextEditingController();
+  final nova_senha_controller = TextEditingController();
+  final confirmar_senha_controller = TextEditingController();
   
   final is_loading = false.obs;
+  final pode_redefinir = false.obs;
 
   @override
   void onClose() {
-    email_controller.dispose();
+    nova_senha_controller.dispose();
+    confirmar_senha_controller.dispose();
     super.onClose();
   }
 
-  /// Envia e-mail de recuperação de senha
-  void enviarEmail() {
-    // TODO: implementar validação do e-mail
-    // TODO: implementar envio de e-mail de recuperação
-    // TODO: mostrar snackbar de sucesso
-    // TODO: navegar de volta para login após sucesso
-    // Get.back();
+  /// Atualiza o estado do botão baseado nos campos preenchidos
+  void atualizarEstadoBotao() {
+    pode_redefinir.value = 
+        nova_senha_controller.text.isNotEmpty && 
+        confirmar_senha_controller.text.isNotEmpty;
   }
 
-  /// Volta para tela de login
-  void voltarParaLogin() {
+  /// Redefine a senha do usuário
+  void redefinirSenha() {
+    if (nova_senha_controller.text.isEmpty || confirmar_senha_controller.text.isEmpty) return;
+    
+    // TODO: implementar validação das senhas
+    // TODO: implementar redefinição de senha
+    SnackbarService.info('Redefinição de senha está em desenvolvimento');
+  }
+
+  /// Volta para tela anterior
+  void voltar() {
     Get.back();
   }
 }

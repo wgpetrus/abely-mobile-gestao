@@ -49,8 +49,8 @@ class AppColors {
   static const Color purple10 = Color(0xFFF2EBFF);
   static const Color purple20 = Color(0xFFDCC9FF);
   static const Color purple30 = Color(0xFFB79BFF);
-  static const Color purple40 = Color(0xFF8E63FF);
-  static const Color purple50 = Color(0xFF6E2BFF); // Primário principal
+  static const Color purple40 = Color(0xFF8E63FF); // Primário principal
+  static const Color purple50 = Color(0xFF6E2BFF);
   static const Color purple60 = Color(0xFF5A1FE0);
   static const Color purple70 = Color(0xFF4B14C7);
   static const Color purple80 = Color(0xFF380E96);
@@ -77,7 +77,7 @@ class AppColors {
 
   // ========== ATALHOS PARA USO COMUM ==========
   // Cor primária principal
-  static const Color primary = purple50;
+  static const Color primary = purple40;
   
   // Superfícies
   static const Color white = Color(0xFFFFFFFF);

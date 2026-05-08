@@ -51,6 +51,8 @@ class AbelyButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDisabled = onTap == null;
+    
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -60,9 +62,12 @@ class AbelyButton extends StatelessWidget {
           horizontal: AppSpacing.space16,
         ),
         decoration: BoxDecoration(
-          color: backgroundColor,
+          color: isDisabled ? AppColors.neutral30 : backgroundColor,
           border: borderColor != null
-              ? Border.all(color: borderColor!, width: 1.5)
+              ? Border.all(
+                  color: isDisabled ? AppColors.neutral40 : borderColor!, 
+                  width: 1.5,
+                )
               : null,
         ),
         child: Row(
@@ -72,7 +77,7 @@ class AbelyButton extends StatelessWidget {
               texto,
               textAlign: TextAlign.left,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    color: textColor,
+                    color: isDisabled ? AppColors.textDisabled : textColor,
                     fontSize: 16,
                   ),
             ),
@@ -82,7 +87,11 @@ class AbelyButton extends StatelessWidget {
                 width: AppIconSize.input,
                 height: AppIconSize.input,
                 child: icone is Icon 
-                    ? icone! 
+                    ? Icon(
+                        (icone as Icon).icon,
+                        color: isDisabled ? AppColors.textDisabled : (icone as Icon).color,
+                        size: AppIconSize.input,
+                      )
                     : icone!,
               )
             else

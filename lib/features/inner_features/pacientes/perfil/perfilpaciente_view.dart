@@ -7,6 +7,7 @@ import 'package:abely_mobile_gestao/core/widgets/scaffold/abely_appbar.dart';
 import 'package:abely_mobile_gestao/core/widgets/media/abely_avatar.dart';
 import 'package:abely_mobile_gestao/core/widgets/buttons/abely_actionbutton.dart';
 import 'package:abely_mobile_gestao/core/widgets/abely_chip.dart';
+import 'package:abely_mobile_gestao/core/widgets/abely_divider.dart';
 import 'package:abely_mobile_gestao/core/widgets/navigation/abely_tabselector.dart';
 import 'package:abely_mobile_gestao/features/inner_features/pacientes/perfil/perfilpaciente_controller.dart';
 import 'package:abely_mobile_gestao/features/inner_features/pacientes/perfil/widgets/info_row.dart';
@@ -23,10 +24,10 @@ class PerfilPacienteView extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.white,
       appBar: AbelyAppBar(
-        mostrar_voltar: true,
-        ao_voltar: controller.cancelar,
         titulo: 'Perfil',
         mostrar_divisor: true,
+        mostrar_voltar: true,
+        ao_voltar: controller.cancelar,
       ),
       body: Column(
         children: [
@@ -34,6 +35,7 @@ class PerfilPacienteView extends StatelessWidget {
             child: SingleChildScrollView(
               child: Column(
                 children: [
+
                   const SizedBox(height: AppSpacing.space16),
                   
                   // Avatar
@@ -115,11 +117,7 @@ class PerfilPacienteView extends StatelessWidget {
                   
                   const SizedBox(height: AppSpacing.space16),
                   
-                  const Divider(
-                    color: AppColors.neutral30,
-                    thickness: 1,
-                    height: 1,
-                  ),
+                  AbelyDivider.simples(),
                   
                   // Informações 
                   const SizedBox(height: AppSpacing.space8),
@@ -131,11 +129,7 @@ class PerfilPacienteView extends StatelessWidget {
 
                   const SizedBox(height: AppSpacing.space8),
                   
-                  const Divider(
-                    color: AppColors.neutral30,
-                    thickness: 1,
-                    height: 1,
-                  ),
+                  AbelyDivider.simples(),
 
                   const SizedBox(height: AppSpacing.space8),
                   
@@ -146,11 +140,7 @@ class PerfilPacienteView extends StatelessWidget {
 
                   const SizedBox(height: AppSpacing.space8),
                   
-                  const Divider(
-                    color: AppColors.neutral30,
-                    thickness: 1,
-                    height: 1,
-                  ),
+                  AbelyDivider.simples(),
 
                   const SizedBox(height: AppSpacing.space8),
                   
@@ -161,11 +151,7 @@ class PerfilPacienteView extends StatelessWidget {
 
                   const SizedBox(height: AppSpacing.space8),
                   
-                  const Divider(
-                    color: AppColors.neutral30,
-                    thickness: 1,
-                    height: 1,
-                  ),
+                  AbelyDivider.simples(),
 
                   const SizedBox(height: AppSpacing.space8),
                   
@@ -176,11 +162,7 @@ class PerfilPacienteView extends StatelessWidget {
 
                   const SizedBox(height: AppSpacing.space8),
                   
-                  const Divider(
-                    color: AppColors.neutral30,
-                    thickness: 1,
-                    height: 1,
-                  ),
+                  AbelyDivider.simples(),
                   
                   const SizedBox(height: AppSpacing.space12),
                   

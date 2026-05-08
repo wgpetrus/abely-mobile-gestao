@@ -41,14 +41,7 @@ class MetadataRow extends StatelessWidget {
                   fontWeight: FontWeight.w600,
                 ),
           ),
-          const SizedBox(width: AppSpacing.space8),
-          Text(
-            '—',
-            style: Get.textTheme.bodySmall?.copyWith(
-                  color: AppColors.textTertiary,
-                ),
-          ),
-          const SizedBox(width: AppSpacing.space8),
+          const SizedBox(width: AppSpacing.space4),
           Text(
             'Atualizado',
             style: Get.textTheme.bodySmall?.copyWith(
@@ -62,14 +55,7 @@ class MetadataRow extends StatelessWidget {
                   fontWeight: FontWeight.w600,
                 ),
           ),
-          const SizedBox(width: AppSpacing.space8),
-          Text(
-            '—',
-            style: Get.textTheme.bodySmall?.copyWith(
-                  color: AppColors.textTertiary,
-                ),
-          ),
-          const SizedBox(width: AppSpacing.space8),
+          const SizedBox(width: AppSpacing.space4),
           Text(
             'Por',
             style: Get.textTheme.bodySmall?.copyWith(

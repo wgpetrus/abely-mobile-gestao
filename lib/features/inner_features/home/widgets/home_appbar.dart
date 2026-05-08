@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
 import 'package:abely_mobile_gestao/core/widgets/abely_logo.dart';
+import 'package:abely_mobile_gestao/core/widgets/abely_divider.dart';
 
 /// AppBar customizada da Home com fundo escuro
 class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
@@ -95,10 +96,9 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
             ),
           ),
           
-          Divider(
-            color: AppColors.textTertiary,
-            thickness: 2,
-            height: 1,
+          AbelyDivider.simples(
+            cor: AppColors.textTertiary,
+            espessura: 2,
           ),
         ],
       ),
