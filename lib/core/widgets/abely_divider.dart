@@ -16,22 +16,22 @@ class AbelyDivider extends StatelessWidget {
       children: [
         const Expanded(
           child: Divider(
-            color: AppColors.neutralDisabled,
+            color: AppColors.neutral30,
             thickness: 1,
           ),
         ),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.space12),
           child: Text(
             texto,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: AppColors.neutralMuted,
+                  color: AppColors.textTertiary,
                 ),
           ),
         ),
         const Expanded(
           child: Divider(
-            color: AppColors.neutralDisabled,
+            color: AppColors.neutral30,
             thickness: 1,
           ),
         ),

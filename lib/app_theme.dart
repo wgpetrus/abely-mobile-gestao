@@ -1,101 +1,97 @@
 import 'package:flutter/material.dart';
 
+/// Espaçamentos padronizados do app
+/// Grid base de 4px - escala 4, 8, 12, 16, 24, 32, 48, 64
+/// Regra: toda dimensão, padding e gap deve ser múltiplo de 4px
 class AppSpacing {
-  static const double xs = 3.0;
-  static const double sm = 6.0;
-  static const double md = 12.0;
-  static const double lg = 24.0;
-  static const double xl = 36.0;
-  static const double xxl = 48.0;
+  // Escala base (múltiplos de 4px)
+  static const double space4 = 4.0;
+  static const double space8 = 8.0;
+  static const double space12 = 12.0;
+  static const double space16 = 16.0;
+  static const double space24 = 24.0;
+  static const double space32 = 32.0;
+  static const double space48 = 48.0;
+  static const double space64 = 64.0;
 }
 
+/// Raios de borda padronizados do app
 class AppRadius {
   static const double none = 0.0;
-  static const double small = 4.0;
-  static const double medium = 8.0;
-  static const double large = 16.0;
+  static const double sm = 4.0;
+  static const double md = 8.0;
+  static const double lg = 12.0;
+  static const double xl = 16.0;
   static const double circular = 999.0;
 }
 
-class AppColors {
-  // ========== PRIMARY (Roxo) ==========
-  static const Color primary50 = Color(0xFFF3E5FF);
-  static const Color primary100 = Color(0xFFDDB3FF);
-  static const Color primary200 = Color(0xFFC780FF);
-  static const Color primary300 = Color(0xFFB14DFF);
-  static const Color primary = Color(0xFF9B1AFF);
-  static const Color primary400 = Color(0xFF7900EB); // 500 - MAIN
-  static const Color primary600 = Color(0xFF6B00D1);
-  static const Color primary700 = Color(0xFF5A00B0);
-  static const Color primary800 = Color(0xFF49008F);
-  static const Color primary900 = Color(0xFF2E0059);
-
-  // ========== INFO (Azul) ==========
-  static const Color secondary50 = Color(0xFFE6F0F2);
-  static const Color secondary100 = Color(0xFFB3D4DB);
-  static const Color secondary200 = Color(0xFF80B8C4);
-  static const Color secondary300 = Color(0xFF4D9CAD);
-  static const Color secondary400 = Color(0xFF1A8096);
-  static const Color secondary = Color(0xFF086375); // 500 - MAIN
-  static const Color secondary600 = Color(0xFF064F5E);
-  static const Color secondary700 = Color(0xFF053B46);
-  static const Color secondary800 = Color(0xFF03272F);
-  static const Color secondary900 = Color(0xFF021317);
-
-  // ========== ERROR (Vermelho) ==========
-  static const Color error50 = Color(0xFFFDE6E7);
-  static const Color error100 = Color(0xFFF9B3B4);
-  static const Color error200 = Color(0xFFF58082);
-  static const Color error300 = Color(0xFFF14D4F);
-  static const Color error400 = Color(0xFFED0C0F);
-  static const Color error = Color(0xFFED0C0F); // 500 - MAIN
-  static const Color error600 = Color(0xFFBE0A0C);
-  static const Color error700 = Color(0xFF8E0709);
-  static const Color error800 = Color(0xFF5F0506);
-  static const Color error900 = Color(0xFF2F0203);
-
-  // ========== WARNING (Amarelo) ==========
-  static const Color warning50 = Color(0xFFFFF5E6);
-  static const Color warning100 = Color(0xFFFEE3B3);
-  static const Color warning200 = Color(0xFFFED180);
-  static const Color warning300 = Color(0xFFFDBF4D);
-  static const Color warning400 = Color(0xFFFDB022);
-  static const Color warning = Color(0xFFFDB022); // 500 - MAIN
-  static const Color warning600 = Color(0xFFCA8D1B);
-  static const Color warning700 = Color(0xFF986A14);
-  static const Color warning800 = Color(0xFF65470E);
-  static const Color warning900 = Color(0xFF332307);
-
-  // ========== SUCCESS (Verde) ==========
-  static const Color success50 = Color(0xFFE9F9F1);
-  static const Color success100 = Color(0xFFBFEFD6);
-  static const Color success200 = Color(0xFF95E5BB);
-  static const Color success300 = Color(0xFF6BDBA0);
-  static const Color success400 = Color(0xFF32D583);
-  static const Color success = Color(0xFF32D583); // 500 - MAIN
-  static const Color success600 = Color(0xFF28AA69);
-  static const Color success700 = Color(0xFF1E804F);
-  static const Color success800 = Color(0xFF145535);
-  static const Color success900 = Color(0xFF0A2B1A);
-
-  // ========== NEUTRAL/TEXT ==========
-  static const Color neutralWhite = Color(0xFFFFFFFF);
-  static const Color neutralLoud = Color(0xFF0D0D0D); // texto principal
-  static const Color neutralNormal = Color(0xFF4A4A4A); // texto secundário
-  static const Color neutralMuted = Color(0xFF717171); // texto terciário
-  static const Color neutralSubdued = Color(0xFFA0A0A0); // texto desabilitado
-  static const Color neutralDisabled = Color(0xFFD4D4D4); // texto muito desabilitado
-  static const Color neutralInputBackground = Color(0xFFF8F8F8); // fundo de inputs
-
-  // ========== BACKGROUND ==========
-  static const Color background = Color(0xFFEEF7F5); // fundo padrão claro
-  static const Color surface = Color(0xFFFFFFFF); // superfícies (cards, etc)
+/// Tamanhos padronizados de ícones
+/// Regra de acessibilidade: ícones decorativos devem ter aria-hidden="true"
+/// Botões só de ícone exigem aria-label verbo+substantivo
+class AppIconSize {
+  /// 16px - Ícones inline (dentro de texto, labels pequenos)
+  static const double inline = 16.0;
   
-  // ========== PURPLE (Botões e links) ==========
-  static const Color purple = Color(0xFF6B46C1); // roxo principal
-  static const Color purpleLight = Color(0xFF9F7AEA); // roxo claro para links
+  /// 20px - Ícones em inputs (prefixIcon, suffixIcon)
+  static const double input = 20.0;
+  
+  /// 24px - Ícones em botões (padrão para ações)
+  static const double button = 24.0;
+  
+  /// 32px - Ícones em headers (destaque, navegação principal)
+  static const double header = 32.0;
 }
 
+/// Sistema de cores baseado no design system oficial
+/// Purple como cor primária, Neutros para superfícies e textos, Semânticas para estados
+class AppColors {
+  // ========== PURPLE (Primário) - Ramp de 10 tons ==========
+  static const Color purple10 = Color(0xFFF2EBFF);
+  static const Color purple20 = Color(0xFFDCC9FF);
+  static const Color purple30 = Color(0xFFB79BFF);
+  static const Color purple40 = Color(0xFF8E63FF);
+  static const Color purple50 = Color(0xFF6E2BFF); // Primário principal
+  static const Color purple60 = Color(0xFF5A1FE0);
+  static const Color purple70 = Color(0xFF4B14C7);
+  static const Color purple80 = Color(0xFF380E96);
+  static const Color purple90 = Color(0xFF260864);
+  static const Color purple100 = Color(0xFF160338);
+
+  // ========== NEUTROS - Ramp de 10 tons ==========
+  static const Color neutral10 = Color(0xFFF4F4F7);
+  static const Color neutral20 = Color(0xFFE6E6EC);
+  static const Color neutral30 = Color(0xFFC9C9D2);
+  static const Color neutral40 = Color(0xFFACACB8);
+  static const Color neutral50 = Color(0xFF8E8E9B);
+  static const Color neutral60 = Color(0xFF70707E);
+  static const Color neutral70 = Color(0xFF565662);
+  static const Color neutral80 = Color(0xFF3D3D47);
+  static const Color neutral90 = Color(0xFF26262C);
+  static const Color neutral100 = Color(0xFF0B0B0F);
+
+  // ========== SEMÂNTICAS ==========
+  static const Color error = Color(0xFFDA1E28);
+  static const Color warning = Color(0xFFF1C21B);
+  static const Color success = Color(0xFF24A148);
+  static const Color info = Color(0xFF0F62FE);
+
+  // ========== ATALHOS PARA USO COMUM ==========
+  // Cor primária principal
+  static const Color primary = purple50;
+  
+  // Superfícies
+  static const Color white = Color(0xFFFFFFFF);
+  static const Color surface = Color(0xFFFFFFFF);
+  static const Color background = neutral10;
+  
+  // Textos
+  static const Color textPrimary = neutral100;
+  static const Color textSecondary = neutral80;
+  static const Color textTertiary = neutral60;
+  static const Color textDisabled = neutral40;
+}
+
+/// Tema principal do app baseado no design system oficial
 class AppTheme {
   static ThemeData get lightTheme {
     return ThemeData(
@@ -106,100 +102,134 @@ class AppTheme {
       // Cores principais
       colorScheme: const ColorScheme.light(
         primary: AppColors.primary,
-        secondary: AppColors.secondary,
+        secondary: AppColors.info,
         error: AppColors.error,
         surface: AppColors.surface,
-        onPrimary: AppColors.neutralWhite,
-        onSecondary: AppColors.neutralWhite,
-        onError: AppColors.neutralWhite,
-        onSurface: AppColors.neutralLoud,
+        onPrimary: AppColors.white,
+        onSecondary: AppColors.white,
+        onError: AppColors.white,
+        onSurface: AppColors.textPrimary,
       ),
       
       scaffoldBackgroundColor: AppColors.background,
       
-      // Tipografia
+      // Tipografia baseada no design system
+      // Display: 48/56 Bold - Headers de marca
+      // H1: 32/40 Bold - Páginas e seções
+      // H2: 24/32 Semibold - Subseções
+      // H3: 18/26 Semibold - Cards e grupos
+      // Body: 14/22 Regular - Conteúdo padrão
+      // Caption: 12/18 Regular - Metadados e legendas
       textTheme: const TextTheme(
+        // Display - Headers de marca
         displayLarge: TextStyle(
-          fontSize: 32,
+          fontSize: 48,
+          height: 56 / 48,
           fontWeight: FontWeight.bold,
-          color: AppColors.neutralLoud,
+          color: AppColors.textPrimary,
         ),
         displayMedium: TextStyle(
-          fontSize: 28,
+          fontSize: 40,
+          height: 48 / 40,
           fontWeight: FontWeight.bold,
-          color: AppColors.neutralLoud,
+          color: AppColors.textPrimary,
         ),
         displaySmall: TextStyle(
-          fontSize: 24,
+          fontSize: 36,
+          height: 44 / 36,
           fontWeight: FontWeight.bold,
-          color: AppColors.neutralLoud,
+          color: AppColors.textPrimary,
         ),
+        
+        // H1 - Páginas e seções
         headlineLarge: TextStyle(
-          fontSize: 22,
-          fontWeight: FontWeight.w600,
-          color: AppColors.neutralLoud,
+          fontSize: 32,
+          height: 40 / 32,
+          fontWeight: FontWeight.bold,
+          color: AppColors.textPrimary,
         ),
+        
+        // H2 - Subseções
         headlineMedium: TextStyle(
-          fontSize: 20,
+          fontSize: 24,
+          height: 32 / 24,
           fontWeight: FontWeight.w600,
-          color: AppColors.neutralLoud,
+          color: AppColors.textPrimary,
         ),
+        
+        // H3 - Cards e grupos
         headlineSmall: TextStyle(
           fontSize: 18,
+          height: 26 / 18,
           fontWeight: FontWeight.w600,
-          color: AppColors.neutralLoud,
+          color: AppColors.textPrimary,
         ),
+        
+        // Títulos auxiliares
         titleLarge: TextStyle(
           fontSize: 16,
+          height: 24 / 16,
           fontWeight: FontWeight.w600,
-          color: AppColors.neutralLoud,
+          color: AppColors.textPrimary,
         ),
         titleMedium: TextStyle(
           fontSize: 14,
+          height: 20 / 14,
           fontWeight: FontWeight.w600,
-          color: AppColors.neutralLoud,
+          color: AppColors.textPrimary,
         ),
         titleSmall: TextStyle(
           fontSize: 12,
+          height: 16 / 12,
           fontWeight: FontWeight.w600,
-          color: AppColors.neutralLoud,
+          color: AppColors.textPrimary,
         ),
+        
+        // Body - Conteúdo padrão
         bodyLarge: TextStyle(
           fontSize: 16,
+          height: 24 / 16,
           fontWeight: FontWeight.normal,
-          color: AppColors.neutralNormal,
+          color: AppColors.textSecondary,
         ),
         bodyMedium: TextStyle(
           fontSize: 14,
+          height: 22 / 14,
           fontWeight: FontWeight.normal,
-          color: AppColors.neutralNormal,
+          color: AppColors.textSecondary,
         ),
         bodySmall: TextStyle(
           fontSize: 12,
+          height: 18 / 12,
           fontWeight: FontWeight.normal,
-          color: AppColors.neutralMuted,
+          color: AppColors.textTertiary,
         ),
+        
+        // Caption - Metadados e legendas
         labelLarge: TextStyle(
           fontSize: 14,
-          fontWeight: FontWeight.w500,
-          color: AppColors.neutralLoud,
+          height: 20 / 14,
+          fontWeight: FontWeight.normal,
+          color: AppColors.textSecondary,
         ),
         labelMedium: TextStyle(
           fontSize: 12,
-          fontWeight: FontWeight.w500,
-          color: AppColors.neutralNormal,
+          height: 18 / 12,
+          fontWeight: FontWeight.normal,
+          color: AppColors.textTertiary,
         ),
         labelSmall: TextStyle(
           fontSize: 10,
-          fontWeight: FontWeight.w500,
-          color: AppColors.neutralMuted,
+          height: 14 / 10,
+          fontWeight: FontWeight.normal,
+          color: AppColors.textTertiary,
         ),
       ),
       
       // AppBar
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.surface,
-        foregroundColor: AppColors.neutralLoud,
+        foregroundColor: AppColors.textPrimary,
         elevation: 0,
         centerTitle: true,
       ),
@@ -209,7 +239,7 @@ class AppTheme {
         color: AppColors.surface,
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.large),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
         ),
       ),
       
@@ -218,36 +248,36 @@ class AppTheme {
         filled: true,
         fillColor: AppColors.surface,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadius.medium),
-          borderSide: const BorderSide(color: AppColors.neutralDisabled),
+          borderRadius: BorderRadius.circular(AppRadius.md),
+          borderSide: const BorderSide(color: AppColors.neutral30),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadius.medium),
-          borderSide: const BorderSide(color: AppColors.neutralDisabled),
+          borderRadius: BorderRadius.circular(AppRadius.md),
+          borderSide: const BorderSide(color: AppColors.neutral30),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadius.medium),
+          borderRadius: BorderRadius.circular(AppRadius.md),
           borderSide: const BorderSide(color: AppColors.primary, width: 2),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadius.medium),
+          borderRadius: BorderRadius.circular(AppRadius.md),
           borderSide: const BorderSide(color: AppColors.error),
         ),
-        contentPadding: const EdgeInsets.all(AppSpacing.md),
+        contentPadding: const EdgeInsets.all(AppSpacing.space12),
       ),
       
       // Buttons
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primary,
-          foregroundColor: AppColors.neutralWhite,
+          foregroundColor: AppColors.white,
           elevation: 0,
           padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.lg,
-            vertical: AppSpacing.md,
+            horizontal: AppSpacing.space16,
+            vertical: AppSpacing.space12,
           ),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadius.medium),
+            borderRadius: BorderRadius.circular(AppRadius.md),
           ),
         ),
       ),
@@ -257,11 +287,11 @@ class AppTheme {
           foregroundColor: AppColors.primary,
           side: const BorderSide(color: AppColors.primary),
           padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.lg,
-            vertical: AppSpacing.md,
+            horizontal: AppSpacing.space16,
+            vertical: AppSpacing.space12,
           ),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadius.medium),
+            borderRadius: BorderRadius.circular(AppRadius.md),
           ),
         ),
       ),
@@ -270,8 +300,8 @@ class AppTheme {
         style: TextButton.styleFrom(
           foregroundColor: AppColors.primary,
           padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.md,
-            vertical: AppSpacing.sm,
+            horizontal: AppSpacing.space12,
+            vertical: AppSpacing.space8,
           ),
         ),
       ),

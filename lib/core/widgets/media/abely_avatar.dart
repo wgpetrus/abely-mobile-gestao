@@ -21,15 +21,14 @@ class AbelyAvatar extends StatelessWidget {
     super.key,
     required this.iniciais,
     this.cor_fundo = AppColors.primary,
-    this.cor_texto = AppColors.neutralWhite,
+    this.cor_texto = AppColors.white,
     this.tamanho = 80,
   });
 
-  /// Avatar pequeno (40px)
   factory AbelyAvatar.pequeno({
     required String iniciais,
     Color cor_fundo = AppColors.primary,
-    Color cor_texto = AppColors.neutralWhite,
+    Color cor_texto = AppColors.white,
   }) {
     return AbelyAvatar(
       iniciais: iniciais,
@@ -39,11 +38,10 @@ class AbelyAvatar extends StatelessWidget {
     );
   }
 
-  /// Avatar médio (60px)
   factory AbelyAvatar.medio({
     required String iniciais,
     Color cor_fundo = AppColors.primary,
-    Color cor_texto = AppColors.neutralWhite,
+    Color cor_texto = AppColors.white,
   }) {
     return AbelyAvatar(
       iniciais: iniciais,
@@ -53,11 +51,10 @@ class AbelyAvatar extends StatelessWidget {
     );
   }
 
-  /// Avatar grande (80px)
   factory AbelyAvatar.grande({
     required String iniciais,
     Color cor_fundo = AppColors.primary,
-    Color cor_texto = AppColors.neutralWhite,
+    Color cor_texto = AppColors.white,
   }) {
     return AbelyAvatar(
       iniciais: iniciais,

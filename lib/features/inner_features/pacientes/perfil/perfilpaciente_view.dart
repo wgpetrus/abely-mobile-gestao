@@ -21,7 +21,7 @@ class PerfilPacienteView extends StatelessWidget {
     final paciente = MockData.paciente;
 
     return Scaffold(
-      backgroundColor: AppColors.neutralWhite,
+      backgroundColor: AppColors.white,
       appBar: AbelyAppBar(
         mostrar_voltar: true,
         ao_voltar: controller.cancelar,
@@ -34,7 +34,7 @@ class PerfilPacienteView extends StatelessWidget {
             child: SingleChildScrollView(
               child: Column(
                 children: [
-                  const SizedBox(height: AppSpacing.lg),
+                  const SizedBox(height: AppSpacing.space16),
                   
                   // Avatar
                   AbelyAvatar.grande(
@@ -42,7 +42,7 @@ class PerfilPacienteView extends StatelessWidget {
                     cor_fundo: AppColors.primary,
                   ),
                   
-                  const SizedBox(height: AppSpacing.md),
+                  const SizedBox(height: AppSpacing.space12),
                   
                   // Nome
                   Text(
@@ -50,39 +50,39 @@ class PerfilPacienteView extends StatelessWidget {
                     style: Get.textTheme.headlineMedium,
                   ),
                   
-                  const SizedBox(height: AppSpacing.xs),
+                  const SizedBox(height: AppSpacing.space4),
                   
                   // Idade e Sexo
                   Text(
                     '${paciente['idade']} anos • ${paciente['sexo']}',
                     style: Get.textTheme.bodyMedium?.copyWith(
-                          color: AppColors.neutralMuted,
+                          color: AppColors.textTertiary,
                         ),
                   ),
                   
-                  const SizedBox(height: AppSpacing.md),
+                  const SizedBox(height: AppSpacing.space12),
                   
                   // Convênios
                   Wrap(
-                    spacing: AppSpacing.sm,
+                    spacing: AppSpacing.space8,
                     children: (paciente['convenios'] as List<String>)
                         .map((convenio) => AbelyChip(
                               texto: convenio,
                               cor_fundo: convenio == 'Unimed'
-                                  ? AppColors.success50
-                                  : AppColors.secondary50,
+                                  ? AppColors.success.withOpacity(0.1)
+                                  : AppColors.info.withOpacity(0.1),
                               cor_texto: convenio == 'Unimed'
                                   ? AppColors.success
-                                  : AppColors.secondary,
+                                  : AppColors.info,
                             ))
                         .toList(),
                   ),
                   
-                  const SizedBox(height: AppSpacing.lg),
+                  const SizedBox(height: AppSpacing.space16),
                   
                   // Botões de ação
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxl),
+                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.space32),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -92,97 +92,97 @@ class PerfilPacienteView extends StatelessWidget {
                             icone: FluentIcons.call_24_regular,
                             texto: 'Ligar',
                             onTap: controller.fazerLigacao,
-                            cor_fundo: AppColors.primary50,
-                            cor_icone: AppColors.primary300,
-                            cor_texto: AppColors.primary300,
+                            cor_fundo: AppColors.purple10,
+                            cor_icone: AppColors.purple40,
+                            cor_texto: AppColors.purple40,
                           ),
                         ),
-                        const SizedBox(width: AppSpacing.lg),
+                        const SizedBox(width: AppSpacing.space16),
                         SizedBox(
                           width: 80,
                           child: AbelyActionButton(
                             icone: FluentIcons.mail_24_regular,
                             texto: 'E-mail',
                             onTap: controller.enviarEmail,
-                            cor_fundo: AppColors.primary50,
-                            cor_icone: AppColors.primary300,
-                            cor_texto: AppColors.primary300,
+                            cor_fundo: AppColors.purple10,
+                            cor_icone: AppColors.purple40,
+                            cor_texto: AppColors.purple40,
                           ),
                         ),
                       ],
                     ),
                   ),
                   
-                  const SizedBox(height: AppSpacing.lg),
+                  const SizedBox(height: AppSpacing.space16),
                   
                   const Divider(
-                    color: AppColors.neutralDisabled,
+                    color: AppColors.neutral30,
                     thickness: 1,
                     height: 1,
                   ),
                   
                   // Informações 
-                  const SizedBox(height: AppSpacing.sm),
+                  const SizedBox(height: AppSpacing.space8),
 
                   InfoRow(
                     label: 'Telefone',
                     valor: paciente['telefone'] as String,
                   ),
 
-                  const SizedBox(height: AppSpacing.sm),
+                  const SizedBox(height: AppSpacing.space8),
                   
                   const Divider(
-                    color: AppColors.neutralDisabled,
+                    color: AppColors.neutral30,
                     thickness: 1,
                     height: 1,
                   ),
 
-                  const SizedBox(height: AppSpacing.sm),
+                  const SizedBox(height: AppSpacing.space8),
                   
                   InfoRow(
                     label: 'E-mail',
                     valor: paciente['email'] as String,
                   ),
 
-                  const SizedBox(height: AppSpacing.sm),
+                  const SizedBox(height: AppSpacing.space8),
                   
                   const Divider(
-                    color: AppColors.neutralDisabled,
+                    color: AppColors.neutral30,
                     thickness: 1,
                     height: 1,
                   ),
 
-                  const SizedBox(height: AppSpacing.sm),
+                  const SizedBox(height: AppSpacing.space8),
                   
                   InfoRow(
                     label: 'CPF',
                     valor: '000.000.000-00',
                   ),
 
-                  const SizedBox(height: AppSpacing.sm),
+                  const SizedBox(height: AppSpacing.space8),
                   
                   const Divider(
-                    color: AppColors.neutralDisabled,
+                    color: AppColors.neutral30,
                     thickness: 1,
                     height: 1,
                   ),
 
-                  const SizedBox(height: AppSpacing.sm),
+                  const SizedBox(height: AppSpacing.space8),
                   
                   InfoRow(
                     label: 'Nascimento',
                     valor: '01/01/1984',
                   ),
 
-                  const SizedBox(height: AppSpacing.sm),
+                  const SizedBox(height: AppSpacing.space8),
                   
                   const Divider(
-                    color: AppColors.neutralDisabled,
+                    color: AppColors.neutral30,
                     thickness: 1,
                     height: 1,
                   ),
                   
-                  const SizedBox(height: AppSpacing.md),
+                  const SizedBox(height: AppSpacing.space12),
                   
                   // Metadados
                   MetadataRow(
@@ -191,7 +191,7 @@ class PerfilPacienteView extends StatelessWidget {
                     editado_por: paciente['editado_por'] as String,
                   ),
                   
-                  const SizedBox(height: AppSpacing.lg),
+                  const SizedBox(height: AppSpacing.space16),
                   
                   // Seletor de abas
                   Obx(() => AbelyTabSelector(
@@ -200,12 +200,12 @@ class PerfilPacienteView extends StatelessWidget {
                         ao_selecionar: controller.mudarAba,
                       )),
                   
-                  const SizedBox(height: AppSpacing.lg),
+                  const SizedBox(height: AppSpacing.space16),
                   
                   // Conteúdo da aba selecionada
                   Obx(() => _buildConteudoAba(context, controller.indice_aba.value)),
                   
-                  const SizedBox(height: AppSpacing.xxl),
+                  const SizedBox(height: AppSpacing.space32),
                 ],
               ),
             ),
@@ -219,12 +219,12 @@ class PerfilPacienteView extends StatelessWidget {
                   onTap: controller.cancelar,
                   child: Container(
                     padding: const EdgeInsets.symmetric(vertical: 16),
-                    color: AppColors.neutralLoud,
+                    color: AppColors.textPrimary,
                     child: Center(
                       child: Text(
                         'Cancelar',
                         style: Get.textTheme.titleMedium?.copyWith(
-                              color: AppColors.neutralWhite,
+                              color: AppColors.white,
                               fontSize: 16,
                             ),
                       ),
@@ -242,7 +242,7 @@ class PerfilPacienteView extends StatelessWidget {
                       child: Text(
                         'Salvar',
                         style: Get.textTheme.titleMedium?.copyWith(
-                              color: AppColors.neutralWhite,
+                              color: AppColors.white,
                               fontSize: 16,
                             ),
                       ),
@@ -278,34 +278,34 @@ class PerfilPacienteView extends StatelessWidget {
       children: [
         // Título da seção
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.space16),
           child: Text(
             titulo,
             style: Get.textTheme.titleLarge?.copyWith(
-                  color: AppColors.neutralLoud,
+                  color: AppColors.textPrimary,
                   fontWeight: FontWeight.w600,
                 ),
           ),
         ),
         
-        const SizedBox(height: AppSpacing.md),
+        const SizedBox(height: AppSpacing.space12),
         
         // Conteúdo placeholder para todas as abas
         Container(
           width: double.infinity,
           height: 200,
-          padding: const EdgeInsets.all(AppSpacing.xxl),
-          margin: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+          padding: const EdgeInsets.all(AppSpacing.space32),
+          margin: const EdgeInsets.symmetric(horizontal: AppSpacing.space16),
           decoration: BoxDecoration(
-            color: AppColors.neutralInputBackground,
-            borderRadius: BorderRadius.circular(AppRadius.medium),
+            color: AppColors.neutral10,
+            borderRadius: BorderRadius.circular(AppRadius.md),
           ),
           child: Center(
             child: Text(
               'Em desenvolvimento',
               style: Get.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w600,
-                color: AppColors.neutralMuted,
+                color: AppColors.textTertiary,
               ),
             ),
           ),

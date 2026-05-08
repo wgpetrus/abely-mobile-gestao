@@ -28,9 +28,9 @@ class AbelyButton extends StatelessWidget {
     return AbelyButton(
       texto: texto,
       onTap: onTap,
-      icone: icone != null ? Icon(icone, color: AppColors.neutralWhite) : null,
+      icone: icone != null ? Icon(icone, color: AppColors.white, size: AppIconSize.input) : null,
       backgroundColor: AppColors.primary,
-      textColor: AppColors.neutralWhite,
+      textColor: AppColors.white,
     );
   }
 
@@ -43,7 +43,7 @@ class AbelyButton extends StatelessWidget {
       texto: texto,
       onTap: onTap,
       icone: icone,
-      backgroundColor: AppColors.neutralWhite,
+      backgroundColor: AppColors.white,
       textColor: AppColors.primary,
       borderColor: AppColors.primary,
     );
@@ -56,8 +56,8 @@ class AbelyButton extends StatelessWidget {
       child: Container(
         width: double.infinity,
         padding: const EdgeInsets.symmetric(
-          vertical: 16,
-          horizontal: AppSpacing.lg,
+          vertical: AppSpacing.space16,
+          horizontal: AppSpacing.space16,
         ),
         decoration: BoxDecoration(
           color: backgroundColor,
@@ -68,7 +68,6 @@ class AbelyButton extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            // Texto à esquerda
             Text(
               texto,
               textAlign: TextAlign.left,
@@ -78,11 +77,10 @@ class AbelyButton extends StatelessWidget {
                   ),
             ),
             
-            // Ícone à direita (tanto Icon quanto Widget)
             if (icone != null)
               SizedBox(
-                width: 20,
-                height: 20,
+                width: AppIconSize.input,
+                height: AppIconSize.input,
                 child: icone is Icon 
                     ? icone! 
                     : icone!,

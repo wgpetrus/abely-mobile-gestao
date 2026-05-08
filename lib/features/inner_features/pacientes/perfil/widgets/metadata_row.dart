@@ -19,67 +19,67 @@ class MetadataRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.lg,
-        vertical: AppSpacing.md,
+        horizontal: AppSpacing.space16,
+        vertical: AppSpacing.space12,
       ),
       child: Wrap(
         alignment: WrapAlignment.center,
         crossAxisAlignment: WrapCrossAlignment.center,
-        spacing: 4,
-        runSpacing: 4,
+        spacing: AppSpacing.space4,
+        runSpacing: AppSpacing.space4,
         children: [
           Text(
             'Criado',
             style: Get.textTheme.bodySmall?.copyWith(
-                  color: AppColors.neutralMuted,
+                  color: AppColors.textTertiary,
                 ),
           ),
           Text(
             criado_em,
             style: Get.textTheme.bodySmall?.copyWith(
-                  color: AppColors.neutralLoud,
+                  color: AppColors.textPrimary,
                   fontWeight: FontWeight.w600,
                 ),
           ),
-          const SizedBox(width: AppSpacing.sm),
+          const SizedBox(width: AppSpacing.space8),
           Text(
             '—',
             style: Get.textTheme.bodySmall?.copyWith(
-                  color: AppColors.neutralMuted,
+                  color: AppColors.textTertiary,
                 ),
           ),
-          const SizedBox(width: AppSpacing.sm),
+          const SizedBox(width: AppSpacing.space8),
           Text(
             'Atualizado',
             style: Get.textTheme.bodySmall?.copyWith(
-                  color: AppColors.neutralMuted,
+                  color: AppColors.textTertiary,
                 ),
           ),
           Text(
             atualizado_em,
             style: Get.textTheme.bodySmall?.copyWith(
-                  color: AppColors.neutralLoud,
+                  color: AppColors.textPrimary,
                   fontWeight: FontWeight.w600,
                 ),
           ),
-          const SizedBox(width: AppSpacing.sm),
+          const SizedBox(width: AppSpacing.space8),
           Text(
             '—',
             style: Get.textTheme.bodySmall?.copyWith(
-                  color: AppColors.neutralMuted,
+                  color: AppColors.textTertiary,
                 ),
           ),
-          const SizedBox(width: AppSpacing.sm),
+          const SizedBox(width: AppSpacing.space8),
           Text(
             'Por',
             style: Get.textTheme.bodySmall?.copyWith(
-                  color: AppColors.neutralMuted,
+                  color: AppColors.textTertiary,
                 ),
           ),
           Text(
             editado_por,
             style: Get.textTheme.bodySmall?.copyWith(
-                  color: AppColors.neutralLoud,
+                  color: AppColors.textPrimary,
                   fontWeight: FontWeight.w600,
                 ),
           ),

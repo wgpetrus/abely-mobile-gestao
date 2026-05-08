@@ -20,64 +20,62 @@ class OtpView extends StatelessWidget {
       textStyle: const TextStyle(
         fontSize: 28,
         fontWeight: FontWeight.w600,
-        color: AppColors.neutralLoud,
+        color: AppColors.textPrimary,
       ),
       decoration: BoxDecoration(
-        color: AppColors.neutralInputBackground,
-        border: Border.all(color: AppColors.neutralDisabled),
+        color: AppColors.neutral10,
+        border: Border.all(color: AppColors.neutral30),
       ),
     );
 
     final focusedPinTheme = defaultPinTheme.copyWith(
       decoration: BoxDecoration(
-        color: AppColors.neutralInputBackground,
+        color: AppColors.neutral10,
         border: Border.all(color: AppColors.primary, width: 2),
       ),
     );
 
     final submittedPinTheme = defaultPinTheme.copyWith(
       decoration: BoxDecoration(
-        color: AppColors.neutralInputBackground,
+        color: AppColors.neutral10,
         border: Border.all(color: AppColors.primary),
       ),
     );
 
     return Scaffold(
-      backgroundColor: AppColors.neutralWhite,
+      backgroundColor: AppColors.white,
       appBar: AbelyAppBar(
         mostrar_voltar: true,
         ao_voltar: controller.voltarParaLogin,
       ),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(AppSpacing.lg),
+          padding: const EdgeInsets.all(AppSpacing.space16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const SizedBox(height: AppSpacing.lg),
+              const SizedBox(height: AppSpacing.space16),
                     
-                    // Título
                     Text(
                       'Verificação em duas etapas',
                       style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                            color: AppColors.neutralLoud,
+                            color: AppColors.textPrimary,
                             fontSize: 40,
                             fontWeight: FontWeight.bold,
                           ),
                     ),
                     
-                    const SizedBox(height: AppSpacing.md),
+                    const SizedBox(height: AppSpacing.space12),
                     
-                    // Subtítulo
                     Text(
                       'Enviamos um código de 5 dígitos para o seu e-mail. Digite o código abaixo para continuar.',
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: AppColors.neutralNormal,
+                            color: AppColors.textSecondary,
                             fontSize: 14,
                           ),
                     ),
                     
-                    const SizedBox(height: AppSpacing.xxl),
+                    const SizedBox(height: AppSpacing.space32),
                     
                     // Input de OTP
                     Pinput(
@@ -97,9 +95,8 @@ class OtpView extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     ),
                     
-                    const SizedBox(height: AppSpacing.lg),
+                    const SizedBox(height: AppSpacing.space16),
                     
-                    // Link para reenviar código
                     Center(
                       child: Obx(() => GestureDetector(
                         onTap: controller.can_resend.value 
@@ -110,14 +107,14 @@ class OtpView extends StatelessWidget {
                           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                                 color: controller.can_resend.value 
                                     ? AppColors.primary 
-                                    : AppColors.neutralMuted,
+                                    : AppColors.textTertiary,
                                 fontSize: 14,
                               ),
                         ),
                       )),
                     ),
                     
-                    const SizedBox(height: AppSpacing.xxl),
+                    const SizedBox(height: AppSpacing.space32),
                     
               // Botão Verificar
               Obx(() => AbelyButton.primary(

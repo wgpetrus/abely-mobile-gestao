@@ -23,14 +23,14 @@ class WrapperView extends StatelessWidget {
       ),
       bottomNavigationBar: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.only(bottom: 46),
+          padding: const EdgeInsets.only(bottom: AppSpacing.space48),
           child: Container(
             height: Get.height * 0.075,
             alignment: Alignment.center,
             child: Obx(
               () => controller.isLoading.value
                   ? const CircularProgressIndicator(
-                      color: AppColors.neutralWhite,
+                      color: AppColors.white,
                     )
                   : const SizedBox.shrink(),
             ),

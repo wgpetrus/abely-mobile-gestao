@@ -24,57 +24,53 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            color: AppColors.neutralLoud,
-            padding: const EdgeInsets.all(AppSpacing.lg),
+            color: AppColors.textPrimary,
+            padding: const EdgeInsets.all(AppSpacing.space16),
             child: Row(
               children: [
-                // Logo
                 const AbelyLogo(
                   texto: ' .Clínica',
-                  cor_logo: AppColors.neutralWhite,
-                  cor_texto: AppColors.neutralMuted,
+                  cor_logo: AppColors.white,
+                  cor_texto: AppColors.textTertiary,
                 ),
                 
                 const Spacer(),
                 
-                // Ícone de notificação
                 GestureDetector(
                   onTap: ao_pressionar_notificacoes,
                   child: const Padding(
-                    padding: EdgeInsets.only(right: AppSpacing.lg),
+                    padding: EdgeInsets.only(right: AppSpacing.space16),
                     child: Icon(
                       FluentIcons.alert_24_regular,
-                      color: AppColors.neutralWhite,
-                      size: 24,
+                      color: AppColors.white,
+                      size: AppIconSize.button,
                     ),
                   ),
                 ),
                 
-                // Botão de clínicas (CC)
                 GestureDetector(
                   onTap: ao_pressionar_clinicas,
                   child: Container(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 6,
-                      vertical: 6,
+                      horizontal: AppSpacing.space8,
+                      vertical: AppSpacing.space8,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.neutralWhite,
-                      borderRadius: BorderRadius.circular(AppRadius.small),
+                      color: AppColors.white,
+                      borderRadius: BorderRadius.circular(AppRadius.sm),
                     ),
                     child: Text(
                       'CC',
                       style: Get.textTheme.labelMedium?.copyWith(
-                            color: AppColors.neutralLoud,
+                            color: AppColors.textPrimary,
                             fontWeight: FontWeight.w600,
                           ),
                     ),
                   ),
                 ),
                 
-                const SizedBox(width: AppSpacing.md),
+                const SizedBox(width: AppSpacing.space12),
                 
-                // Avatar do usuário
                 GestureDetector(
                   onTap: ao_pressionar_perfil,
                   child: Container(
@@ -88,7 +84,7 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
                       child: Text(
                         'JB',
                         style: Get.textTheme.labelLarge?.copyWith(
-                              color: AppColors.neutralWhite,
+                              color: AppColors.white,
                               fontWeight: FontWeight.w600,
                             ),
                       ),
@@ -99,9 +95,8 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
             ),
           ),
           
-          // Divisor
           Divider(
-            color: AppColors.neutralMuted,
+            color: AppColors.textTertiary,
             thickness: 2,
             height: 1,
           ),
@@ -111,5 +106,5 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   @override
-  Size get preferredSize => const Size.fromHeight(AppSpacing.lg * 2 + 40 + 1 + 44);
+  Size get preferredSize => const Size.fromHeight(AppSpacing.space16 * 2 + 40 + 1 + 44);
 }

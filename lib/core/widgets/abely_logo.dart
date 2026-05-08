@@ -14,7 +14,7 @@ class AbelyLogo extends StatelessWidget {
     required this.texto,
     this.tamanho = 32,
     this.cor_logo = AppColors.primary,
-    this.cor_texto = AppColors.neutralMuted,
+    this.cor_texto = AppColors.textTertiary,
   });
 
   @override
@@ -31,7 +31,7 @@ class AbelyLogo extends StatelessWidget {
             BlendMode.srcIn,
           ),
         ),
-        const SizedBox(width: AppSpacing.sm),
+        const SizedBox(width: AppSpacing.space8),
         Text(
           texto,
           style: TextStyle(

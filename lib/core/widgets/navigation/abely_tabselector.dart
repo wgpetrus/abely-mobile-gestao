@@ -58,11 +58,11 @@ class _TabItem extends StatelessWidget {
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.md,
-          vertical: AppSpacing.md,
+          horizontal: AppSpacing.space12,
+          vertical: AppSpacing.space12,
         ),
         decoration: BoxDecoration(
-          color: ativo ? AppColors.neutralWhite : AppColors.neutralInputBackground,
+          color: ativo ? AppColors.white : AppColors.neutral10,
           border: Border(
             top: BorderSide(
               color: ativo ? AppColors.primary : Colors.transparent,
@@ -75,7 +75,7 @@ class _TabItem extends StatelessWidget {
           textAlign: TextAlign.left,
           style: Get.textTheme.bodyMedium?.copyWith(
             fontWeight: ativo ? FontWeight.w600 : FontWeight.w400,
-            color: ativo ? AppColors.neutralLoud : AppColors.neutralMuted,
+            color: ativo ? AppColors.textPrimary : AppColors.textTertiary,
           ),
         ),
       ),

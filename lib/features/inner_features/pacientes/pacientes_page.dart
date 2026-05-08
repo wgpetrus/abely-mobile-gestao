@@ -14,13 +14,11 @@ class PacientesPage extends StatelessWidget {
 
     return Column(
       children: [
-        // Área de busca e filtros
         Container(
-          color: AppColors.neutralWhite,
-          padding: const EdgeInsets.all(AppSpacing.lg),
+          color: AppColors.white,
+          padding: const EdgeInsets.all(AppSpacing.space16),
           child: Row(
             children: [
-              // Campo de busca
               Expanded(
                 child: AbelyTextField(
                   placeholder: 'Buscar por nome ou...',
@@ -29,42 +27,40 @@ class PacientesPage extends StatelessWidget {
                 ),
               ),
               
-              const SizedBox(width: AppSpacing.md),
+              const SizedBox(width: AppSpacing.space12),
               
-              // Botão de ordenação
               GestureDetector(
                 onTap: controller.abrirOrdenacao,
                 child: Container(
                   width: 48,
                   height: 48,
                   decoration: BoxDecoration(
-                    color: AppColors.neutralInputBackground,
-                    border: Border.all(color: AppColors.neutralDisabled),
+                    color: AppColors.neutral10,
+                    border: Border.all(color: AppColors.neutral30),
                   ),
                   child: const Icon(
                     FluentIcons.text_sort_ascending_24_regular,
-                    color: AppColors.neutralMuted,
-                    size: 20,
+                    color: AppColors.textTertiary,
+                    size: AppIconSize.input,
                   ),
                 ),
               ),
               
-              const SizedBox(width: AppSpacing.md),
+              const SizedBox(width: AppSpacing.space12),
               
-              // Botão de filtro
               GestureDetector(
                 onTap: controller.abrirFiltros,
                 child: Container(
                   width: 48,
                   height: 48,
                   decoration: BoxDecoration(
-                    color: AppColors.neutralInputBackground,
-                    border: Border.all(color: AppColors.neutralDisabled),
+                    color: AppColors.neutral10,
+                    border: Border.all(color: AppColors.neutral30),
                   ),
                   child: const Icon(
                     FluentIcons.filter_24_regular,
-                    color: AppColors.neutralMuted,
-                    size: 20,
+                    color: AppColors.textTertiary,
+                    size: AppIconSize.input,
                   ),
                 ),
               ),
@@ -72,10 +68,9 @@ class PacientesPage extends StatelessWidget {
           ),
         ),
         
-        // Lista de pacientes
         Expanded(
           child: Obx(() => ListView.builder(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.space16),
             itemCount: controller.pacientes.length,
             itemBuilder: (context, index) {
               final paciente = controller.pacientes[index];
@@ -106,15 +101,15 @@ class _PacienteCard extends StatelessWidget {
   Color _getConvenioColor(String convenio) {
     switch (convenio) {
       case 'Particular':
-        return AppColors.neutralMuted;
+        return AppColors.textTertiary;
       case 'SulAmérica':
-        return AppColors.secondary;
+        return AppColors.info;
       case 'Bradesco Saúde':
         return AppColors.error;
       case 'Unimed':
         return AppColors.success;
       default:
-        return AppColors.neutralMuted;
+        return AppColors.textTertiary;
     }
   }
 
@@ -129,12 +124,12 @@ class _PacienteCard extends StatelessWidget {
     return GestureDetector(
       onTap: ao_clicar,
       child: Container(
-        margin: const EdgeInsets.only(bottom: AppSpacing.md),
-        padding: const EdgeInsets.all(AppSpacing.lg),
+        margin: const EdgeInsets.only(bottom: AppSpacing.space12),
+        padding: const EdgeInsets.all(AppSpacing.space16),
         decoration: BoxDecoration(
-          color: AppColors.neutralInputBackground,
-          border: Border.all(color: AppColors.neutralDisabled),
-          borderRadius: BorderRadius.circular(AppRadius.small),
+          color: AppColors.neutral10,
+          border: Border.all(color: AppColors.neutral30),
+          borderRadius: BorderRadius.circular(AppRadius.sm),
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -151,14 +146,14 @@ class _PacienteCard extends StatelessWidget {
                 child: Text(
                   paciente['iniciais'] ?? '',
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        color: AppColors.neutralWhite,
+                        color: AppColors.white,
                         fontWeight: FontWeight.w600,
                       ),
                 ),
               ),
             ),
             
-            const SizedBox(width: AppSpacing.md),
+            const SizedBox(width: AppSpacing.space12),
             
             // Informações
             Expanded(
@@ -168,7 +163,7 @@ class _PacienteCard extends StatelessWidget {
                   Text(
                     paciente['nome'] ?? '',
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          color: AppColors.neutralLoud,
+                          color: AppColors.textPrimary,
                           fontWeight: FontWeight.w600,
                         ),
                   ),
@@ -176,18 +171,18 @@ class _PacienteCard extends StatelessWidget {
                   Text(
                     paciente['email'] ?? '',
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: AppColors.neutralNormal,
+                          color: AppColors.textSecondary,
                         ),
                   ),
-                  const SizedBox(height: AppSpacing.sm),
+                  const SizedBox(height: AppSpacing.space8),
                   Container(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.sm,
+                      horizontal: AppSpacing.space8,
                       vertical: 4,
                     ),
                     decoration: BoxDecoration(
                       color: _getConvenioColor(convenio).withOpacity(0.1),
-                      borderRadius: BorderRadius.circular(AppRadius.small),
+                      borderRadius: BorderRadius.circular(AppRadius.sm),
                     ),
                     child: Text(
                       convenio,
@@ -201,15 +196,15 @@ class _PacienteCard extends StatelessWidget {
               ),
             ),
             
-            const SizedBox(width: AppSpacing.sm),
+            const SizedBox(width: AppSpacing.space8),
             
             // Menu de ações
             GestureDetector(
               onTap: ao_pressionar_menu,
               child: const Icon(
                 FluentIcons.more_vertical_24_regular,
-                color: AppColors.neutralMuted,
-                size: 20,
+                color: AppColors.textTertiary,
+                size: AppIconSize.input,
               ),
             ),
           ],

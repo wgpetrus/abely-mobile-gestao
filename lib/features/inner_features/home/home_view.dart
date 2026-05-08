@@ -19,7 +19,7 @@ class HomeView extends StatelessWidget {
     final controller = Get.find<HomeController>();
 
     return Scaffold(
-      backgroundColor: AppColors.neutralWhite,
+      backgroundColor: AppColors.white,
       appBar: HomeAppBar(
         ao_pressionar_notificacoes: controller.abrirNotificacoes,
         ao_pressionar_clinicas: controller.abrirMenuClinicas,
@@ -37,10 +37,10 @@ class HomeView extends StatelessWidget {
       )),
       bottomNavigationBar: Obx(() => Container(
         decoration: BoxDecoration(
-          color: AppColors.neutralWhite,
+          color: AppColors.white,
           boxShadow: [
             BoxShadow(
-              color: AppColors.neutralLoud.withOpacity(0.1),
+              color: AppColors.textPrimary.withOpacity(0.1),
               blurRadius: 8,
               offset: const Offset(0, -2),
             ),
@@ -49,8 +49,8 @@ class HomeView extends StatelessWidget {
         child: SafeArea(
           child: Padding(
             padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.xs,
-              vertical: AppSpacing.sm,
+              horizontal: AppSpacing.space4,
+              vertical: AppSpacing.space8,
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -102,7 +102,7 @@ class HomeView extends StatelessWidget {
               shape: const CircleBorder(),
               child: const Icon(
                 FluentIcons.add_24_filled,
-                color: AppColors.neutralWhite,
+                color: AppColors.white,
               ),
             )
           : const SizedBox.shrink()),
@@ -132,22 +132,22 @@ class _BottomNavItem extends StatelessWidget {
         onTap: ao_pressionar,
         child: Container(
           padding: const EdgeInsets.symmetric(
-            vertical: AppSpacing.xs,
+            vertical: AppSpacing.space4,
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(
                 ativo ? icone_ativo : icone,
-                color: ativo ? AppColors.primary : AppColors.neutralMuted,
-                size: 24,
+                color: ativo ? AppColors.primary : AppColors.textTertiary,
+                size: AppIconSize.button,
               ),
-              const SizedBox(height: 4),
+              const SizedBox(height: AppSpacing.space4),
               Text(
                 label,
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: ativo ? AppColors.primary : AppColors.neutralMuted,
+                      color: ativo ? AppColors.primary : AppColors.textTertiary,
                       fontWeight: ativo ? FontWeight.w600 : FontWeight.w400,
                     ),
               ),
@@ -170,7 +170,7 @@ class _PlaceholderPage extends StatelessWidget {
       child: Text(
         titulo,
         style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-              color: AppColors.neutralMuted,
+              color: AppColors.textTertiary,
             ),
       ),
     );

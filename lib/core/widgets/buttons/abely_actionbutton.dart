@@ -25,7 +25,7 @@ class AbelyActionButton extends StatelessWidget {
     required this.icone,
     required this.texto,
     this.onTap,
-    this.cor_fundo = AppColors.primary50,
+    this.cor_fundo = AppColors.purple10,
     this.cor_icone = AppColors.primary,
     this.cor_texto = AppColors.primary,
   });
@@ -36,12 +36,12 @@ class AbelyActionButton extends StatelessWidget {
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.md,
-          vertical: AppSpacing.sm,
+          horizontal: AppSpacing.space12,
+          vertical: AppSpacing.space8,
         ),
         decoration: BoxDecoration(
           color: cor_fundo,
-          borderRadius: BorderRadius.circular(AppRadius.medium),
+          borderRadius: BorderRadius.circular(AppRadius.md),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -49,9 +49,9 @@ class AbelyActionButton extends StatelessWidget {
             Icon(
               icone,
               color: cor_icone,
-              size: 20,
+              size: AppIconSize.input,
             ),
-            const SizedBox(height: 4),
+            const SizedBox(height: AppSpacing.space4),
             Text(
               texto,
               style: Get.textTheme.labelSmall?.copyWith(

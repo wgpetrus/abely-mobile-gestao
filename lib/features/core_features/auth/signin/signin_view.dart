@@ -17,33 +17,31 @@ class SignInView extends StatelessWidget {
     final controller = Get.put(SignInController());
 
     return Scaffold(
-      backgroundColor: AppColors.neutralWhite,
+      backgroundColor: AppColors.white,
       appBar: const AbelyAppBar(),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(AppSpacing.lg),
+          padding: const EdgeInsets.all(AppSpacing.space16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const SizedBox(height: AppSpacing.lg),
+              const SizedBox(height: AppSpacing.space16),
               
-              // Título
               Text(
                 'Efetue login na Plataforma',
                 style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                      color: AppColors.neutralLoud,
+                      color: AppColors.textPrimary,
                       fontSize: 40,
                       fontWeight: FontWeight.bold,
                     ),
               ),
               
-              const SizedBox(height: AppSpacing.md),
+              const SizedBox(height: AppSpacing.space12),
               
-              // Subtítulo com link
               RichText(
                 text: TextSpan(
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: AppColors.neutralNormal,
+                        color: AppColors.textSecondary,
                         fontSize: 14,
                       ),
                   children: [
@@ -66,9 +64,8 @@ class SignInView extends StatelessWidget {
                 ),
               ),
               
-              const SizedBox(height: AppSpacing.xl),
+              const SizedBox(height: AppSpacing.space24),
               
-              // Campo E-mail
               AbelyTextField(
                 label: 'E-mail',
                 placeholder: 'voce@gerenciar.com',
@@ -76,9 +73,8 @@ class SignInView extends StatelessWidget {
                 keyboardType: TextInputType.emailAddress,
               ),
               
-              const SizedBox(height: AppSpacing.lg),
+              const SizedBox(height: AppSpacing.space16),
               
-              // Campo Senha
               AbelyTextField(
                 label: 'Senha',
                 placeholder: 'Sua senha',
@@ -86,7 +82,7 @@ class SignInView extends StatelessWidget {
                 is_password: true,
               ),
               
-              const SizedBox(height: AppSpacing.md),
+              const SizedBox(height: AppSpacing.space12),
               
               // Link Esqueceu a senha
               Align(
@@ -103,30 +99,27 @@ class SignInView extends StatelessWidget {
                 ),
               ),
               
-              const SizedBox(height: AppSpacing.xl),
+              const SizedBox(height: AppSpacing.space24),
               
-              // Botão Entrar
               AbelyButton.primary(
                 texto: 'Entrar',
                 onTap: controller.fazerLogin,
                 icone: FluentIcons.arrow_right_24_regular,
               ),
               
-              const SizedBox(height: AppSpacing.xl),
+              const SizedBox(height: AppSpacing.space24),
               
-              // Divisor
               const AbelyDivider(texto: 'Opções alternativas'),
               
-              const SizedBox(height: AppSpacing.lg),
+              const SizedBox(height: AppSpacing.space16),
               
-              // Botão Google
               AbelyButton.outline(
                 texto: 'Entrar com Google',
                 onTap: controller.loginGoogle,
                 icone: Brand(Brands.google),
               ),
               
-              const SizedBox(height: AppSpacing.md),
+              const SizedBox(height: AppSpacing.space12),
               
               // Botão Microsoft
               AbelyButton.outline(

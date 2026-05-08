@@ -32,27 +32,26 @@ class AbelyAppBar extends StatelessWidget implements PreferredSizeWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            color: fundo_escuro ? AppColors.neutralLoud : AppColors.neutralWhite,
-            padding: const EdgeInsets.all(AppSpacing.lg),
+            color: fundo_escuro ? AppColors.textPrimary : AppColors.white,
+            padding: const EdgeInsets.all(AppSpacing.space16),
             child: Row(
               children: [
-                // Botão voltar ou espaçador
                 if (mostrar_voltar)
                   GestureDetector(
                     onTap: ao_voltar,
                     child: Icon(
                       FluentIcons.arrow_left_24_regular,
                       color: fundo_escuro 
-                          ? AppColors.neutralWhite 
-                          : AppColors.neutralLoud,
+                          ? AppColors.white 
+                          : AppColors.textPrimary,
+                      size: AppIconSize.button,
                     ),
                   )
                 else if (acoes != null && acoes!.isNotEmpty)
-                  const SizedBox(width: 24)
+                  const SizedBox(width: AppIconSize.button)
                 else
                   const SizedBox.shrink(),
                 
-                // Logo centralizada ou Título
                 Expanded(
                   child: Center(
                     child: titulo != null
@@ -61,40 +60,38 @@ class AbelyAppBar extends StatelessWidget implements PreferredSizeWidget {
                             style: Get.textTheme.headlineSmall?.copyWith(
                               fontWeight: FontWeight.w600,
                               color: fundo_escuro 
-                                  ? AppColors.neutralWhite 
-                                  : AppColors.neutralLoud,
+                                  ? AppColors.white 
+                                  : AppColors.textPrimary,
                             ),
                           )
                         : AbelyLogo(
                             texto: texto_logo,
                             cor_logo: fundo_escuro 
-                                ? AppColors.neutralWhite 
+                                ? AppColors.white 
                                 : AppColors.primary,
-                            cor_texto: AppColors.neutralMuted,
+                            cor_texto: AppColors.textTertiary,
                           ),
                   ),
                 ),
                 
-                // Ações à direita ou espaçador
                 if (acoes != null && acoes!.isNotEmpty)
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: acoes!,
                   )
                 else if (mostrar_voltar)
-                  const SizedBox(width: 24)
+                  const SizedBox(width: AppIconSize.button)
                 else
                   const SizedBox.shrink(),
               ],
             ),
           ),
           
-          // Divisor
           if (mostrar_divisor)
             Divider(
               color: fundo_escuro 
-                  ? AppColors.neutralNormal.withOpacity(0.2)
-                  : AppColors.neutralDisabled,
+                  ? AppColors.textSecondary.withOpacity(0.2)
+                  : AppColors.neutral30,
               thickness: 2,
               height: 1,
             ),
@@ -105,6 +102,6 @@ class AbelyAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Size get preferredSize => Size.fromHeight(
-    AppSpacing.lg * 2 + 32 + (mostrar_divisor ? 1 : 0) + 44,
+    AppSpacing.space16 * 2 + 32 + (mostrar_divisor ? 1 : 0) + 44,
   );
 }

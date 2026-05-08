@@ -40,7 +40,6 @@ class _AbelyTextFieldState extends State<AbelyTextField> {
 
   @override
   Widget build(BuildContext context) {
-    // Se tem label, mostra label + campo
     if (widget.label != null && !widget.is_search) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -48,48 +47,45 @@ class _AbelyTextFieldState extends State<AbelyTextField> {
           Text(
             widget.label!,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: AppColors.neutralNormal,
+                  color: AppColors.textSecondary,
                   fontSize: 14,
                 ),
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: AppSpacing.space8),
           _buildTextField(),
         ],
       );
     }
     
-    // Sem label (search ou outros casos)
     return _buildTextField();
   }
 
   Widget _buildTextField() {
     return Container(
       decoration: const BoxDecoration(
-        color: AppColors.neutralInputBackground,
+        color: AppColors.neutral10,
         border: Border(
           bottom: BorderSide(
-            color: AppColors.neutralMuted,
+            color: AppColors.textTertiary,
             width: 1,
           ),
         ),
       ),
       child: Row(
         children: [
-          // Ícone de busca (se for search)
           if (widget.is_search)
             const Padding(
               padding: EdgeInsets.only(
-                left: AppSpacing.md,
-                right: AppSpacing.sm,
+                left: AppSpacing.space12,
+                right: AppSpacing.space8,
               ),
               child: Icon(
                 FluentIcons.search_24_regular,
-                color: AppColors.neutralMuted,
-                size: 20,
+                color: AppColors.textTertiary,
+                size: AppIconSize.input,
               ),
             ),
           
-          // TextField
           Expanded(
             child: TextField(
               controller: widget.controller,
@@ -102,7 +98,7 @@ class _AbelyTextFieldState extends State<AbelyTextField> {
               decoration: InputDecoration(
                 hintText: widget.placeholder,
                 hintStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      color: AppColors.neutralSubdued,
+                      color: AppColors.textDisabled,
                       fontSize: 16,
                     ),
                 filled: false,
@@ -110,10 +106,9 @@ class _AbelyTextFieldState extends State<AbelyTextField> {
                 enabledBorder: InputBorder.none,
                 focusedBorder: InputBorder.none,
                 contentPadding: EdgeInsets.symmetric(
-                  horizontal: widget.is_search ? 0 : AppSpacing.md,
-                  vertical: AppSpacing.md,
+                  horizontal: widget.is_search ? 0 : AppSpacing.space12,
+                  vertical: AppSpacing.space12,
                 ),
-                // Ícone de toggle de senha (se for password)
                 suffixIcon: widget.is_password
                     ? GestureDetector(
                         onTap: _toggleVisibility,
@@ -121,7 +116,8 @@ class _AbelyTextFieldState extends State<AbelyTextField> {
                           _obscure_text
                               ? Icons.visibility_outlined
                               : Icons.visibility_off_outlined,
-                          color: AppColors.neutralMuted,
+                          color: AppColors.textTertiary,
+                          size: AppIconSize.input,
                         ),
                       )
                     : null,
@@ -129,8 +125,7 @@ class _AbelyTextFieldState extends State<AbelyTextField> {
             ),
           ),
           
-          // Espaçamento à direita (se for search)
-          if (widget.is_search) const SizedBox(width: AppSpacing.md),
+          if (widget.is_search) const SizedBox(width: AppSpacing.space12),
         ],
       ),
     );

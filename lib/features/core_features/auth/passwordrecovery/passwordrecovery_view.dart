@@ -15,43 +15,40 @@ class PasswordRecoveryView extends StatelessWidget {
     final controller = Get.put(PasswordRecoveryController());
 
     return Scaffold(
-      backgroundColor: AppColors.neutralWhite,
+      backgroundColor: AppColors.white,
       appBar: AbelyAppBar(
         mostrar_voltar: true,
         ao_voltar: controller.voltarParaLogin,
       ),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(AppSpacing.lg),
+          padding: const EdgeInsets.all(AppSpacing.space16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const SizedBox(height: AppSpacing.lg),
+              const SizedBox(height: AppSpacing.space16),
                     
-                    // Título
                     Text(
                       'Recuperar senha',
                       style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                            color: AppColors.neutralLoud,
+                            color: AppColors.textPrimary,
                             fontSize: 40,
                             fontWeight: FontWeight.bold,
                           ),
                     ),
                     
-                    const SizedBox(height: AppSpacing.md),
+                    const SizedBox(height: AppSpacing.space12),
                     
-                    // Subtítulo
                     Text(
                       'Digite seu e-mail cadastrado e enviaremos um link para redefinir sua senha.',
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: AppColors.neutralNormal,
+                            color: AppColors.textSecondary,
                             fontSize: 14,
                           ),
                     ),
                     
-                    const SizedBox(height: AppSpacing.xl),
+                    const SizedBox(height: AppSpacing.space24),
                     
-                    // Campo E-mail
                     AbelyTextField(
                       label: 'E-mail',
                       placeholder: 'voce@gerenciar.com',
@@ -59,16 +56,15 @@ class PasswordRecoveryView extends StatelessWidget {
                       keyboardType: TextInputType.emailAddress,
                     ),
                     
-                    const SizedBox(height: AppSpacing.xxl),
+                    const SizedBox(height: AppSpacing.space32),
                     
-                    // Botão Enviar
                     Obx(() => AbelyButton.primary(
                       texto: controller.is_loading.value ? 'Enviando...' : 'Enviar link',
                       onTap: controller.is_loading.value ? null : controller.enviarEmail,
                       icone: FluentIcons.mail_24_regular,
                     )),
                     
-                    const SizedBox(height: AppSpacing.lg),
+                    const SizedBox(height: AppSpacing.space16),
                     
               // Link voltar para login
               Center(

@@ -8,7 +8,7 @@ import 'package:abely_mobile_gestao/app_theme.dart';
 /// ```dart
 /// AbelyChip(
 ///   texto: 'Unimed',
-///   cor_fundo: AppColors.primary50,
+///   cor_fundo: AppColors.purple10,
 ///   cor_texto: AppColors.primary,
 /// )
 /// ```
@@ -20,16 +20,16 @@ class AbelyChip extends StatelessWidget {
   const AbelyChip({
     super.key,
     required this.texto,
-    this.cor_fundo = AppColors.neutralInputBackground,
-    this.cor_texto = AppColors.neutralLoud,
+    this.cor_fundo = AppColors.neutral10,
+    this.cor_texto = AppColors.textPrimary,
   });
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.md,
-        vertical: AppSpacing.sm,
+        horizontal: AppSpacing.space12,
+        vertical: AppSpacing.space8,
       ),
       decoration: BoxDecoration(
         color: cor_fundo,

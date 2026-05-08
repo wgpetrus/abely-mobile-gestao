@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
 
@@ -8,7 +9,7 @@ class SnackbarService {
       toastLength: Toast.LENGTH_SHORT,
       gravity: ToastGravity.BOTTOM,
       backgroundColor: AppColors.success,
-      textColor: AppColors.neutralWhite,
+      textColor: AppColors.white,
       fontSize: 14,
     );
   }
@@ -19,7 +20,7 @@ class SnackbarService {
       toastLength: Toast.LENGTH_SHORT,
       gravity: ToastGravity.BOTTOM,
       backgroundColor: AppColors.error,
-      textColor: AppColors.neutralWhite,
+      textColor: AppColors.white,
       fontSize: 14,
     );
   }
@@ -29,8 +30,8 @@ class SnackbarService {
       msg: message,
       toastLength: Toast.LENGTH_SHORT,
       gravity: ToastGravity.BOTTOM,
-      backgroundColor: AppColors.secondary,
-      textColor: AppColors.neutralWhite,
+      backgroundColor: AppColors.info,
+      textColor: AppColors.white,
       fontSize: 14,
     );
   }
@@ -41,7 +42,7 @@ class SnackbarService {
       toastLength: Toast.LENGTH_SHORT,
       gravity: ToastGravity.BOTTOM,
       backgroundColor: AppColors.warning,
-      textColor: AppColors.neutralWhite,
+      textColor: AppColors.white,
       fontSize: 14,
     );
   }
