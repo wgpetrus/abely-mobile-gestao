@@ -51,6 +51,9 @@ class AbelyPeriodSelector extends StatelessWidget {
   }
 }
 
+/// Botão individual de período
+///
+/// Usado internamente pelo AbelyPeriodSelector
 class _PeriodButton extends StatelessWidget {
   final String texto;
   final bool ativo;
@@ -77,10 +80,7 @@ class _PeriodButton extends StatelessWidget {
         ),
         decoration: BoxDecoration(
           color: ativo ? AppColors.textPrimary : Colors.transparent,
-          borderRadius: BorderRadius.horizontal(
-            left: primeiro ? const Radius.circular(AppRadius.sm) : Radius.zero,
-            right: ultimo ? const Radius.circular(AppRadius.sm) : Radius.zero,
-          ),
+          borderRadius: BorderRadius.circular(AppRadius.none),
         ),
         child: Text(
           texto,

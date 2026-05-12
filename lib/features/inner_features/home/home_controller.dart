@@ -3,14 +3,14 @@ import 'package:abely_mobile_gestao/core/helpers/snackbar_service.dart';
 
 /// Gerencia o estado e navegação da tela Home
 class HomeController extends GetxController {
-  final indice_atual = 2.obs; // Inicia em Pacientes (índice 2)
+  final indice_atual = 0.obs; // Inicia em Pacientes (índice 2)
 
   void irParaDashboard() {
     indice_atual.value = 0;
   }
 
   void irParaAgenda() {
-    SnackbarService.info('Agenda em desenvolvimento');
+    indice_atual.value = 1;
   }
 
   void irParaPacientes() {

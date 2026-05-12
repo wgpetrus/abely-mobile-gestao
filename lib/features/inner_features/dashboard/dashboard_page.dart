@@ -5,7 +5,7 @@ import 'package:abely_mobile_gestao/core/widgets/inputs/periodselector_widget.da
 import 'package:abely_mobile_gestao/features/inner_features/dashboard/dashboard_controller.dart';
 import 'package:abely_mobile_gestao/features/inner_features/dashboard/widgets/metriccard_widget.dart';
 import 'package:abely_mobile_gestao/features/inner_features/dashboard/widgets/atendimentoschart_widget.dart';
-import 'package:abely_mobile_gestao/features/inner_features/dashboard/widgets/proximosatendimentos_widget.dart';
+import 'package:abely_mobile_gestao/core/widgets/lists/abely_appointmentlist.dart';
 import 'package:abely_mobile_gestao/features/inner_features/dashboard/widgets/statusdodia_widget.dart';
 import 'package:abely_mobile_gestao/features/inner_features/dashboard/widgets/profissionaisativos_widget.dart';
 import 'package:abely_mobile_gestao/core/helpers/money_formatter.dart';
@@ -133,11 +133,16 @@ class DashboardPage extends StatelessWidget {
                   width: 1,
                 ),
               ),
-              child: Obx(() => ProximosAtendimentos(
+              child: Obx(() => AbelyAppointmentList(
+                titulo: 'Próximos atendimentos',
+                subtitulo: 'Hoje · ${controller.proximos_atendimentos_hoje.value} de ${controller.proximos_atendimentos_total.value}',
                 atendimentos: controller.proximos_atendimentos,
-                hoje: controller.proximos_atendimentos_hoje.value,
-                total: controller.proximos_atendimentos_total.value,
-                ao_ver_agenda: controller.verAgenda,
+                texto_acao: 'Ver agenda',
+                ao_pressionar_acao: controller.verAgenda,
+                ao_iniciar: controller.iniciarAtendimento,
+                ao_reagendar: controller.reagendar,
+                ao_enviar_lembrete: controller.enviarLembrete,
+                ao_cancelar: controller.cancelar,
               )),
             ),
             

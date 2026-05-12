@@ -6,6 +6,7 @@ import 'package:abely_mobile_gestao/features/inner_features/home/home_controller
 import 'package:abely_mobile_gestao/features/inner_features/home/home_binding.dart';
 import 'package:abely_mobile_gestao/features/inner_features/home/widgets/home_appbar.dart';
 import 'package:abely_mobile_gestao/features/inner_features/dashboard/dashboard_page.dart';
+import 'package:abely_mobile_gestao/features/inner_features/agenda/agenda_page.dart';
 import 'package:abely_mobile_gestao/features/inner_features/pacientes/pacientes_page.dart';
 import 'package:abely_mobile_gestao/features/inner_features/pacientes/pacientes_controller.dart';
 
@@ -30,7 +31,7 @@ class HomeView extends StatelessWidget {
         index: controller.indice_atual.value,
         children: const [
           DashboardPage(),
-          _PlaceholderPage(titulo: 'Agenda'),
+          AgendaPage(),
           PacientesPage(),
           _PlaceholderPage(titulo: 'Profissionais'),
           _PlaceholderPage(titulo: 'Configurações'),
@@ -100,7 +101,9 @@ class HomeView extends StatelessWidget {
           ? FloatingActionButton(
               onPressed: () => Get.find<PacientesController>().adicionarPaciente(),
               backgroundColor: AppColors.primary,
-              shape: const CircleBorder(),
+              shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(AppRadius.none)),
+              ),
               child: const Icon(
                 FluentIcons.add_24_filled,
                 color: AppColors.white,

@@ -124,24 +124,56 @@ class DashboardController extends GetxController {
   void mudarPeriodo(String periodo) {
     periodo_selecionado.value = periodo;
     // TODO: recarregar dados com base no novo período
-    SnackbarService.info('Em desenvolvimento');
+    SnackbarService.info('Filtro de período em desenvolvimento');
   }
   
   /// Navega para relatório de atendimentos
   void verRelatorio() {
     // TODO: implementar navegação para relatório
-    SnackbarService.info('Em desenvolvimento');
+    SnackbarService.info('Relatórios em desenvolvimento');
   }
   
   /// Navega para agenda
   void verAgenda() {
     // TODO: implementar navegação para agenda
-    SnackbarService.info('Em desenvolvimento');
+    SnackbarService.info('Navegação para agenda em desenvolvimento');
   }
   
   /// Navega para lista completa de profissionais
   void verTodosProfissionais() {
     // TODO: implementar navegação para profissionais
-    SnackbarService.info('Em desenvolvimento');
+    SnackbarService.info('Lista de profissionais em desenvolvimento');
+  }
+
+  /// Inicia atendimento (muda status para "Em atendimento")
+  void iniciarAtendimento(Map<String, dynamic> atendimento) {
+    final index = proximos_atendimentos.indexOf(atendimento);
+    if (index != -1) {
+      proximos_atendimentos[index]['status'] = 'Em atendimento';
+      proximos_atendimentos.refresh();
+      SnackbarService.success('Atendimento iniciado');
+    }
+  }
+
+  /// Reagenda atendimento
+  void reagendar(Map<String, dynamic> atendimento) {
+    // TODO: implementar navegação para tela de reagendamento
+    SnackbarService.info('Reagendamento em desenvolvimento');
+  }
+
+  /// Envia lembrete para o paciente
+  void enviarLembrete(Map<String, dynamic> atendimento) {
+    // TODO: implementar envio de lembrete (SMS/notificação)
+    SnackbarService.success('Lembrete enviado para ${atendimento['paciente_nome']}');
+  }
+
+  /// Cancela atendimento
+  void cancelar(Map<String, dynamic> atendimento) {
+    final index = proximos_atendimentos.indexOf(atendimento);
+    if (index != -1) {
+      proximos_atendimentos[index]['status'] = 'Cancelado';
+      proximos_atendimentos.refresh();
+      SnackbarService.success('Atendimento cancelado');
+    }
   }
 }

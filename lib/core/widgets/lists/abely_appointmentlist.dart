@@ -2,22 +2,48 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
+import 'package:abely_mobile_gestao/core/widgets/dialogs/atendimentomenu_widget.dart';
 
-/// Widget de próximos atendimentos
+/// Lista de atendimentos com cabeçalho customizável
 /// 
-/// Usado exclusivamente no Dashboard
-class ProximosAtendimentos extends StatelessWidget {
+/// Usado em Dashboard e Agenda para exibir lista de atendimentos
+/// 
+/// Exemplo:
+/// ```dart
+/// AbelyAppointmentList(
+///   titulo: 'Próximos atendimentos',
+///   subtitulo: 'Hoje · 9 de 15',
+///   atendimentos: atendimentos,
+///   texto_acao: 'Ver agenda',
+///   ao_pressionar_acao: () => controller.irParaAgenda(),
+///   ao_iniciar: (atendimento) => controller.iniciar(atendimento),
+///   ao_reagendar: (atendimento) => controller.reagendar(atendimento),
+///   ao_enviar_lembrete: (atendimento) => controller.enviarLembrete(atendimento),
+///   ao_cancelar: (atendimento) => controller.cancelar(atendimento),
+/// )
+/// ```
+class AbelyAppointmentList extends StatelessWidget {
+  final String titulo;
+  final String subtitulo;
   final List<Map<String, dynamic>> atendimentos;
-  final int hoje;
-  final int total;
-  final VoidCallback? ao_ver_agenda;
+  final String? texto_acao;
+  final VoidCallback? ao_pressionar_acao;
+  final Function(Map<String, dynamic>)? ao_iniciar;
+  final Function(Map<String, dynamic>)? ao_reagendar;
+  final Function(Map<String, dynamic>)? ao_enviar_lembrete;
+  final Function(Map<String, dynamic>)? ao_cancelar;
 
-  const ProximosAtendimentos({
+  const AbelyAppointmentList({
     super.key,
+    required this.titulo,
+    required this.subtitulo,
     required this.atendimentos,
-    required this.hoje,
-    required this.total,
-    this.ao_ver_agenda,
+    this.texto_acao,
+    this.ao_pressionar_acao,
+    this.ao_iniciar,
+    this.ao_reagendar,
+    this.ao_enviar_lembrete,
+    this.ao_cancelar,
   });
 
   @override
@@ -35,7 +61,7 @@ class ProximosAtendimentos extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Próximos atendimentos',
+                      titulo,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: Get.textTheme.headlineSmall?.copyWith(
@@ -45,7 +71,7 @@ class ProximosAtendimentos extends StatelessWidget {
                     ),
                     const SizedBox(height: AppSpacing.space4),
                     Text(
-                      'Hoje · $hoje de $total',
+                      subtitulo,
                       style: Get.textTheme.bodyMedium?.copyWith(
                         color: AppColors.textTertiary,
                         fontWeight: FontWeight.w400,
@@ -54,27 +80,29 @@ class ProximosAtendimentos extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(width: AppSpacing.space12),
-              GestureDetector(
-                onTap: ao_ver_agenda,
-                child: Row(
-                  children: [
-                    Text(
-                      'Ver agenda',
-                      style: Get.textTheme.labelLarge?.copyWith(
-                        color: AppColors.info,
-                        fontWeight: FontWeight.w600,
+              if (texto_acao != null && ao_pressionar_acao != null) ...[
+                const SizedBox(width: AppSpacing.space12),
+                GestureDetector(
+                  onTap: ao_pressionar_acao,
+                  child: Row(
+                    children: [
+                      Text(
+                        texto_acao!,
+                        style: Get.textTheme.labelLarge?.copyWith(
+                          color: AppColors.info,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: AppSpacing.space4),
-                    Icon(
-                      FluentIcons.arrow_right_24_regular,
-                      color: AppColors.info,
-                      size: 16,
-                    ),
-                  ],
+                      const SizedBox(width: AppSpacing.space4),
+                      Icon(
+                        FluentIcons.arrow_right_24_regular,
+                        color: AppColors.info,
+                        size: 16,
+                      ),
+                    ],
+                  ),
                 ),
-              ),
+              ],
             ],
           ),
         ),
@@ -92,12 +120,17 @@ class ProximosAtendimentos extends StatelessWidget {
           
           return Column(
             children: [
-              _AtendimentoItem(
+              _AbelyAppointmentItem(
                 horario: atendimento['horario'] as String,
                 paciente_nome: atendimento['paciente_nome'] as String,
                 profissional: atendimento['profissional'] as String,
                 tipo: atendimento['tipo'] as String,
                 status: atendimento['status'] as String,
+                atendimento: atendimento,
+                ao_iniciar: ao_iniciar,
+                ao_reagendar: ao_reagendar,
+                ao_enviar_lembrete: ao_enviar_lembrete,
+                ao_cancelar: ao_cancelar,
               ),
               if (mostrar_divisor)
                 Divider(
@@ -113,19 +146,32 @@ class ProximosAtendimentos extends StatelessWidget {
   }
 }
 
-class _AtendimentoItem extends StatelessWidget {
+/// Item individual de atendimento com informações e menu de ações
+///
+/// Usado internamente pelo AbelyAppointmentList
+class _AbelyAppointmentItem extends StatelessWidget {
   final String horario;
   final String paciente_nome;
   final String profissional;
   final String tipo;
   final String status;
+  final Map<String, dynamic> atendimento;
+  final Function(Map<String, dynamic>)? ao_iniciar;
+  final Function(Map<String, dynamic>)? ao_reagendar;
+  final Function(Map<String, dynamic>)? ao_enviar_lembrete;
+  final Function(Map<String, dynamic>)? ao_cancelar;
 
-  const _AtendimentoItem({
+  const _AbelyAppointmentItem({
     required this.horario,
     required this.paciente_nome,
     required this.profissional,
     required this.tipo,
     required this.status,
+    required this.atendimento,
+    this.ao_iniciar,
+    this.ao_reagendar,
+    this.ao_enviar_lembrete,
+    this.ao_cancelar,
   });
 
   Color _getStatusColor() {
@@ -222,10 +268,27 @@ class _AtendimentoItem extends StatelessWidget {
             ),
           ),
           const SizedBox(width: AppSpacing.space8),
-          Icon(
-            FluentIcons.more_vertical_24_regular,
-            color: AppColors.textTertiary,
-            size: 20,
+          Builder(
+            builder: (context) => GestureDetector(
+              onTap: () {
+                // Só abre menu se pelo menos uma ação foi fornecida
+                if (ao_iniciar != null || ao_reagendar != null || 
+                    ao_enviar_lembrete != null || ao_cancelar != null) {
+                  AtendimentoMenu.exibir(
+                    context,
+                    ao_iniciar: () => ao_iniciar?.call(atendimento),
+                    ao_reagendar: () => ao_reagendar?.call(atendimento),
+                    ao_enviar_lembrete: () => ao_enviar_lembrete?.call(atendimento),
+                    ao_cancelar: () => ao_cancelar?.call(atendimento),
+                  );
+                }
+              },
+              child: Icon(
+                FluentIcons.more_vertical_24_regular,
+                color: AppColors.textTertiary,
+                size: 20,
+              ),
+            ),
           ),
         ],
       ),
