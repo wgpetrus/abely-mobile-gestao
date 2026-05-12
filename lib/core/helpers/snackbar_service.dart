@@ -10,7 +10,6 @@ class SnackbarService {
       gravity: ToastGravity.BOTTOM,
       backgroundColor: AppColors.success,
       textColor: AppColors.white,
-      fontSize: 14,
     );
   }
 
@@ -21,7 +20,6 @@ class SnackbarService {
       gravity: ToastGravity.BOTTOM,
       backgroundColor: AppColors.error,
       textColor: AppColors.white,
-      fontSize: 14,
     );
   }
 
@@ -32,7 +30,6 @@ class SnackbarService {
       gravity: ToastGravity.BOTTOM,
       backgroundColor: AppColors.info,
       textColor: AppColors.white,
-      fontSize: 14,
     );
   }
 
@@ -43,7 +40,6 @@ class SnackbarService {
       gravity: ToastGravity.BOTTOM,
       backgroundColor: AppColors.warning,
       textColor: AppColors.white,
-      fontSize: 14,
     );
   }
 }

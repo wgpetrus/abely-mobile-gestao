@@ -35,6 +35,12 @@ dependencies:
   
   # Toast Messages
   fluttertoast: ^8.2.8
+  
+  # Formatação de números e datas
+  intl: ^0.19.0
+  
+  # Gráficos
+  syncfusion_flutter_charts: ^27.2.5
 
 dev_dependencies:
   flutter_test:

@@ -78,7 +78,6 @@ class AbelyButton extends StatelessWidget {
               textAlign: TextAlign.left,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     color: isDisabled ? AppColors.textDisabled : textColor,
-                    fontSize: 16,
                   ),
             ),
             

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
 
 /// Widget de logo do Abely com texto complementar
@@ -34,7 +35,7 @@ class AbelyLogo extends StatelessWidget {
         const SizedBox(width: AppSpacing.space8),
         Text(
           texto,
-          style: TextStyle(
+          style: Get.textTheme.titleLarge?.copyWith(
             fontSize: tamanho * 0.6,
             fontWeight: FontWeight.w600,
             color: cor_texto,

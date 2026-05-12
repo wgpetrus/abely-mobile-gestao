@@ -19,7 +19,7 @@ class OtpView extends StatelessWidget {
     final defaultPinTheme = PinTheme(
       width: 64,
       height: 72,
-      textStyle: const TextStyle(
+      textStyle: Get.textTheme.headlineMedium?.copyWith(
         fontSize: 28,
         fontWeight: FontWeight.w600,
         color: AppColors.neutral90,
@@ -97,7 +97,7 @@ class OtpView extends StatelessWidget {
                     const TextSpan(text: 'Enviamos um código de 6 dígitos para '),
                     TextSpan(
                       text: controller.email.value,
-                      style: const TextStyle(
+                      style: Get.textTheme.bodyMedium?.copyWith(
                         fontWeight: FontWeight.w600,
                         color: AppColors.textPrimary,
                       ),

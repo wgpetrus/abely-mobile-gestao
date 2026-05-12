@@ -6,7 +6,7 @@ class HomeController extends GetxController {
   final indice_atual = 2.obs; // Inicia em Pacientes (índice 2)
 
   void irParaDashboard() {
-    SnackbarService.info('Dashboard em desenvolvimento');
+    indice_atual.value = 0;
   }
 
   void irParaAgenda() {

@@ -167,7 +167,7 @@ class _PacienteCard extends StatelessWidget {
                           fontWeight: FontWeight.w600,
                         ),
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: AppSpacing.space4),
                   Text(
                     paciente['email'] ?? '',
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
@@ -178,7 +178,7 @@ class _PacienteCard extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: AppSpacing.space8,
-                      vertical: 4,
+                      vertical: AppSpacing.space4,
                     ),
                     decoration: BoxDecoration(
                       color: _getConvenioColor(convenio).withOpacity(0.1),

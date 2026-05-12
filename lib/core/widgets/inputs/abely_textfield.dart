@@ -48,7 +48,6 @@ class _AbelyTextFieldState extends State<AbelyTextField> {
             widget.label!,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: AppColors.textSecondary,
-                  fontSize: 14,
                 ),
           ),
           const SizedBox(height: AppSpacing.space8),
@@ -92,14 +91,11 @@ class _AbelyTextFieldState extends State<AbelyTextField> {
               keyboardType: widget.keyboardType,
               obscureText: widget.is_password && _obscure_text,
               onChanged: widget.onChanged,
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    fontSize: 16,
-                  ),
+              style: Theme.of(context).textTheme.bodyLarge,
               decoration: InputDecoration(
                 hintText: widget.placeholder,
                 hintStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
                       color: AppColors.textDisabled,
-                      fontSize: 16,
                     ),
                 filled: false,
                 border: InputBorder.none,
@@ -114,8 +110,8 @@ class _AbelyTextFieldState extends State<AbelyTextField> {
                         onTap: _toggleVisibility,
                         child: Icon(
                           _obscure_text
-                              ? Icons.visibility_outlined
-                              : Icons.visibility_off_outlined,
+                              ? FluentIcons.eye_24_regular
+                              : FluentIcons.eye_off_24_regular,
                           color: AppColors.textTertiary,
                           size: AppIconSize.input,
                         ),

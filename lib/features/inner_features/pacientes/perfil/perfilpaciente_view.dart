@@ -200,14 +200,13 @@ class PerfilPacienteView extends StatelessWidget {
                 child: GestureDetector(
                   onTap: controller.cancelar,
                   child: Container(
-                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    padding: const EdgeInsets.symmetric(vertical: AppSpacing.space16),
                     color: AppColors.textPrimary,
                     child: Center(
                       child: Text(
                         'Cancelar',
                         style: Get.textTheme.titleMedium?.copyWith(
                               color: AppColors.white,
-                              fontSize: 16,
                             ),
                       ),
                     ),
@@ -218,14 +217,13 @@ class PerfilPacienteView extends StatelessWidget {
                 child: GestureDetector(
                   onTap: controller.salvar,
                   child: Container(
-                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    padding: const EdgeInsets.symmetric(vertical: AppSpacing.space16),
                     color: AppColors.primary,
                     child: Center(
                       child: Text(
                         'Salvar',
                         style: Get.textTheme.titleMedium?.copyWith(
                               color: AppColors.white,
-                              fontSize: 16,
                             ),
                       ),
                     ),

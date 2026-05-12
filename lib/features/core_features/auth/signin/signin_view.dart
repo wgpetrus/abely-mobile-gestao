@@ -41,7 +41,6 @@ class SignInView extends StatelessWidget {
                 text: TextSpan(
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         color: AppColors.textSecondary,
-                        fontSize: 14,
                       ),
                   children: [
                     const TextSpan(
@@ -54,7 +53,6 @@ class SignInView extends StatelessWidget {
                           'Fale com um especialista',
                           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                                 color: AppColors.primary,
-                                fontSize: 14,
                               ),
                         ),
                       ),
@@ -97,7 +95,6 @@ class SignInView extends StatelessWidget {
                     'Esqueceu a senha?',
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           color: AppColors.primary,
-                          fontSize: 14,
                         ),
                   ),
                 ),

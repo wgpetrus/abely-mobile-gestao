@@ -1,0 +1,71 @@
+Feature: Dashboard
+Camada: inner_features
+Tipo: Página de visualização de métricas e indicadores
+
+---
+
+Objetivo:
+Exibir visão geral da clínica com métricas principais, gráficos de atendimentos, próximos agendamentos, status do dia e profissionais ativos.
+
+---
+
+Estrutura:
+
+dashboard_page.dart
+- Página principal do dashboard
+- Usa DashboardController via Get.find (registrado no HomeBinding)
+- Layout em SingleChildScrollView com cards de métricas
+
+dashboard_controller.dart
+- Gerencia estado das métricas e dados do dashboard
+- Carrega dados mockados (fase MVP)
+- Métodos de navegação para outras telas (agenda, relatórios, profissionais)
+- Controla período selecionado (hoje, semana, mês)
+
+widgets/
+- metriccard_widget.dart: Card de métrica com valor, variação e comparação
+- atendimentoschart_widget.dart: Gráfico de barras de atendimentos (Syncfusion)
+- proximosatendimentos_widget.dart: Lista de próximos atendimentos do dia
+- statusdodia_widget.dart: Status dos atendimentos (confirmados, aguardando, etc)
+- profissionaisativos_widget.dart: Lista de profissionais com atendimentos hoje
+
+---
+
+Fluxo principal:
+1. HomeView carrega DashboardPage como primeira aba
+2. DashboardController já está registrado no HomeBinding
+3. Dashboard busca dados mockados e exibe métricas
+4. Usuário pode mudar período (hoje/semana/mês) via AbelyPeriodSelector
+5. Usuário pode navegar para agenda, relatórios ou lista de profissionais
+
+---
+
+Dependências externas:
+- DashboardController (registrado no HomeBinding)
+- MoneyFormatter (para formatar receita)
+- AbelyPeriodSelector (widget core para seleção de período)
+- Syncfusion Charts (para gráfico de atendimentos)
+- MockData (dados mockados para MVP)
+
+---
+
+Decisões de arquitetura:
+- Controller registrado no HomeBinding (não tem binding próprio)
+- Widgets específicos do dashboard ficam em widgets/ (não são reutilizáveis)
+- Usa dados mockados enquanto backend não está pronto
+- Métricas calculadas no controller baseadas no período selecionado
+- Navegação para outras telas via métodos do controller
+
+---
+
+Regras de negócio:
+- Métricas mostram comparação com período anterior
+- Variação positiva = verde, negativa = vermelho
+- Próximos atendimentos filtrados por "hoje"
+- Status do dia mostra distribuição de atendimentos
+- Profissionais ativos = profissionais com atendimentos hoje
+
+---
+
+Fase atual: MVP com dados mockados
+Próximos passos: Integrar com dados reais
