@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+import 'package:carbon_icons/carbon_icons.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
 import 'package:abely_mobile_gestao/core/data/mock_data.dart';
 import 'package:abely_mobile_gestao/core/widgets/scaffold/abely_appbar.dart';
@@ -94,7 +94,7 @@ class PerfilPacienteView extends StatelessWidget {
                         SizedBox(
                           width: 80,
                           child: AbelyActionButton(
-                            icone: FluentIcons.call_24_regular,
+                            icone: CarbonIcons.phone,
                             texto: 'Ligar',
                             onTap: controller.fazerLigacao,
                             cor_fundo: AppColors.purple10,
@@ -106,7 +106,7 @@ class PerfilPacienteView extends StatelessWidget {
                         SizedBox(
                           width: 80,
                           child: AbelyActionButton(
-                            icone: FluentIcons.mail_24_regular,
+                            icone: CarbonIcons.email,
                             texto: 'E-mail',
                             onTap: controller.enviarEmail,
                             cor_fundo: AppColors.purple10,

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+import 'package:carbon_icons/carbon_icons.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
 import 'package:abely_mobile_gestao/core/widgets/abely_logo.dart';
 import 'package:abely_mobile_gestao/core/widgets/abely_divider.dart';
@@ -29,67 +29,78 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
             padding: const EdgeInsets.all(AppSpacing.space16),
             child: Row(
               children: [
-                const AbelyLogo(
-                  texto: ' .Clínica',
-                  cor_logo: AppColors.white,
-                  cor_texto: AppColors.textTertiary,
-                ),
+                AbelyLogo.dark(),
 
                 const Spacer(),
 
                 GestureDetector(
                   onTap: ao_pressionar_notificacoes,
                   child: const Padding(
-                    padding: EdgeInsets.only(right: AppSpacing.space16),
+                    padding: EdgeInsets.only(right: AppSpacing.space24),
                     child: Icon(
-                      FluentIcons.alert_24_regular,
+                      CarbonIcons.notification,
                       color: AppColors.white,
                       size: AppIconSize.button,
                     ),
                   ),
                 ),
 
-                GestureDetector(
-                  onTap: ao_pressionar_clinicas,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.space8,
-                      vertical: AppSpacing.space8,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.white,
-                      borderRadius: BorderRadius.circular(AppRadius.sm),
-                    ),
-                    child: Text(
-                      'CC',
-                      style: Get.textTheme.labelMedium?.copyWith(
-                        color: AppColors.textPrimary,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                ),
-
-                const SizedBox(width: AppSpacing.space12),
-
-                GestureDetector(
-                  onTap: ao_pressionar_perfil,
-                  child: Container(
-                    width: 40,
-                    height: 40,
-                    decoration: const BoxDecoration(
-                      color: AppColors.primary,
-                      shape: BoxShape.circle,
-                    ),
-                    child: Center(
-                      child: Text(
-                        'JB',
-                        style: Get.textTheme.labelLarge?.copyWith(
-                          color: AppColors.white,
-                          fontWeight: FontWeight.w600,
+                SizedBox(
+                  width: 60,
+                  height: 40,
+                  child: Stack(
+                    children: [
+                      Positioned(
+                        left: 0,
+                        child: GestureDetector(
+                          onTap: ao_pressionar_clinicas,
+                          child: Container(
+                            width: 40,
+                            height: 40,
+                            decoration: const BoxDecoration(
+                              color: AppColors.primary,
+                              shape: BoxShape.circle,
+                            ),
+                            child: Center(
+                              child: Text(
+                                'CC',
+                                style: Get.textTheme.labelLarge?.copyWith(
+                                  color: AppColors.white,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                          ),
                         ),
                       ),
-                    ),
+                      Positioned(
+                        right: 0,
+                        child: GestureDetector(
+                          onTap: ao_pressionar_perfil,
+                          child: Container(
+                            width: 40,
+                            height: 40,
+                            decoration: BoxDecoration(
+                              color: AppColors.white,
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: AppColors.textPrimary,
+                                width: 2,
+                              ),
+                            ),
+                            child: Center(
+                              child: Text(
+                                'JB',
+                                style: Get.textTheme.labelLarge?.copyWith(
+                                  color: AppColors.textPrimary,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],

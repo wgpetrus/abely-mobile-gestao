@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+import 'package:carbon_icons/carbon_icons.dart';
 import 'package:icons_plus/icons_plus.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
 import 'package:abely_mobile_gestao/core/widgets/scaffold/abely_appbar.dart';
@@ -104,7 +104,7 @@ class SignInView extends StatelessWidget {
               AbelyButton.primary(
                 texto: 'Entrar',
                 onTap: controller.fazerLogin,
-                icone: FluentIcons.arrow_right_24_regular,
+                icone: CarbonIcons.arrow_right,
               ),
 
               const SizedBox(height: AppSpacing.space24),

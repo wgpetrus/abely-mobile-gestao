@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+import 'package:carbon_icons/carbon_icons.dart';
+import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
 import 'package:abely_mobile_gestao/features/inner_features/home/home_controller.dart';
 import 'package:abely_mobile_gestao/features/inner_features/home/widgets/home_appbar.dart';
@@ -8,9 +9,118 @@ import 'package:abely_mobile_gestao/features/inner_features/dashboard/dashboard_
 import 'package:abely_mobile_gestao/features/inner_features/agenda/agenda_page.dart';
 import 'package:abely_mobile_gestao/features/inner_features/pacientes/pacientes_page.dart';
 import 'package:abely_mobile_gestao/features/inner_features/pacientes/pacientes_controller.dart';
+import 'package:abely_mobile_gestao/features/inner_features/agenda/widgets/novoagendamento_dialog.dart';
 
 class HomeView extends StatelessWidget {
   const HomeView({super.key});
+
+  List<Widget> _construir_telas() {
+    return const [
+      DashboardPage(),
+      AgendaPage(),
+      PacientesPage(),
+      _PlaceholderPage(titulo: 'Profissionais'),
+      _PlaceholderPage(titulo: 'Configurações'),
+    ];
+  }
+
+  List<PersistentBottomNavBarItem> _construir_itens_nav() {
+    return [
+      PersistentBottomNavBarItem(
+        icon: const Icon(CarbonIcons.dashboard),
+        inactiveIcon: const Icon(CarbonIcons.dashboard),
+        title: 'Dashboard',
+        activeColorPrimary: AppColors.primary,
+        activeColorSecondary: AppColors.textPrimary,
+        inactiveColorPrimary: AppColors.textTertiary,
+      ),
+      PersistentBottomNavBarItem(
+        icon: const Icon(CarbonIcons.calendar),
+        inactiveIcon: const Icon(CarbonIcons.calendar),
+        title: 'Agenda',
+        activeColorPrimary: AppColors.primary,
+        activeColorSecondary: AppColors.textPrimary,
+        inactiveColorPrimary: AppColors.textTertiary,
+      ),
+      PersistentBottomNavBarItem(
+        icon: const Icon(CarbonIcons.user_multiple),
+        inactiveIcon: const Icon(CarbonIcons.user_multiple),
+        title: 'Pacientes',
+        activeColorPrimary: AppColors.primary,
+        activeColorSecondary: AppColors.textPrimary,
+        inactiveColorPrimary: AppColors.textTertiary,
+      ),
+      PersistentBottomNavBarItem(
+        icon: const Icon(CarbonIcons.events),
+        inactiveIcon: const Icon(CarbonIcons.events),
+        title: 'Profissionais',
+        activeColorPrimary: AppColors.primary,
+        activeColorSecondary: AppColors.textPrimary,
+        inactiveColorPrimary: AppColors.textTertiary,
+        onPressed: (context) {
+          Get.find<HomeController>().irParaProfissionais();
+        },
+      ),
+      PersistentBottomNavBarItem(
+        icon: const Icon(CarbonIcons.settings),
+        inactiveIcon: const Icon(CarbonIcons.settings),
+        title: 'Config',
+        activeColorPrimary: AppColors.primary,
+        activeColorSecondary: AppColors.textPrimary,
+        inactiveColorPrimary: AppColors.textTertiary,
+        onPressed: (context) {
+          Get.find<HomeController>().irParaConfiguracoes();
+        },
+      ),
+    ];
+  }
+
+  Widget? _construir_fab(BuildContext context, int indice_aba) {
+    switch (indice_aba) {
+      case 1:
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 72.0),
+          child: FloatingActionButton(
+            onPressed: () {
+              showDialog(
+                context: context,
+                barrierColor: Colors.black.withOpacity(0.4),
+                barrierDismissible: true,
+                builder: (context) => const NovoAgendamentoDialog(),
+              );
+            },
+            backgroundColor: AppColors.primary,
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.all(Radius.circular(AppRadius.none)),
+            ),
+            child: const Icon(
+              CarbonIcons.add,
+              color: AppColors.white,
+              size: AppIconSize.button,
+            ),
+          ),
+        );
+      case 2:
+        final pacientes_controller = Get.find<PacientesController>();
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 72.0),
+          child: FloatingActionButton(
+            onPressed: pacientes_controller.adicionarPaciente,
+            backgroundColor: AppColors.primary,
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.all(Radius.circular(AppRadius.none)),
+            ),
+            child: const Icon(
+              CarbonIcons.add,
+              color: AppColors.white,
+              size: AppIconSize.button,
+            ),
+          ),
+        );
+      default:
+        return null;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -23,143 +133,47 @@ class HomeView extends StatelessWidget {
         ao_pressionar_clinicas: controller.abrirMenuClinicas,
         ao_pressionar_perfil: controller.abrirPerfil,
       ),
-      body: Obx(
-        () => IndexedStack(
-          index: controller.indice_atual.value,
-          children: const [
-            DashboardPage(),
-            AgendaPage(),
-            PacientesPage(),
-            _PlaceholderPage(titulo: 'Profissionais'),
-            _PlaceholderPage(titulo: 'Configurações'),
-          ],
-        ),
+      floatingActionButton: ListenableBuilder(
+        listenable: controller.tab_controller,
+        builder: (context, _) {
+          return _construir_fab(context, controller.tab_controller.index) ?? const SizedBox.shrink();
+        },
       ),
-      bottomNavigationBar: Obx(
-        () => Container(
-          decoration: BoxDecoration(
-            color: AppColors.white,
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.textPrimary.withOpacity(0.1),
-                blurRadius: 8,
-                offset: const Offset(0, -2),
-              ),
-            ],
+      body: PersistentTabView(
+        context,
+        controller: controller.tab_controller,
+        screens: _construir_telas(),
+        items: _construir_itens_nav(),
+        handleAndroidBackButtonPress: true,
+        resizeToAvoidBottomInset: true,
+        stateManagement: true,
+        hideNavigationBarWhenKeyboardAppears: true,
+        padding: const EdgeInsets.only(left: 16.0, right: 16.0, bottom: 8.0),
+        backgroundColor: AppColors.white,
+        isVisible: true,
+        animationSettings: const NavBarAnimationSettings(
+          navBarItemAnimation: ItemAnimationSettings(
+            duration: Duration(milliseconds: 0),
+            curve: Curves.linear,
           ),
-          child: SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.space4,
-                vertical: AppSpacing.space8,
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  _BottomNavItem(
-                    icone: FluentIcons.grid_24_regular,
-                    icone_ativo: FluentIcons.grid_24_filled,
-                    label: 'Dashboard',
-                    ativo: controller.indice_atual.value == 0,
-                    ao_pressionar: controller.irParaDashboard,
-                  ),
-                  _BottomNavItem(
-                    icone: FluentIcons.calendar_24_regular,
-                    icone_ativo: FluentIcons.calendar_24_filled,
-                    label: 'Agenda',
-                    ativo: controller.indice_atual.value == 1,
-                    ao_pressionar: controller.irParaAgenda,
-                  ),
-                  _BottomNavItem(
-                    icone: FluentIcons.people_24_regular,
-                    icone_ativo: FluentIcons.people_24_filled,
-                    label: 'Pacientes',
-                    ativo: controller.indice_atual.value == 2,
-                    ao_pressionar: controller.irParaPacientes,
-                  ),
-                  _BottomNavItem(
-                    icone: FluentIcons.doctor_24_regular,
-                    icone_ativo: FluentIcons.doctor_24_filled,
-                    label: 'Profissionais',
-                    ativo: controller.indice_atual.value == 3,
-                    ao_pressionar: controller.irParaProfissionais,
-                  ),
-                  _BottomNavItem(
-                    icone: FluentIcons.settings_24_regular,
-                    icone_ativo: FluentIcons.settings_24_filled,
-                    label: 'Configurações',
-                    ativo: controller.indice_atual.value == 4,
-                    ao_pressionar: controller.irParaConfiguracoes,
-                  ),
-                ],
-              ),
+          screenTransitionAnimation: ScreenTransitionAnimationSettings(
+            animateTabTransition: false,
+            duration: Duration(milliseconds: 0),
+            screenTransitionAnimationType: ScreenTransitionAnimationType.fadeIn,
+          ),
+        ),
+        confineToSafeArea: true,
+        navBarHeight: 65,
+        navBarStyle: NavBarStyle.style3,
+        margin: EdgeInsets.zero,
+        decoration: NavBarDecoration(
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.textPrimary.withOpacity(0.1),
+              blurRadius: 8,
+              offset: const Offset(0, -2),
             ),
-          ),
-        ),
-      ),
-      floatingActionButton: Obx(
-        () => controller.indice_atual.value == 2
-            ? FloatingActionButton(
-                onPressed: () =>
-                    Get.find<PacientesController>().adicionarPaciente(),
-                backgroundColor: AppColors.primary,
-                shape: const RoundedRectangleBorder(
-                  borderRadius: BorderRadius.all(
-                    Radius.circular(AppRadius.none),
-                  ),
-                ),
-                child: const Icon(
-                  FluentIcons.add_24_filled,
-                  color: AppColors.white,
-                ),
-              )
-            : const SizedBox.shrink(),
-      ),
-    );
-  }
-}
-
-class _BottomNavItem extends StatelessWidget {
-  final IconData icone;
-  final IconData icone_ativo;
-  final String label;
-  final bool ativo;
-  final VoidCallback ao_pressionar;
-
-  const _BottomNavItem({
-    required this.icone,
-    required this.icone_ativo,
-    required this.label,
-    required this.ativo,
-    required this.ao_pressionar,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Expanded(
-      child: GestureDetector(
-        onTap: ao_pressionar,
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: AppSpacing.space4),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                ativo ? icone_ativo : icone,
-                color: ativo ? AppColors.primary : AppColors.textTertiary,
-                size: AppIconSize.button,
-              ),
-              const SizedBox(height: AppSpacing.space4),
-              Text(
-                label,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  color: ativo ? AppColors.primary : AppColors.textTertiary,
-                  fontWeight: ativo ? FontWeight.w600 : FontWeight.w400,
-                ),
-              ),
-            ],
-          ),
+          ],
         ),
       ),
     );

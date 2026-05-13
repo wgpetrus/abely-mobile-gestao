@@ -7,7 +7,7 @@ import 'package:abely_mobile_gestao/app_theme.dart';
 /// Exemplo:
 /// ```dart
 /// AbelyActionButton(
-///   icone: FluentIcons.call_24_regular,
+///   icone: CarbonIcons.phone,
 ///   texto: 'Ligar',
 ///   onTap: fazerLigacao,
 /// )

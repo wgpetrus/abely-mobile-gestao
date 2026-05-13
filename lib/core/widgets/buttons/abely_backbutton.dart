@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
-import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+import 'package:carbon_icons/carbon_icons.dart';
 
 /// Botão de voltar padrão do Abely
 ///
@@ -25,7 +25,7 @@ class AbelyBackButton extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(
-            FluentIcons.arrow_left_24_regular,
+            CarbonIcons.arrow_left,
             color: AppColors.primary,
             size: AppIconSize.button,
           ),

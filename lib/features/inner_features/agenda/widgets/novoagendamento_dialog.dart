@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+import 'package:carbon_icons/carbon_icons.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
 import 'package:abely_mobile_gestao/core/widgets/inputs/abely_textfield.dart';
 import 'package:abely_mobile_gestao/core/widgets/inputs/abely_datepicker.dart';
 import 'package:abely_mobile_gestao/core/widgets/inputs/abely_timepicker.dart';
-import 'package:abely_mobile_gestao/core/widgets/buttons/abely_button.dart';
 import 'package:abely_mobile_gestao/core/widgets/abely_divider.dart';
 import 'package:abely_mobile_gestao/features/inner_features/agenda/widgets/abely_seletorstatus.dart';
 import 'package:abely_mobile_gestao/features/inner_features/agenda/agenda_controller.dart';
@@ -79,7 +78,7 @@ class NovoAgendamentoDialog extends StatelessWidget {
                       child: Padding(
                         padding: const EdgeInsets.all(AppSpacing.space4),
                         child: Icon(
-                          FluentIcons.dismiss_24_regular,
+                          CarbonIcons.close,
                           color: AppColors.textPrimary,
                           size: AppIconSize.button,
                         ),
@@ -185,8 +184,9 @@ class NovoAgendamentoDialog extends StatelessWidget {
                       child: Container(
                         padding: const EdgeInsets.symmetric(
                           vertical: AppSpacing.space16,
+                          horizontal: AppSpacing.space16,
                         ),
-                        alignment: Alignment.center,
+                        alignment: Alignment.centerLeft,
                         child: Text(
                           'Cancelar',
                           style: Get.textTheme.titleMedium?.copyWith(
@@ -204,8 +204,9 @@ class NovoAgendamentoDialog extends StatelessWidget {
                       child: Container(
                         padding: const EdgeInsets.symmetric(
                           vertical: AppSpacing.space16,
+                          horizontal: AppSpacing.space16,
                         ),
-                        alignment: Alignment.center,
+                        alignment: Alignment.centerLeft,
                         color: AppColors.primary,
                         child: Text(
                           'Criar agendamento',

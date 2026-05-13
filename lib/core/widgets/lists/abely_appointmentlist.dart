@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+import 'package:carbon_icons/carbon_icons.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
 import 'package:abely_mobile_gestao/core/widgets/dialogs/atendimentomenu_widget.dart';
 
@@ -95,7 +95,7 @@ class AbelyAppointmentList extends StatelessWidget {
                       ),
                       const SizedBox(width: AppSpacing.space4),
                       Icon(
-                        FluentIcons.arrow_right_24_regular,
+                        CarbonIcons.arrow_right,
                         color: AppColors.info,
                         size: 16,
                       ),
@@ -271,7 +271,7 @@ class _AbelyAppointmentItem extends StatelessWidget {
               ao_enviar_lembrete: () => ao_enviar_lembrete?.call(atendimento),
               ao_cancelar: () => ao_cancelar?.call(atendimento),
               child: Icon(
-                FluentIcons.more_vertical_24_regular,
+                CarbonIcons.overflow_menu_vertical,
                 color: AppColors.textTertiary,
                 size: 20,
               ),

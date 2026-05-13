@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+import 'package:carbon_icons/carbon_icons.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
 
 /// Card de métrica com indicador de variação
@@ -50,8 +50,8 @@ class MetricCard extends StatelessWidget {
             children: [
               Icon(
                 variacao_positiva
-                    ? FluentIcons.arrow_up_24_filled
-                    : FluentIcons.arrow_down_24_filled,
+                    ? CarbonIcons.arrow_up
+                    : CarbonIcons.arrow_down,
                 color: variacao_positiva ? AppColors.success : AppColors.error,
                 size: 12,
               ),

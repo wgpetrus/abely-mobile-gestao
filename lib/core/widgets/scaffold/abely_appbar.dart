@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
 import 'package:abely_mobile_gestao/core/widgets/abely_logo.dart';
 import 'package:abely_mobile_gestao/core/widgets/abely_divider.dart';
-import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+import 'package:carbon_icons/carbon_icons.dart';
 
 /// AppBar padrão do Abely com logo alinhada à esquerda
 ///
@@ -14,7 +14,6 @@ class AbelyAppBar extends StatelessWidget implements PreferredSizeWidget {
   final List<Widget>? acoes;
   final bool fundo_escuro;
   final bool mostrar_divisor;
-  final String texto_logo;
   final String? titulo;
   final bool mostrar_voltar;
   final VoidCallback? ao_voltar;
@@ -24,7 +23,6 @@ class AbelyAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.acoes,
     this.fundo_escuro = false,
     this.mostrar_divisor = true,
-    this.texto_logo = ' .Clínica',
     this.titulo,
     this.mostrar_voltar = false,
     this.ao_voltar,
@@ -48,7 +46,7 @@ class AbelyAppBar extends StatelessWidget implements PreferredSizeWidget {
                     child: Padding(
                       padding: const EdgeInsets.only(right: AppSpacing.space12),
                       child: Icon(
-                        FluentIcons.arrow_left_24_regular,
+                        CarbonIcons.arrow_left,
                         color: fundo_escuro
                             ? AppColors.white
                             : AppColors.textPrimary,
@@ -69,13 +67,9 @@ class AbelyAppBar extends StatelessWidget implements PreferredSizeWidget {
                     ),
                   )
                 else
-                  AbelyLogo(
-                    texto: texto_logo,
-                    cor_logo: fundo_escuro
-                        ? AppColors.white
-                        : AppColors.primary,
-                    cor_texto: AppColors.textTertiary,
-                  ),
+                  fundo_escuro
+                      ? AbelyLogo.dark()
+                      : AbelyLogo.light(),
 
                 const Spacer(),
 

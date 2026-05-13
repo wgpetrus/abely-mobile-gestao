@@ -1,22 +1,17 @@
 import 'package:get/get.dart';
+import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:abely_mobile_gestao/app_routes.dart';
 import 'package:abely_mobile_gestao/core/helpers/snackbar_service.dart';
 import 'package:abely_mobile_gestao/features/inner_features/home/home_binding.dart';
 
 /// Gerencia o estado e navegação da tela Home
 class HomeController extends GetxController {
-  final indice_atual = 0.obs; // Inicia em Pacientes (índice 2)
+  late PersistentTabController tab_controller;
 
-  void irParaDashboard() {
-    indice_atual.value = 0;
-  }
-
-  void irParaAgenda() {
-    indice_atual.value = 1;
-  }
-
-  void irParaPacientes() {
-    indice_atual.value = 2;
+  @override
+  void onInit() {
+    super.onInit();
+    tab_controller = PersistentTabController(initialIndex: 0);
   }
 
   void irParaProfissionais() {
@@ -43,5 +38,11 @@ class HomeController extends GetxController {
   void navegarParaHome() {
     HomeBinding().dependencies();
     Get.offAllNamed(AppRoutes.home);
+  }
+
+  @override
+  void onClose() {
+    tab_controller.dispose();
+    super.onClose();
   }
 }

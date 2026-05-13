@@ -9,6 +9,7 @@ class AbelyButton extends StatelessWidget {
   final Color backgroundColor;
   final Color textColor;
   final Color? borderColor;
+  final bool alinhar_texto_esquerda;
 
   const AbelyButton({
     super.key,
@@ -18,12 +19,14 @@ class AbelyButton extends StatelessWidget {
     required this.backgroundColor,
     required this.textColor,
     this.borderColor,
+    this.alinhar_texto_esquerda = false,
   });
 
   factory AbelyButton.primary({
     required String texto,
     required VoidCallback? onTap,
     IconData? icone,
+    bool alinhar_texto_esquerda = false,
   }) {
     return AbelyButton(
       texto: texto,
@@ -33,6 +36,7 @@ class AbelyButton extends StatelessWidget {
           : null,
       backgroundColor: AppColors.primary,
       textColor: AppColors.white,
+      alinhar_texto_esquerda: alinhar_texto_esquerda,
     );
   }
 
@@ -40,6 +44,7 @@ class AbelyButton extends StatelessWidget {
     required String texto,
     required VoidCallback? onTap,
     Widget? icone,
+    bool alinhar_texto_esquerda = false,
   }) {
     return AbelyButton(
       texto: texto,
@@ -48,6 +53,7 @@ class AbelyButton extends StatelessWidget {
       backgroundColor: AppColors.white,
       textColor: AppColors.primary,
       borderColor: AppColors.primary,
+      alinhar_texto_esquerda: alinhar_texto_esquerda,
     );
   }
 
@@ -73,7 +79,9 @@ class AbelyButton extends StatelessWidget {
               : null,
         ),
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          mainAxisAlignment: alinhar_texto_esquerda 
+              ? MainAxisAlignment.start 
+              : MainAxisAlignment.spaceBetween,
           children: [
             Text(
               texto,

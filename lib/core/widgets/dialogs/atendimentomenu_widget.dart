@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+import 'package:carbon_icons/carbon_icons.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
 
 /// Menu de ações do atendimento
@@ -70,19 +70,19 @@ class _AtendimentoMenuState extends State<AtendimentoMenu> {
             mainAxisSize: MainAxisSize.min,
             children: [
               _MenuItem(
-                icone: FluentIcons.play_circle_24_regular,
+                icone: CarbonIcons.play_filled,
                 texto: 'Iniciar atendimento',
                 cor_texto: AppColors.textPrimary,
                 ao_pressionar: () => _executar_e_fechar(widget.ao_iniciar),
               ),
               _MenuItem(
-                icone: FluentIcons.calendar_24_regular,
+                icone: CarbonIcons.calendar,
                 texto: 'Reagendar',
                 cor_texto: AppColors.textPrimary,
                 ao_pressionar: () => _executar_e_fechar(widget.ao_reagendar),
               ),
               _MenuItem(
-                icone: FluentIcons.mail_24_regular,
+                icone: CarbonIcons.send_alt,
                 texto: 'Enviar lembrete',
                 cor_texto: AppColors.textPrimary,
                 ao_pressionar: () =>
@@ -90,7 +90,7 @@ class _AtendimentoMenuState extends State<AtendimentoMenu> {
               ),
               Divider(height: 1, thickness: 1, color: AppColors.neutral20),
               _MenuItem(
-                icone: FluentIcons.dismiss_circle_24_regular,
+                icone: CarbonIcons.misuse,
                 texto: 'Cancelar',
                 cor_texto: AppColors.error,
                 ao_pressionar: () => _executar_e_fechar(widget.ao_cancelar),

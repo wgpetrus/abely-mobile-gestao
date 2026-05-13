@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+import 'package:carbon_icons/carbon_icons.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
 import 'package:abely_mobile_gestao/core/widgets/inputs/abely_textfield.dart';
 import 'package:abely_mobile_gestao/features/inner_features/pacientes/pacientes_controller.dart';
@@ -12,82 +12,85 @@ class PacientesPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.find<PacientesController>();
 
-    return Column(
-      children: [
-        Container(
-          color: AppColors.white,
-          padding: const EdgeInsets.all(AppSpacing.space16),
-          child: Row(
-            children: [
-              Expanded(
-                child: AbelyTextField(
-                  placeholder: 'Buscar por nome ou...',
-                  controller: controller.busca_controller,
-                  is_search: true,
-                ),
-              ),
-
-              const SizedBox(width: AppSpacing.space12),
-
-              GestureDetector(
-                onTap: controller.abrirOrdenacao,
-                child: Container(
-                  width: 48,
-                  height: 48,
-                  decoration: BoxDecoration(
-                    color: AppColors.neutral10,
-                    border: Border.all(color: AppColors.neutral30),
-                  ),
-                  child: const Icon(
-                    FluentIcons.text_sort_ascending_24_regular,
-                    color: AppColors.textTertiary,
-                    size: AppIconSize.input,
+    return Scaffold(
+      backgroundColor: AppColors.white,
+      body: Column(
+        children: [
+          Container(
+            color: AppColors.white,
+            padding: const EdgeInsets.all(AppSpacing.space16),
+            child: Row(
+              children: [
+                Expanded(
+                  child: AbelyTextField(
+                    placeholder: 'Buscar por nome ou...',
+                    controller: controller.busca_controller,
+                    is_search: true,
                   ),
                 ),
-              ),
 
-              const SizedBox(width: AppSpacing.space12),
+                const SizedBox(width: AppSpacing.space12),
 
-              GestureDetector(
-                onTap: controller.abrirFiltros,
-                child: Container(
-                  width: 48,
-                  height: 48,
-                  decoration: BoxDecoration(
-                    color: AppColors.neutral10,
-                    border: Border.all(color: AppColors.neutral30),
-                  ),
-                  child: const Icon(
-                    FluentIcons.filter_24_regular,
-                    color: AppColors.textTertiary,
-                    size: AppIconSize.input,
+                GestureDetector(
+                  onTap: controller.abrirOrdenacao,
+                  child: Container(
+                    width: 48,
+                    height: 48,
+                    decoration: BoxDecoration(
+                      color: AppColors.neutral10,
+                      border: Border.all(color: AppColors.neutral30),
+                    ),
+                    child: const Icon(
+                      CarbonIcons.sort_ascending,
+                      color: AppColors.textTertiary,
+                      size: AppIconSize.input,
+                    ),
                   ),
                 ),
-              ),
-            ],
-          ),
-        ),
 
-        Expanded(
-          child: Obx(
-            () => ListView.builder(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.space16,
-              ),
-              itemCount: controller.pacientes.length,
-              itemBuilder: (context, index) {
-                final paciente = controller.pacientes[index];
-                return _PacienteCard(
-                  paciente: paciente,
-                  ao_clicar: () => controller.abrirDetalhesPaciente(paciente),
-                  ao_pressionar_menu: () =>
-                      controller.abrirMenuPaciente(paciente),
-                );
-              },
+                const SizedBox(width: AppSpacing.space12),
+
+                GestureDetector(
+                  onTap: controller.abrirFiltros,
+                  child: Container(
+                    width: 48,
+                    height: 48,
+                    decoration: BoxDecoration(
+                      color: AppColors.neutral10,
+                      border: Border.all(color: AppColors.neutral30),
+                    ),
+                    child: const Icon(
+                      CarbonIcons.filter,
+                      color: AppColors.textTertiary,
+                      size: AppIconSize.input,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
-        ),
-      ],
+
+          Expanded(
+            child: Obx(
+              () => ListView.builder(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.space16,
+                ),
+                itemCount: controller.pacientes.length,
+                itemBuilder: (context, index) {
+                  final paciente = controller.pacientes[index];
+                  return _PacienteCard(
+                    paciente: paciente,
+                    ao_clicar: () => controller.abrirDetalhesPaciente(paciente),
+                    ao_pressionar_menu: () =>
+                        controller.abrirMenuPaciente(paciente),
+                  );
+                },
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -207,7 +210,7 @@ class _PacienteCard extends StatelessWidget {
             GestureDetector(
               onTap: ao_pressionar_menu,
               child: const Icon(
-                FluentIcons.more_vertical_24_regular,
+                CarbonIcons.overflow_menu_vertical,
                 color: AppColors.textTertiary,
                 size: AppIconSize.input,
               ),

@@ -3,39 +3,85 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
 
-/// Widget de logo do Abely com texto complementar
+/// Widget de logo do Abely com variações para fundo claro e escuro
+///
+/// Estrutura: [SVG] + "Abely" + ".Clínica"
+/// - SVG sempre na cor primária
+/// - "Abely" varia conforme o fundo (escuro no claro, branco no escuro)
+/// - ".Clínica" sempre cinza (neutral60)
 class AbelyLogo extends StatelessWidget {
-  final String texto;
   final double tamanho;
-  final Color cor_logo;
-  final Color cor_texto;
+  final Color cor_abely;
 
-  const AbelyLogo({
-    super.key,
-    required this.texto,
-    this.tamanho = 32,
-    this.cor_logo = AppColors.primary,
-    this.cor_texto = AppColors.textTertiary,
+  const AbelyLogo._({
+    required this.tamanho,
+    required this.cor_abely,
   });
+
+  /// Variação para fundo claro (appbar inicial)
+  /// - SVG: cor primária
+  /// - "Abely": cor escura (textPrimary)
+  /// - ".Clínica": cinza (neutral60)
+  factory AbelyLogo.light({double tamanho = 32}) {
+    return AbelyLogo._(
+      tamanho: tamanho,
+      cor_abely: AppColors.textPrimary,
+    );
+  }
+
+  /// Variação para fundo escuro (appbar home)
+  /// - SVG: cor primária
+  /// - "Abely": branco
+  /// - ".Clínica": cinza (neutral60)
+  factory AbelyLogo.dark({double tamanho = 32}) {
+    return AbelyLogo._(
+      tamanho: tamanho,
+      cor_abely: AppColors.white,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
+    final tamanho_texto = tamanho * 0.6;
+    final tamanho_icone = tamanho_texto * 1.3;
+
     return Row(
       mainAxisSize: MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        SvgPicture.asset(
-          'lib/assets/images/abely-logo.svg',
-          height: tamanho,
-          colorFilter: ColorFilter.mode(cor_logo, BlendMode.srcIn),
+        SizedBox(
+          height: tamanho_icone,
+          width: tamanho_icone,
+          child: SvgPicture.asset(
+            'lib/assets/images/abely-logo.svg',
+            height: tamanho_icone,
+            width: tamanho_icone,
+            fit: BoxFit.contain,
+            colorFilter: const ColorFilter.mode(
+              AppColors.primary,
+              BlendMode.srcIn,
+            ),
+          ),
         ),
         const SizedBox(width: AppSpacing.space8),
-        Text(
-          texto,
-          style: Get.textTheme.titleLarge?.copyWith(
-            fontSize: tamanho * 0.6,
-            fontWeight: FontWeight.w600,
-            color: cor_texto,
+        RichText(
+          text: TextSpan(
+            style: Get.textTheme.titleLarge?.copyWith(
+              fontSize: tamanho_texto,
+              fontWeight: FontWeight.w600,
+              fontFamily: 'IBMPlexSans',
+            ),
+            children: [
+              TextSpan(
+                text: 'Abely',
+                style: TextStyle(color: cor_abely),
+              ),
+              const TextSpan(text: ' '),
+              const TextSpan(
+                text: '.Clínica',
+                style: TextStyle(color: AppColors.neutral60),
+              ),
+            ],
           ),
         ),
       ],

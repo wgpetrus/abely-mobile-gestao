@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+import 'package:carbon_icons/carbon_icons.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
 
@@ -69,7 +69,7 @@ class AtendimentosChart extends StatelessWidget {
                     ),
                     const SizedBox(width: AppSpacing.space4),
                     Icon(
-                      FluentIcons.arrow_right_24_regular,
+                      CarbonIcons.arrow_right,
                       color: AppColors.info,
                       size: 16,
                     ),

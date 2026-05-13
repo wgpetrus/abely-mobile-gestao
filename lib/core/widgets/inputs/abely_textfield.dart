@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+import 'package:carbon_icons/carbon_icons.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
 
 /// TextField único e padronizado do Abely
@@ -76,7 +76,7 @@ class _AbelyTextFieldState extends State<AbelyTextField> {
                 right: AppSpacing.space8,
               ),
               child: Icon(
-                FluentIcons.search_24_regular,
+                CarbonIcons.search,
                 color: AppColors.textTertiary,
                 size: AppIconSize.input,
               ),
@@ -107,8 +107,8 @@ class _AbelyTextFieldState extends State<AbelyTextField> {
                         onTap: _toggleVisibility,
                         child: Icon(
                           _obscure_text
-                              ? FluentIcons.eye_24_regular
-                              : FluentIcons.eye_off_24_regular,
+                              ? CarbonIcons.view
+                              : CarbonIcons.view_off,
                           color: AppColors.textTertiary,
                           size: AppIconSize.input,
                         ),

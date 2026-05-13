@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+import 'package:carbon_icons/carbon_icons.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
 import 'package:abely_mobile_gestao/core/widgets/abely_divider.dart';
 import 'package:abely_mobile_gestao/features/inner_features/agenda/agenda_controller.dart';
@@ -125,25 +125,6 @@ class AgendaPage extends StatelessWidget {
               ),
             ),
           ],
-        ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          showDialog(
-            context: context,
-            barrierColor: Colors.black.withOpacity(0.4),
-            barrierDismissible: true,
-            builder: (context) => const NovoAgendamentoDialog(),
-          );
-        },
-        backgroundColor: AppColors.primary,
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(AppRadius.none)),
-        ),
-        child: const Icon(
-          FluentIcons.add_24_filled,
-          color: AppColors.white,
-          size: AppIconSize.button,
         ),
       ),
     );
@@ -272,7 +253,7 @@ class _AtendimentoItem extends StatelessWidget {
             ao_enviar_lembrete: () => controller.enviarLembrete(atendimento),
             ao_cancelar: () => controller.cancelar(atendimento),
             child: Icon(
-              FluentIcons.more_vertical_24_regular,
+              CarbonIcons.overflow_menu_vertical,
               color: AppColors.textTertiary,
               size: 20,
             ),

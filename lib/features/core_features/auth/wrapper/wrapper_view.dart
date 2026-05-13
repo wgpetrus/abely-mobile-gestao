@@ -18,7 +18,13 @@ class WrapperView extends StatelessWidget {
       body: Center(
         child: SvgPicture.asset(
           'lib/assets/images/abely-logo.svg',
-          width: Get.width * 0.5,
+          width: 80,
+          height: 80,
+          fit: BoxFit.contain,
+          colorFilter: const ColorFilter.mode(
+            AppColors.white,
+            BlendMode.srcIn,
+          ),
         ),
       ),
       bottomNavigationBar: SafeArea(

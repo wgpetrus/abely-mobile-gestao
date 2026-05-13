@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+import 'package:carbon_icons/carbon_icons.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
 
 /// Seletor horizontal de dias da semana
@@ -44,7 +44,7 @@ class SeletorSemana extends StatelessWidget {
                   vertical: AppSpacing.space12,
                 ),
                 child: Icon(
-                  FluentIcons.chevron_left_24_regular,
+                  CarbonIcons.chevron_left,
                   color: AppColors.textPrimary,
                   size: AppIconSize.button,
                 ),
@@ -98,7 +98,7 @@ class SeletorSemana extends StatelessWidget {
                   vertical: AppSpacing.space12,
                 ),
                 child: Icon(
-                  FluentIcons.chevron_right_24_regular,
+                  CarbonIcons.chevron_right,
                   color: AppColors.textPrimary,
                   size: AppIconSize.button,
                 ),

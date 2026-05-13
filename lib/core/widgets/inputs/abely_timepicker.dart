@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+import 'package:carbon_icons/carbon_icons.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
 
 /// Campo de seleção de hora com time picker nativo
@@ -84,7 +84,7 @@ class AbelyTimePicker extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(right: AppSpacing.space12),
               child: Icon(
-                FluentIcons.clock_24_regular,
+                CarbonIcons.time,
                 color: hora_formatada.isEmpty
                     ? AppColors.textTertiary
                     : AppColors.textPrimary,

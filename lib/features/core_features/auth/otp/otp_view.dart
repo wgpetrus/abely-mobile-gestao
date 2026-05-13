@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pinput/pinput.dart';
-import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+import 'package:carbon_icons/carbon_icons.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
 import 'package:abely_mobile_gestao/core/widgets/scaffold/abely_appbar.dart';
 import 'package:abely_mobile_gestao/core/widgets/buttons/abely_button.dart';
@@ -135,7 +135,7 @@ class OtpView extends StatelessWidget {
                           !controller.is_loading.value
                       ? controller.verificarCodigo
                       : null,
-                  icone: FluentIcons.arrow_right_24_regular,
+                  icone: CarbonIcons.arrow_right,
                 ),
               ),
 
