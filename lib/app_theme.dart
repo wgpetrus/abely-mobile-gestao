@@ -31,13 +31,13 @@ class AppRadius {
 class AppIconSize {
   /// 16px - Ícones inline (dentro de texto, labels pequenos)
   static const double inline = 16.0;
-  
+
   /// 20px - Ícones em inputs (prefixIcon, suffixIcon)
   static const double input = 20.0;
-  
+
   /// 24px - Ícones em botões (padrão para ações)
   static const double button = 24.0;
-  
+
   /// 32px - Ícones em headers (destaque, navegação principal)
   static const double header = 32.0;
 }
@@ -78,12 +78,12 @@ class AppColors {
   // ========== ATALHOS PARA USO COMUM ==========
   // Cor primária principal
   static const Color primary = purple40;
-  
+
   // Superfícies
   static const Color white = Color(0xFFFFFFFF);
   static const Color surface = Color(0xFFFFFFFF);
   static const Color background = neutral10;
-  
+
   // Textos
   static const Color textPrimary = neutral100;
   static const Color textSecondary = neutral80;
@@ -98,7 +98,7 @@ class AppTheme {
       useMaterial3: true,
       brightness: Brightness.light,
       fontFamily: 'IBMPlexSans',
-      
+
       // Cores principais
       colorScheme: const ColorScheme.light(
         primary: AppColors.primary,
@@ -110,9 +110,9 @@ class AppTheme {
         onError: AppColors.white,
         onSurface: AppColors.textPrimary,
       ),
-      
+
       scaffoldBackgroundColor: AppColors.background,
-      
+
       // Tipografia baseada no design system
       // Display: 48/56 Bold - Headers de marca
       // H1: 32/40 Bold - Páginas e seções
@@ -140,7 +140,7 @@ class AppTheme {
           fontWeight: FontWeight.bold,
           color: AppColors.textPrimary,
         ),
-        
+
         // H1 - Páginas e seções
         headlineLarge: TextStyle(
           fontSize: 32,
@@ -148,7 +148,7 @@ class AppTheme {
           fontWeight: FontWeight.bold,
           color: AppColors.textPrimary,
         ),
-        
+
         // H2 - Subseções
         headlineMedium: TextStyle(
           fontSize: 24,
@@ -156,7 +156,7 @@ class AppTheme {
           fontWeight: FontWeight.w600,
           color: AppColors.textPrimary,
         ),
-        
+
         // H3 - Cards e grupos
         headlineSmall: TextStyle(
           fontSize: 18,
@@ -164,7 +164,7 @@ class AppTheme {
           fontWeight: FontWeight.w600,
           color: AppColors.textPrimary,
         ),
-        
+
         // Títulos auxiliares
         titleLarge: TextStyle(
           fontSize: 16,
@@ -184,7 +184,7 @@ class AppTheme {
           fontWeight: FontWeight.w600,
           color: AppColors.textPrimary,
         ),
-        
+
         // Body - Conteúdo padrão
         bodyLarge: TextStyle(
           fontSize: 16,
@@ -204,7 +204,7 @@ class AppTheme {
           fontWeight: FontWeight.normal,
           color: AppColors.textTertiary,
         ),
-        
+
         // Caption - Metadados e legendas
         labelLarge: TextStyle(
           fontSize: 14,
@@ -225,7 +225,7 @@ class AppTheme {
           color: AppColors.textTertiary,
         ),
       ),
-      
+
       // AppBar
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.surface,
@@ -233,7 +233,7 @@ class AppTheme {
         elevation: 0,
         centerTitle: true,
       ),
-      
+
       // Cards
       cardTheme: CardThemeData(
         color: AppColors.surface,
@@ -242,7 +242,7 @@ class AppTheme {
           borderRadius: BorderRadius.circular(AppRadius.lg),
         ),
       ),
-      
+
       // Input
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
@@ -265,7 +265,7 @@ class AppTheme {
         ),
         contentPadding: const EdgeInsets.all(AppSpacing.space12),
       ),
-      
+
       // Buttons
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
@@ -281,7 +281,7 @@ class AppTheme {
           ),
         ),
       ),
-      
+
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColors.primary,
@@ -295,7 +295,7 @@ class AppTheme {
           ),
         ),
       ),
-      
+
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: AppColors.primary,

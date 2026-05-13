@@ -4,7 +4,7 @@ import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
 
 /// Card de métrica com indicador de variação
-/// 
+///
 /// Usado exclusivamente no Dashboard
 class MetricCard extends StatelessWidget {
   final String label;
@@ -23,7 +23,7 @@ class MetricCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final variacao_positiva = variacao >= 0;
-    
+
     return Container(
       padding: const EdgeInsets.all(AppSpacing.space16),
       child: Column(
@@ -52,9 +52,7 @@ class MetricCard extends StatelessWidget {
                 variacao_positiva
                     ? FluentIcons.arrow_up_24_filled
                     : FluentIcons.arrow_down_24_filled,
-                color: variacao_positiva
-                    ? AppColors.success
-                    : AppColors.error,
+                color: variacao_positiva ? AppColors.success : AppColors.error,
                 size: 12,
               ),
               const SizedBox(width: AppSpacing.space4),

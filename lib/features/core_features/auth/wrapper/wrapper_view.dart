@@ -29,9 +29,7 @@ class WrapperView extends StatelessWidget {
             alignment: Alignment.center,
             child: Obx(
               () => controller.isLoading.value
-                  ? const CircularProgressIndicator(
-                      color: AppColors.white,
-                    )
+                  ? const CircularProgressIndicator(color: AppColors.white)
                   : const SizedBox.shrink(),
             ),
           ),

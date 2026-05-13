@@ -5,9 +5,9 @@ import 'package:abely_mobile_gestao/app_theme.dart';
 import 'package:abely_mobile_gestao/core/widgets/dialogs/atendimentomenu_widget.dart';
 
 /// Lista de atendimentos com cabeçalho customizável
-/// 
+///
 /// Usado em Dashboard e Agenda para exibir lista de atendimentos
-/// 
+///
 /// Exemplo:
 /// ```dart
 /// AbelyAppointmentList(
@@ -106,18 +106,14 @@ class AbelyAppointmentList extends StatelessWidget {
             ],
           ),
         ),
-        
-        Divider(
-          height: 1,
-          thickness: 1,
-          color: AppColors.neutral20,
-        ),
-        
+
+        Divider(height: 1, thickness: 1, color: AppColors.neutral20),
+
         ...atendimentos.asMap().entries.map((entry) {
           final index = entry.key;
           final atendimento = entry.value;
           final mostrar_divisor = index < atendimentos.length - 1;
-          
+
           return Column(
             children: [
               _AbelyAppointmentItem(
@@ -133,11 +129,7 @@ class AbelyAppointmentList extends StatelessWidget {
                 ao_cancelar: ao_cancelar,
               ),
               if (mostrar_divisor)
-                Divider(
-                  height: 1,
-                  thickness: 1,
-                  color: AppColors.neutral20,
-                ),
+                Divider(height: 1, thickness: 1, color: AppColors.neutral20),
             ],
           );
         }).toList(),
@@ -236,7 +228,7 @@ class _AbelyAppointmentItem extends StatelessWidget {
                     color: AppColors.textPrimary,
                     fontWeight: FontWeight.w600,
                   ),
-                ),               
+                ),
                 Text(
                   '$profissional · $tipo',
                   maxLines: 1,
@@ -268,28 +260,22 @@ class _AbelyAppointmentItem extends StatelessWidget {
             ),
           ),
           const SizedBox(width: AppSpacing.space8),
-          Builder(
-            builder: (context) => GestureDetector(
-              onTap: () {
-                // Só abre menu se pelo menos uma ação foi fornecida
-                if (ao_iniciar != null || ao_reagendar != null || 
-                    ao_enviar_lembrete != null || ao_cancelar != null) {
-                  AtendimentoMenu.exibir(
-                    context,
-                    ao_iniciar: () => ao_iniciar?.call(atendimento),
-                    ao_reagendar: () => ao_reagendar?.call(atendimento),
-                    ao_enviar_lembrete: () => ao_enviar_lembrete?.call(atendimento),
-                    ao_cancelar: () => ao_cancelar?.call(atendimento),
-                  );
-                }
-              },
+          // Só exibe menu se pelo menos uma ação foi fornecida
+          if (ao_iniciar != null ||
+              ao_reagendar != null ||
+              ao_enviar_lembrete != null ||
+              ao_cancelar != null)
+            AtendimentoMenu(
+              ao_iniciar: () => ao_iniciar?.call(atendimento),
+              ao_reagendar: () => ao_reagendar?.call(atendimento),
+              ao_enviar_lembrete: () => ao_enviar_lembrete?.call(atendimento),
+              ao_cancelar: () => ao_cancelar?.call(atendimento),
               child: Icon(
                 FluentIcons.more_vertical_24_regular,
                 color: AppColors.textTertiary,
                 size: 20,
               ),
             ),
-          ),
         ],
       ),
     );

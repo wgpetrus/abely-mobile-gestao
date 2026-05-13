@@ -5,7 +5,7 @@ import 'package:abely_mobile_gestao/app_theme.dart';
 import 'package:abely_mobile_gestao/core/widgets/media/abely_avatar.dart';
 
 /// Widget de profissionais ativos com atendimentos do dia
-/// 
+///
 /// Usado exclusivamente no Dashboard
 class ProfissionaisAtivos extends StatelessWidget {
   final List<Map<String, dynamic>> profissionais;
@@ -74,18 +74,14 @@ class ProfissionaisAtivos extends StatelessWidget {
             ],
           ),
         ),
-        
-        Divider(
-          height: 1,
-          thickness: 1,
-          color: AppColors.neutral20,
-        ),
-        
+
+        Divider(height: 1, thickness: 1, color: AppColors.neutral20),
+
         ...profissionais.asMap().entries.map((entry) {
           final index = entry.key;
           final profissional = entry.value;
           final mostrar_divisor = index < profissionais.length - 1;
-          
+
           return Column(
             children: [
               _ProfissionalItem(
@@ -95,11 +91,7 @@ class ProfissionaisAtivos extends StatelessWidget {
                 atendimentos_hoje: profissional['atendimentos_hoje'] as int,
               ),
               if (mostrar_divisor)
-                Divider(
-                  height: 1,
-                  thickness: 1,
-                  color: AppColors.neutral20,
-                ),
+                Divider(height: 1, thickness: 1, color: AppColors.neutral20),
             ],
           );
         }).toList(),

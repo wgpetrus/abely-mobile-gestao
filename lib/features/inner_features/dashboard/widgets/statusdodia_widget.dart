@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
 
 /// Widget de status do dia com breakdown de atendimentos
-/// 
+///
 /// Usado exclusivamente no Dashboard
 class StatusDoDia extends StatelessWidget {
   final int total_atendimentos;
@@ -42,25 +42,25 @@ class StatusDoDia extends StatelessWidget {
             ],
           ),
         ),
-        
-        Divider(
-          height: 1,
-          thickness: 1,
-          color: AppColors.neutral20,
-        ),
-        
+
+        Divider(height: 1, thickness: 1, color: AppColors.neutral20),
+
         Padding(
           padding: const EdgeInsets.all(AppSpacing.space16),
           child: Column(
-            children: status_list.map((status) => Padding(
-              padding: const EdgeInsets.only(bottom: AppSpacing.space16),
-              child: _StatusItem(
-                label: status['label'] as String,
-                quantidade: status['quantidade'] as int,
-                porcentagem: status['porcentagem'] as int,
-                cor: status['cor'] as Color,
-              ),
-            )).toList(),
+            children: status_list
+                .map(
+                  (status) => Padding(
+                    padding: const EdgeInsets.only(bottom: AppSpacing.space16),
+                    child: _StatusItem(
+                      label: status['label'] as String,
+                      quantidade: status['quantidade'] as int,
+                      porcentagem: status['porcentagem'] as int,
+                      cor: status['cor'] as Color,
+                    ),
+                  ),
+                )
+                .toList(),
           ),
         ),
       ],

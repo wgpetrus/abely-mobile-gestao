@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
 
 /// Seletor de abas horizontal com indicador
-/// 
+///
 /// Exemplo:
 /// ```dart
 /// AbelyTabSelector(

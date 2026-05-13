@@ -27,10 +27,7 @@ class AbelyLogo extends StatelessWidget {
         SvgPicture.asset(
           'lib/assets/images/abely-logo.svg',
           height: tamanho,
-          colorFilter: ColorFilter.mode(
-            cor_logo,
-            BlendMode.srcIn,
-          ),
+          colorFilter: ColorFilter.mode(cor_logo, BlendMode.srcIn),
         ),
         const SizedBox(width: AppSpacing.space8),
         Text(

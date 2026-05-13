@@ -26,7 +26,7 @@ class SignInView extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const SizedBox(height: AppSpacing.space16),
-              
+
               Text(
                 'Efetue login na Plataforma',
                 style: Theme.of(context).textTheme.headlineLarge?.copyWith(
@@ -34,14 +34,14 @@ class SignInView extends StatelessWidget {
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              
+
               const SizedBox(height: AppSpacing.space12),
-              
+
               RichText(
                 text: TextSpan(
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: AppColors.textSecondary,
-                      ),
+                    color: AppColors.textSecondary,
+                  ),
                   children: [
                     const TextSpan(
                       text: 'É dono de clínica e ainda não usa o Abely? ',
@@ -51,41 +51,40 @@ class SignInView extends StatelessWidget {
                         onTap: controller.falarComEspecialista,
                         child: Text(
                           'Fale com um especialista',
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                color: AppColors.primary,
-                              ),
+                          style: Theme.of(context).textTheme.bodyMedium
+                              ?.copyWith(color: AppColors.primary),
                         ),
                       ),
                     ),
                   ],
                 ),
               ),
-              
+
               const SizedBox(height: AppSpacing.space24),
 
               // Divisor
               AbelyDivider.simples(),
 
               const SizedBox(height: AppSpacing.space24),
-              
+
               AbelyTextField(
                 label: 'E-mail',
                 placeholder: 'voce@gerenciar.com',
                 controller: controller.email_controller,
                 keyboardType: TextInputType.emailAddress,
               ),
-              
+
               const SizedBox(height: AppSpacing.space16),
-              
+
               AbelyTextField(
                 label: 'Senha',
                 placeholder: 'Sua senha',
                 controller: controller.senha_controller,
                 is_password: true,
               ),
-              
+
               const SizedBox(height: AppSpacing.space12),
-              
+
               // Link Esqueceu a senha
               Align(
                 alignment: Alignment.centerRight,
@@ -93,35 +92,35 @@ class SignInView extends StatelessWidget {
                   onTap: controller.esqueceuSenha,
                   child: Text(
                     'Esqueceu a senha?',
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: AppColors.primary,
-                        ),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodyMedium?.copyWith(color: AppColors.primary),
                   ),
                 ),
               ),
-              
+
               const SizedBox(height: AppSpacing.space24),
-              
+
               AbelyButton.primary(
                 texto: 'Entrar',
                 onTap: controller.fazerLogin,
                 icone: FluentIcons.arrow_right_24_regular,
               ),
-              
+
               const SizedBox(height: AppSpacing.space24),
-              
+
               AbelyDivider.comTexto(texto: 'Opções alternativas'),
-              
+
               const SizedBox(height: AppSpacing.space16),
-              
+
               AbelyButton.outline(
                 texto: 'Entrar com Google',
                 onTap: controller.loginGoogle,
                 icone: Brand(Brands.google),
               ),
-              
+
               const SizedBox(height: AppSpacing.space12),
-              
+
               // Botão Microsoft
               AbelyButton.outline(
                 texto: 'Entrar com Microsoft',

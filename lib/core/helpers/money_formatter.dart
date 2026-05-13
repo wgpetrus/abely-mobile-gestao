@@ -1,16 +1,16 @@
 import 'package:intl/intl.dart';
 
 /// Formatador centralizado para valores monetários
-/// 
+///
 /// Uso obrigatório para todos os valores monetários do app
 class MoneyFormatter {
   /// Formata valor para exibição
-  /// 
+  ///
   /// Exemplo:
   /// ```dart
   /// MoneyFormatter.formatarParaExibicao(87300.00, mostrar_simbolo: true, formato_compacto: true)
   /// // Retorna: "R$ 87,3k"
-  /// 
+  ///
   /// MoneyFormatter.formatarParaExibicao(1250.50, mostrar_simbolo: true)
   /// // Retorna: "R$ 1.250,50"
   /// ```
@@ -60,7 +60,7 @@ class MoneyFormatter {
   }
 
   /// Converte string formatada para double
-  /// 
+  ///
   /// Exemplo:
   /// ```dart
   /// MoneyFormatter.converterParaDouble('R$ 1.250,50')
@@ -78,7 +78,7 @@ class MoneyFormatter {
   }
 
   /// Formata valor para input (sem símbolo, com vírgula)
-  /// 
+  ///
   /// Exemplo:
   /// ```dart
   /// MoneyFormatter.formatarParaInput(1250.50)

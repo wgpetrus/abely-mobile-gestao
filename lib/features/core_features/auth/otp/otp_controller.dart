@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:abely_mobile_gestao/features/inner_features/home/home_view.dart';
+import 'package:abely_mobile_gestao/app_routes.dart';
+import 'package:abely_mobile_gestao/features/inner_features/home/home_binding.dart';
 
 /// Gerencia o estado e fluxo da tela de OTP (2FA)
 class OtpController extends GetxController {
   final otp_controller = TextEditingController();
-  
+
   final is_loading = false.obs;
   final can_resend = true.obs;
   final pode_verificar = false.obs;
@@ -32,10 +33,11 @@ class OtpController extends GetxController {
   /// Verifica o código OTP
   void verificarCodigo() {
     if (otp_controller.text.length != 6) return;
-    
+
     // TODO: implementar validação do código OTP
-    // Navegação temporária para testes de UI
-    Get.offAll(() => const HomeView());
+    // Registra binding e navega para home (checkpoint)
+    HomeBinding().dependencies();
+    Get.offAllNamed(AppRoutes.home);
   }
 
   /// Reenvia o código OTP para o e-mail

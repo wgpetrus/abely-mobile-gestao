@@ -31,43 +31,43 @@ class MetadataRow extends StatelessWidget {
           Text(
             'Criado',
             style: Get.textTheme.bodySmall?.copyWith(
-                  color: AppColors.textTertiary,
-                ),
+              color: AppColors.textTertiary,
+            ),
           ),
           Text(
             criado_em,
             style: Get.textTheme.bodySmall?.copyWith(
-                  color: AppColors.textPrimary,
-                  fontWeight: FontWeight.w600,
-                ),
+              color: AppColors.textPrimary,
+              fontWeight: FontWeight.w600,
+            ),
           ),
           const SizedBox(width: AppSpacing.space4),
           Text(
             'Atualizado',
             style: Get.textTheme.bodySmall?.copyWith(
-                  color: AppColors.textTertiary,
-                ),
+              color: AppColors.textTertiary,
+            ),
           ),
           Text(
             atualizado_em,
             style: Get.textTheme.bodySmall?.copyWith(
-                  color: AppColors.textPrimary,
-                  fontWeight: FontWeight.w600,
-                ),
+              color: AppColors.textPrimary,
+              fontWeight: FontWeight.w600,
+            ),
           ),
           const SizedBox(width: AppSpacing.space4),
           Text(
             'Por',
             style: Get.textTheme.bodySmall?.copyWith(
-                  color: AppColors.textTertiary,
-                ),
+              color: AppColors.textTertiary,
+            ),
           ),
           Text(
             editado_por,
             style: Get.textTheme.bodySmall?.copyWith(
-                  color: AppColors.textPrimary,
-                  fontWeight: FontWeight.w600,
-                ),
+              color: AppColors.textPrimary,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ],
       ),

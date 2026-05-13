@@ -29,18 +29,9 @@ class AbelyMobileGestao extends StatelessWidget {
       theme: AppTheme.lightTheme,
       initialRoute: AppRoutes.wrapper,
       getPages: [
-        GetPage(
-          name: AppRoutes.wrapper,
-          page: () => const WrapperView(),
-        ),
-        GetPage(
-          name: AppRoutes.auth,
-          page: () => const SignInView(),
-        ),
-        GetPage(
-          name: AppRoutes.home,
-          page: () => const HomeView(),
-        ),
+        GetPage(name: AppRoutes.wrapper, page: () => const WrapperView()),
+        GetPage(name: AppRoutes.auth, page: () => const SignInView()),
+        GetPage(name: AppRoutes.home, page: () => const HomeView()),
       ],
     );
   }

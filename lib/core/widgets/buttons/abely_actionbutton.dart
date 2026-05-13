@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
 
 /// Botão de ação com ícone e texto
-/// 
+///
 /// Exemplo:
 /// ```dart
 /// AbelyActionButton(
@@ -46,11 +46,7 @@ class AbelyActionButton extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              icone,
-              color: cor_icone,
-              size: AppIconSize.input,
-            ),
+            Icon(icone, color: cor_icone, size: AppIconSize.input),
             const SizedBox(height: AppSpacing.space4),
             Text(
               texto,

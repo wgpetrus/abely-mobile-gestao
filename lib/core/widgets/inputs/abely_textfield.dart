@@ -3,7 +3,7 @@ import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
 
 /// TextField único e padronizado do Abely
-/// 
+///
 /// Suporta todas as variações através de parâmetros
 class AbelyTextField extends StatefulWidget {
   final String? label;
@@ -46,16 +46,16 @@ class _AbelyTextFieldState extends State<AbelyTextField> {
         children: [
           Text(
             widget.label!,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: AppColors.textSecondary,
-                ),
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: AppColors.textSecondary),
           ),
           const SizedBox(height: AppSpacing.space8),
           _buildTextField(),
         ],
       );
     }
-    
+
     return _buildTextField();
   }
 
@@ -64,10 +64,7 @@ class _AbelyTextFieldState extends State<AbelyTextField> {
       decoration: const BoxDecoration(
         color: AppColors.neutral10,
         border: Border(
-          bottom: BorderSide(
-            color: AppColors.textTertiary,
-            width: 1,
-          ),
+          bottom: BorderSide(color: AppColors.textTertiary, width: 1),
         ),
       ),
       child: Row(
@@ -84,7 +81,7 @@ class _AbelyTextFieldState extends State<AbelyTextField> {
                 size: AppIconSize.input,
               ),
             ),
-          
+
           Expanded(
             child: TextField(
               controller: widget.controller,
@@ -94,9 +91,9 @@ class _AbelyTextFieldState extends State<AbelyTextField> {
               style: Theme.of(context).textTheme.bodyLarge,
               decoration: InputDecoration(
                 hintText: widget.placeholder,
-                hintStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      color: AppColors.textDisabled,
-                    ),
+                hintStyle: Theme.of(
+                  context,
+                ).textTheme.bodyLarge?.copyWith(color: AppColors.textDisabled),
                 filled: false,
                 border: InputBorder.none,
                 enabledBorder: InputBorder.none,
@@ -120,7 +117,7 @@ class _AbelyTextFieldState extends State<AbelyTextField> {
               ),
             ),
           ),
-          
+
           if (widget.is_search) const SizedBox(width: AppSpacing.space12),
         ],
       ),

@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
 
 /// Avatar circular com iniciais
-/// 
+///
 /// Exemplo:
 /// ```dart
 /// AbelyAvatar(
@@ -69,10 +69,7 @@ class AbelyAvatar extends StatelessWidget {
     return Container(
       width: tamanho,
       height: tamanho,
-      decoration: BoxDecoration(
-        color: cor_fundo,
-        shape: BoxShape.circle,
-      ),
+      decoration: BoxDecoration(color: cor_fundo, shape: BoxShape.circle),
       child: Center(
         child: Text(
           iniciais.toUpperCase(),

@@ -25,16 +25,13 @@ class PasswordRecoveryView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-
               const SizedBox(height: AppSpacing.space16),
 
               // Back button
-              AbelyBackButton(
-                onTap: controller.voltar,
-              ),
-              
+              AbelyBackButton(onTap: controller.voltar),
+
               const SizedBox(height: AppSpacing.space16),
-                    
+
               Text(
                 'Crie uma nova senha',
                 style: Theme.of(context).textTheme.headlineLarge?.copyWith(
@@ -42,23 +39,23 @@ class PasswordRecoveryView extends StatelessWidget {
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              
+
               const SizedBox(height: AppSpacing.space16),
-              
+
               Text(
                 'Escolha uma senha forte para proteger sua conta',
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: AppColors.textSecondary,
                 ),
               ),
-              
+
               const SizedBox(height: AppSpacing.space24),
 
               // Divisor
               AbelyDivider.simples(),
 
               const SizedBox(height: AppSpacing.space24),
-              
+
               AbelyTextField(
                 label: 'Nova senha',
                 placeholder: 'Mínimo 8 caracteres',
@@ -66,9 +63,9 @@ class PasswordRecoveryView extends StatelessWidget {
                 is_password: true,
                 onChanged: (_) => controller.atualizarEstadoBotao(),
               ),
-              
+
               const SizedBox(height: AppSpacing.space16),
-              
+
               AbelyTextField(
                 label: 'Confirmar senha',
                 placeholder: 'Repita a nova senha',
@@ -76,16 +73,22 @@ class PasswordRecoveryView extends StatelessWidget {
                 is_password: true,
                 onChanged: (_) => controller.atualizarEstadoBotao(),
               ),
-              
+
               const SizedBox(height: AppSpacing.space32),
-              
-              Obx(() => AbelyButton.primary(
-                texto: controller.is_loading.value ? 'Redefinindo...' : 'Redefinir senha',
-                onTap: controller.pode_redefinir.value && !controller.is_loading.value 
-                    ? controller.redefinirSenha 
-                    : null,
-                icone: FluentIcons.arrow_right_24_regular,
-              )),
+
+              Obx(
+                () => AbelyButton.primary(
+                  texto: controller.is_loading.value
+                      ? 'Redefinindo...'
+                      : 'Redefinir senha',
+                  onTap:
+                      controller.pode_redefinir.value &&
+                          !controller.is_loading.value
+                      ? controller.redefinirSenha
+                      : null,
+                  icone: FluentIcons.arrow_right_24_regular,
+                ),
+              ),
             ],
           ),
         ),

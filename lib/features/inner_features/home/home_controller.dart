@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
+import 'package:abely_mobile_gestao/app_routes.dart';
 import 'package:abely_mobile_gestao/core/helpers/snackbar_service.dart';
+import 'package:abely_mobile_gestao/features/inner_features/home/home_binding.dart';
 
 /// Gerencia o estado e navegação da tela Home
 class HomeController extends GetxController {
@@ -35,5 +37,11 @@ class HomeController extends GetxController {
 
   void abrirPerfil() {
     SnackbarService.info('Perfil em desenvolvimento');
+  }
+
+  /// Navega para home registrando binding
+  void navegarParaHome() {
+    HomeBinding().dependencies();
+    Get.offAllNamed(AppRoutes.home);
   }
 }

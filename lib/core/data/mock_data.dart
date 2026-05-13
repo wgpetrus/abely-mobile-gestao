@@ -90,26 +90,10 @@ class MockData {
     'status_do_dia': {
       'total_atendimentos': 42,
       'status_list': [
-        {
-          'label': 'Confirmados',
-          'quantidade': 28,
-          'porcentagem': 67,
-        },
-        {
-          'label': 'Aguardando',
-          'quantidade': 8,
-          'porcentagem': 19,
-        },
-        {
-          'label': 'Em atendimento',
-          'quantidade': 4,
-          'porcentagem': 10,
-        },
-        {
-          'label': 'Cancelados',
-          'quantidade': 2,
-          'porcentagem': 5,
-        },
+        {'label': 'Confirmados', 'quantidade': 28, 'porcentagem': 67},
+        {'label': 'Aguardando', 'quantidade': 8, 'porcentagem': 19},
+        {'label': 'Em atendimento', 'quantidade': 4, 'porcentagem': 10},
+        {'label': 'Cancelados', 'quantidade': 2, 'porcentagem': 5},
       ],
     },
     'profissionais_ativos': [

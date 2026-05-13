@@ -3,7 +3,7 @@ import 'package:abely_mobile_gestao/app_theme.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 
 /// Botão de voltar padrão do Abely
-/// 
+///
 /// REGRA DE USO:
 /// - Usar APENAS em telas de AUTENTICAÇÃO (login, registro, recuperação de senha, OTP, etc)
 /// - Para telas DENTRO do app (após login): usar AbelyAppBar com mostrar_voltar: true

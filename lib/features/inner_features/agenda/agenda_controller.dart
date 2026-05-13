@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:flutter/material.dart';
 import 'package:abely_mobile_gestao/core/data/mock_data.dart';
 import 'package:abely_mobile_gestao/core/helpers/snackbar_service.dart';
 
@@ -19,14 +20,16 @@ class AgendaController extends GetxController {
   void _carregarSemanaAtual() {
     final hoje = dia_selecionado.value;
     final inicio_semana = hoje.subtract(Duration(days: hoje.weekday - 1));
-    
+
     dias_semana.value = List.generate(7, (index) {
       final dia = inicio_semana.add(Duration(days: index));
       final chave_dia = _getChaveDia(dia);
-      final atendimentos_semana = MockData.agenda['atendimentos_semana'] as Map<String, dynamic>;
-      final tem_eventos = atendimentos_semana.containsKey(chave_dia) && 
-                          (atendimentos_semana[chave_dia] as List).isNotEmpty;
-      
+      final atendimentos_semana =
+          MockData.agenda['atendimentos_semana'] as Map<String, dynamic>;
+      final tem_eventos =
+          atendimentos_semana.containsKey(chave_dia) &&
+          (atendimentos_semana[chave_dia] as List).isNotEmpty;
+
       return {
         'data': dia,
         'dia_semana': _getDiaSemanaAbreviado(dia.weekday),
@@ -45,10 +48,13 @@ class AgendaController extends GetxController {
   /// Carrega atendimentos do dia selecionado
   void _carregarAtendimentosDoDia() {
     final chave_dia = _getChaveDia(dia_selecionado.value);
-    final atendimentos_semana = MockData.agenda['atendimentos_semana'] as Map<String, dynamic>;
-    
+    final atendimentos_semana =
+        MockData.agenda['atendimentos_semana'] as Map<String, dynamic>;
+
     atendimentos_do_dia.value = atendimentos_semana.containsKey(chave_dia)
-        ? List<Map<String, dynamic>>.from(atendimentos_semana[chave_dia] as List)
+        ? List<Map<String, dynamic>>.from(
+            atendimentos_semana[chave_dia] as List,
+          )
         : [];
   }
 
@@ -72,7 +78,9 @@ class AgendaController extends GetxController {
 
   /// Volta para a semana anterior
   void voltarSemana() {
-    dia_selecionado.value = dia_selecionado.value.subtract(const Duration(days: 7));
+    dia_selecionado.value = dia_selecionado.value.subtract(
+      const Duration(days: 7),
+    );
     _carregarSemanaAtual();
     _carregarAtendimentosDoDia();
   }
@@ -80,10 +88,20 @@ class AgendaController extends GetxController {
   /// Retorna data formatada
   String getDataFormatada() {
     const meses = [
-      'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
-      'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro',
+      'janeiro',
+      'fevereiro',
+      'março',
+      'abril',
+      'maio',
+      'junho',
+      'julho',
+      'agosto',
+      'setembro',
+      'outubro',
+      'novembro',
+      'dezembro',
     ];
-    
+
     final dia = dia_selecionado.value;
     return '${dia.day} de ${meses[dia.month - 1]} de ${dia.year}';
   }
@@ -96,8 +114,67 @@ class AgendaController extends GetxController {
 
   /// Adiciona novo atendimento
   void adicionarAtendimento() {
-    // TODO: implementar navegação para tela de adicionar atendimento
+    // TODO: implementar lógica de criação de atendimento
     SnackbarService.info('Adicionar atendimento em desenvolvimento');
+  }
+
+  // Estado do formulário de novo agendamento
+  final paciente_controller = TextEditingController();
+  final profissional_controller = TextEditingController();
+  final Rx<DateTime?> data_selecionada = Rx<DateTime?>(null);
+  final Rx<TimeOfDay?> hora_selecionada = Rx<TimeOfDay?>(null);
+  final status_selecionado = 'Confirmado'.obs;
+
+  /// Atualiza data selecionada
+  void atualizarData(DateTime data) {
+    data_selecionada.value = data;
+  }
+
+  /// Atualiza hora selecionada
+  void atualizarHora(TimeOfDay hora) {
+    hora_selecionada.value = hora;
+  }
+
+  /// Atualiza status selecionado
+  void atualizarStatus(String status) {
+    status_selecionado.value = status;
+  }
+
+  /// Fecha dialog de novo agendamento
+  void fecharDialogNovoAgendamento() {
+    // Limpa formulário
+    paciente_controller.clear();
+    profissional_controller.clear();
+    data_selecionada.value = null;
+    hora_selecionada.value = null;
+    status_selecionado.value = 'Confirmado';
+    Get.back();
+  }
+
+  /// Cancela criação de novo agendamento
+  void cancelarNovoAgendamento() {
+    fecharDialogNovoAgendamento();
+  }
+
+  /// Cria novo agendamento
+  void criarNovoAgendamento() {
+    // TODO: implementar lógica de criação
+    Get.back();
+    SnackbarService.success('Agendamento criado com sucesso');
+
+    // Limpa formulário
+    paciente_controller.clear();
+    profissional_controller.clear();
+    data_selecionada.value = null;
+    hora_selecionada.value = null;
+    status_selecionado.value = 'Confirmado';
+  }
+
+  @override
+  void onClose() {
+    paciente_controller.dispose();
+    profissional_controller.dispose();
+    super.onClose();
   }
 
   /// Inicia atendimento (muda status para "Em atendimento")
@@ -119,7 +196,9 @@ class AgendaController extends GetxController {
   /// Envia lembrete para o paciente
   void enviarLembrete(Map<String, dynamic> atendimento) {
     // TODO: implementar envio de lembrete (SMS/notificação)
-    SnackbarService.success('Lembrete enviado para ${atendimento['paciente_nome']}');
+    SnackbarService.success(
+      'Lembrete enviado para ${atendimento['paciente_nome']}',
+    );
   }
 
   /// Cancela atendimento

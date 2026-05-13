@@ -34,9 +34,9 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
                   cor_logo: AppColors.white,
                   cor_texto: AppColors.textTertiary,
                 ),
-                
+
                 const Spacer(),
-                
+
                 GestureDetector(
                   onTap: ao_pressionar_notificacoes,
                   child: const Padding(
@@ -48,7 +48,7 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
                     ),
                   ),
                 ),
-                
+
                 GestureDetector(
                   onTap: ao_pressionar_clinicas,
                   child: Container(
@@ -63,15 +63,15 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
                     child: Text(
                       'CC',
                       style: Get.textTheme.labelMedium?.copyWith(
-                            color: AppColors.textPrimary,
-                            fontWeight: FontWeight.w600,
-                          ),
+                        color: AppColors.textPrimary,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
                 ),
-                
+
                 const SizedBox(width: AppSpacing.space12),
-                
+
                 GestureDetector(
                   onTap: ao_pressionar_perfil,
                   child: Container(
@@ -85,9 +85,9 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
                       child: Text(
                         'JB',
                         style: Get.textTheme.labelLarge?.copyWith(
-                              color: AppColors.white,
-                              fontWeight: FontWeight.w600,
-                            ),
+                          color: AppColors.white,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
                   ),
@@ -95,16 +95,14 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
               ],
             ),
           ),
-          
-          AbelyDivider.simples(
-            cor: AppColors.textTertiary,
-            espessura: 2,
-          ),
+
+          AbelyDivider.simples(cor: AppColors.textTertiary, espessura: 2),
         ],
       ),
     );
   }
 
   @override
-  Size get preferredSize => const Size.fromHeight(AppSpacing.space16 * 2 + 40 + 1 + 44);
+  Size get preferredSize =>
+      const Size.fromHeight(AppSpacing.space16 * 2 + 40 + 1 + 44);
 }

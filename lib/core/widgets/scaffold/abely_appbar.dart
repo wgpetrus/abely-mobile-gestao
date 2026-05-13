@@ -6,7 +6,7 @@ import 'package:abely_mobile_gestao/core/widgets/abely_divider.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 
 /// AppBar padrão do Abely com logo alinhada à esquerda
-/// 
+///
 /// REGRA DE USO:
 /// - Telas DENTRO do app (após login): usar esta AppBar COM botão voltar integrado
 /// - Telas de AUTENTICAÇÃO (login, registro, etc): usar esta AppBar SEM botão voltar + AbelyBackButton separado
@@ -49,49 +49,46 @@ class AbelyAppBar extends StatelessWidget implements PreferredSizeWidget {
                       padding: const EdgeInsets.only(right: AppSpacing.space12),
                       child: Icon(
                         FluentIcons.arrow_left_24_regular,
-                        color: fundo_escuro 
-                            ? AppColors.white 
+                        color: fundo_escuro
+                            ? AppColors.white
                             : AppColors.textPrimary,
                         size: AppIconSize.button,
                       ),
                     ),
                   ),
-                
+
                 // Logo ou título
                 if (titulo != null)
                   Text(
                     titulo!,
                     style: Get.textTheme.headlineSmall?.copyWith(
                       fontWeight: FontWeight.w600,
-                      color: fundo_escuro 
-                          ? AppColors.white 
+                      color: fundo_escuro
+                          ? AppColors.white
                           : AppColors.textPrimary,
                     ),
                   )
                 else
                   AbelyLogo(
                     texto: texto_logo,
-                    cor_logo: fundo_escuro 
-                        ? AppColors.white 
+                    cor_logo: fundo_escuro
+                        ? AppColors.white
                         : AppColors.primary,
                     cor_texto: AppColors.textTertiary,
                   ),
-                
+
                 const Spacer(),
-                
+
                 // Ações à direita
                 if (acoes != null && acoes!.isNotEmpty)
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: acoes!,
-                  ),
+                  Row(mainAxisSize: MainAxisSize.min, children: acoes!),
               ],
             ),
           ),
-          
+
           if (mostrar_divisor)
             AbelyDivider.simples(
-              cor: fundo_escuro 
+              cor: fundo_escuro
                   ? AppColors.textSecondary.withOpacity(0.2)
                   : AppColors.neutral30,
               espessura: 2,

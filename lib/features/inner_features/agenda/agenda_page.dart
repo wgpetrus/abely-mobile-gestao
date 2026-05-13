@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
+import 'package:abely_mobile_gestao/core/widgets/abely_divider.dart';
 import 'package:abely_mobile_gestao/features/inner_features/agenda/agenda_controller.dart';
-import 'package:abely_mobile_gestao/features/inner_features/agenda/widgets/weekselector_widget.dart';
+import 'package:abely_mobile_gestao/features/inner_features/agenda/widgets/seletorsemana_widget.dart';
+import 'package:abely_mobile_gestao/features/inner_features/agenda/widgets/novoagendamento_dialog.dart';
 import 'package:abely_mobile_gestao/core/widgets/dialogs/atendimentomenu_widget.dart';
 
 /// Tela de Agenda com seletor de semana e lista de atendimentos
@@ -12,7 +14,7 @@ class AgendaPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(AgendaController());
+    final controller = Get.find<AgendaController>();
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -27,13 +29,15 @@ class AgendaPage extends StatelessWidget {
                 color: AppColors.white,
                 borderRadius: BorderRadius.circular(AppRadius.none),
               ),
-              child: Obx(() => WeekSelector(
-                    dias: controller.dias_semana,
-                    dia_selecionado: controller.dia_selecionado.value,
-                    ao_selecionar_dia: controller.selecionarDia,
-                    ao_avancar: controller.avancarSemana,
-                    ao_voltar: controller.voltarSemana,
-                  )),
+              child: Obx(
+                () => SeletorSemana(
+                  dias: controller.dias_semana,
+                  dia_selecionado: controller.dia_selecionado.value,
+                  ao_selecionar_dia: controller.selecionarDia,
+                  ao_avancar: controller.avancarSemana,
+                  ao_voltar: controller.voltarSemana,
+                ),
+              ),
             ),
 
             const SizedBox(height: AppSpacing.space16),
@@ -43,100 +47,95 @@ class AgendaPage extends StatelessWidget {
               decoration: BoxDecoration(
                 color: AppColors.white,
                 borderRadius: BorderRadius.circular(AppRadius.none),
-                border: Border.all(
-                  color: AppColors.neutral20,
-                  width: 1,
-                ),
+                border: Border.all(color: AppColors.neutral20, width: 1),
               ),
-              child: Obx(() => Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // Header com data e contador
-                      Padding(
-                        padding: const EdgeInsets.all(AppSpacing.space16),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              controller.getDataFormatada(),
-                              style: Get.textTheme.headlineSmall?.copyWith(
-                                color: AppColors.textPrimary,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            const SizedBox(height: AppSpacing.space4),
-                            Text(
-                              controller.getContadorAtendimentos(),
-                              style: Get.textTheme.bodyMedium?.copyWith(
-                                color: AppColors.textTertiary,
-                                fontWeight: FontWeight.w400,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-
-                      // Divisor
-                      Divider(
-                        height: 1,
-                        thickness: 1,
-                        color: AppColors.neutral20,
-                      ),
-
-                      // Lista de atendimentos ou estado vazio
-                      if (controller.atendimentos_do_dia.isEmpty)
-                        Padding(
-                          padding: const EdgeInsets.all(AppSpacing.space24),
-                          child: Center(
-                            child: Text(
-                              'Nenhum atendimento agendado para este dia',
-                              textAlign: TextAlign.center,
-                              style: Get.textTheme.bodyLarge?.copyWith(
-                                color: AppColors.textTertiary,
-                              ),
+              child: Obx(
+                () => Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Header com data e contador
+                    Padding(
+                      padding: const EdgeInsets.all(AppSpacing.space16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            controller.getDataFormatada(),
+                            style: Get.textTheme.headlineSmall?.copyWith(
+                              color: AppColors.textPrimary,
+                              fontWeight: FontWeight.bold,
                             ),
                           ),
-                        )
-                      else
-                        ...controller.atendimentos_do_dia
-                            .asMap()
-                            .entries
-                            .map((entry) {
-                          final index = entry.key;
-                          final atendimento = entry.value;
-                          final mostrar_divisor =
-                              index < controller.atendimentos_do_dia.length - 1;
+                          const SizedBox(height: AppSpacing.space4),
+                          Text(
+                            controller.getContadorAtendimentos(),
+                            style: Get.textTheme.bodyMedium?.copyWith(
+                              color: AppColors.textTertiary,
+                              fontWeight: FontWeight.w400,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
 
-                          return Column(
-                            children: [
-                              _AtendimentoItem(
-                                horario: atendimento['horario'] as String,
-                                paciente_nome:
-                                    atendimento['paciente_nome'] as String,
-                                profissional:
-                                    atendimento['profissional'] as String,
-                                tipo: atendimento['tipo'] as String,
-                                status: atendimento['status'] as String,
-                                atendimento: atendimento,
-                                controller: controller,
-                              ),
-                              if (mostrar_divisor)
-                                Divider(
-                                  height: 1,
-                                  thickness: 1,
-                                  color: AppColors.neutral20,
-                                ),
-                            ],
-                          );
-                        }).toList(),
-                    ],
-                  )),
+                    // Divisor
+                    AbelyDivider.simples(),
+
+                    // Lista de atendimentos ou estado vazio
+                    if (controller.atendimentos_do_dia.isEmpty)
+                      Padding(
+                        padding: const EdgeInsets.all(AppSpacing.space24),
+                        child: Center(
+                          child: Text(
+                            'Nenhum atendimento agendado para este dia',
+                            textAlign: TextAlign.center,
+                            style: Get.textTheme.bodyLarge?.copyWith(
+                              color: AppColors.textTertiary,
+                            ),
+                          ),
+                        ),
+                      )
+                    else
+                      ...controller.atendimentos_do_dia.asMap().entries.map((
+                        entry,
+                      ) {
+                        final index = entry.key;
+                        final atendimento = entry.value;
+                        final mostrar_divisor =
+                            index < controller.atendimentos_do_dia.length - 1;
+
+                        return Column(
+                          children: [
+                            _AtendimentoItem(
+                              horario: atendimento['horario'] as String,
+                              paciente_nome:
+                                  atendimento['paciente_nome'] as String,
+                              profissional:
+                                  atendimento['profissional'] as String,
+                              tipo: atendimento['tipo'] as String,
+                              status: atendimento['status'] as String,
+                              atendimento: atendimento,
+                            ),
+                            if (mostrar_divisor) AbelyDivider.simples(),
+                          ],
+                        );
+                      }).toList(),
+                  ],
+                ),
+              ),
             ),
           ],
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: controller.adicionarAtendimento,
+        onPressed: () {
+          showDialog(
+            context: context,
+            barrierColor: Colors.black.withOpacity(0.4),
+            barrierDismissible: true,
+            builder: (context) => const NovoAgendamentoDialog(),
+          );
+        },
         backgroundColor: AppColors.primary,
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(AppRadius.none)),
@@ -151,7 +150,6 @@ class AgendaPage extends StatelessWidget {
   }
 }
 
-
 /// Item individual de atendimento na agenda
 ///
 /// Usado internamente pela AgendaPage
@@ -162,7 +160,6 @@ class _AtendimentoItem extends StatelessWidget {
   final String tipo;
   final String status;
   final Map<String, dynamic> atendimento;
-  final AgendaController controller;
 
   const _AtendimentoItem({
     required this.horario,
@@ -171,7 +168,6 @@ class _AtendimentoItem extends StatelessWidget {
     required this.tipo,
     required this.status,
     required this.atendimento,
-    required this.controller,
   });
 
   Color _getStatusColor() {
@@ -206,6 +202,8 @@ class _AtendimentoItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.find<AgendaController>();
+
     return Container(
       height: 72,
       padding: const EdgeInsets.symmetric(
@@ -268,22 +266,15 @@ class _AtendimentoItem extends StatelessWidget {
             ),
           ),
           const SizedBox(width: AppSpacing.space8),
-          Builder(
-            builder: (context) => GestureDetector(
-              onTap: () {
-                AtendimentoMenu.exibir(
-                  context,
-                  ao_iniciar: () => controller.iniciarAtendimento(atendimento),
-                  ao_reagendar: () => controller.reagendar(atendimento),
-                  ao_enviar_lembrete: () => controller.enviarLembrete(atendimento),
-                  ao_cancelar: () => controller.cancelar(atendimento),
-                );
-              },
-              child: Icon(
-                FluentIcons.more_vertical_24_regular,
-                color: AppColors.textTertiary,
-                size: 20,
-              ),
+          AtendimentoMenu(
+            ao_iniciar: () => controller.iniciarAtendimento(atendimento),
+            ao_reagendar: () => controller.reagendar(atendimento),
+            ao_enviar_lembrete: () => controller.enviarLembrete(atendimento),
+            ao_cancelar: () => controller.cancelar(atendimento),
+            child: Icon(
+              FluentIcons.more_vertical_24_regular,
+              color: AppColors.textTertiary,
+              size: 20,
             ),
           ),
         ],

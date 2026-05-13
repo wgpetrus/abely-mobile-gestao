@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
 
 /// Seletor de período com botões toggle
-/// 
+///
 /// Exemplo:
 /// ```dart
 /// AbelyPeriodSelector(
@@ -28,10 +28,7 @@ class AbelyPeriodSelector extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        border: Border.all(
-          color: AppColors.neutral50,
-          width: 1,
-        ),
+        border: Border.all(color: AppColors.neutral50, width: 1),
         borderRadius: BorderRadius.circular(AppRadius.none),
       ),
       child: Row(

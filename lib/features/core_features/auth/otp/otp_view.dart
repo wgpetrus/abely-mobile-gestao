@@ -27,10 +27,7 @@ class OtpView extends StatelessWidget {
       decoration: const BoxDecoration(
         color: AppColors.neutral10,
         border: Border(
-          bottom: BorderSide(
-            color: AppColors.neutral90,
-            width: 2,
-          ),
+          bottom: BorderSide(color: AppColors.neutral90, width: 2),
         ),
       ),
     );
@@ -38,12 +35,7 @@ class OtpView extends StatelessWidget {
     final focusedPinTheme = defaultPinTheme.copyWith(
       decoration: const BoxDecoration(
         color: AppColors.neutral10,
-        border: Border(
-          bottom: BorderSide(
-            color: AppColors.primary,
-            width: 2,
-          ),
-        ),
+        border: Border(bottom: BorderSide(color: AppColors.primary, width: 2)),
       ),
     );
 
@@ -51,10 +43,7 @@ class OtpView extends StatelessWidget {
       decoration: const BoxDecoration(
         color: AppColors.neutral10,
         border: Border(
-          bottom: BorderSide(
-            color: AppColors.neutral90,
-            width: 2,
-          ),
+          bottom: BorderSide(color: AppColors.neutral90, width: 2),
         ),
       ),
     );
@@ -68,16 +57,13 @@ class OtpView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              const SizedBox(height: AppSpacing.space16),
+
+              // Back button
+              AbelyBackButton(onTap: controller.voltarParaLogin),
 
               const SizedBox(height: AppSpacing.space16),
-              
-              // Back button
-              AbelyBackButton(
-                onTap: controller.voltarParaLogin,
-              ),
-              
-              const SizedBox(height: AppSpacing.space16),
-                    
+
               Text(
                 'Verifique seu e-mail',
                 style: Theme.of(context).textTheme.headlineLarge?.copyWith(
@@ -85,35 +71,39 @@ class OtpView extends StatelessWidget {
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              
+
               const SizedBox(height: AppSpacing.space12),
-              
-              Obx(() => RichText(
-                text: TextSpan(
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
-                  children: [
-                    const TextSpan(text: 'Enviamos um código de 6 dígitos para '),
-                    TextSpan(
-                      text: controller.email.value,
-                      style: Get.textTheme.bodyMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.textPrimary,
-                      ),
+
+              Obx(
+                () => RichText(
+                  text: TextSpan(
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: AppColors.textSecondary,
                     ),
-                    const TextSpan(text: '. Verifique sua caixa de entrada'),
-                  ],
+                    children: [
+                      const TextSpan(
+                        text: 'Enviamos um código de 6 dígitos para ',
+                      ),
+                      TextSpan(
+                        text: controller.email.value,
+                        style: Get.textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.textPrimary,
+                        ),
+                      ),
+                      const TextSpan(text: '. Verifique sua caixa de entrada'),
+                    ],
+                  ),
                 ),
-              )),
-              
+              ),
+
               const SizedBox(height: AppSpacing.space24),
-              
+
               // Divisor
               AbelyDivider.simples(),
-              
+
               const SizedBox(height: AppSpacing.space32),
-              
+
               // Input de OTP
               Pinput(
                 controller: controller.otp_controller,
@@ -131,47 +121,56 @@ class OtpView extends StatelessWidget {
                 ),
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
               ),
-              
+
               const SizedBox(height: AppSpacing.space32),
-              
+
               // Botão Verificar
-              Obx(() => AbelyButton.primary(
-                texto: controller.is_loading.value ? 'Verificando...' : 'Verificar código',
-                onTap: controller.pode_verificar.value && !controller.is_loading.value 
-                    ? controller.verificarCodigo 
-                    : null,
-                icone: FluentIcons.arrow_right_24_regular,
-              )),
-              
+              Obx(
+                () => AbelyButton.primary(
+                  texto: controller.is_loading.value
+                      ? 'Verificando...'
+                      : 'Verificar código',
+                  onTap:
+                      controller.pode_verificar.value &&
+                          !controller.is_loading.value
+                      ? controller.verificarCodigo
+                      : null,
+                  icone: FluentIcons.arrow_right_24_regular,
+                ),
+              ),
+
               const SizedBox(height: AppSpacing.space16),
-              
+
               // Texto de reenvio
               Center(
-                child: Obx(() => Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      'Não recebeu o código? ',
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: AppColors.textTertiary,
-                      ),
-                    ),
-                    GestureDetector(
-                      onTap: controller.can_resend.value 
-                          ? controller.reenviarCodigo 
-                          : null,
-                      child: Text(
-                        'Reenviar',
+                child: Obx(
+                  () => Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'Não recebeu o código? ',
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: controller.can_resend.value 
-                              ? AppColors.primary 
-                              : AppColors.textTertiary,
-                          fontWeight: FontWeight.w600,
+                          color: AppColors.textTertiary,
                         ),
                       ),
-                    ),
-                  ],
-                )),
+                      GestureDetector(
+                        onTap: controller.can_resend.value
+                            ? controller.reenviarCodigo
+                            : null,
+                        child: Text(
+                          'Reenviar',
+                          style: Theme.of(context).textTheme.bodyMedium
+                              ?.copyWith(
+                                color: controller.can_resend.value
+                                    ? AppColors.primary
+                                    : AppColors.textTertiary,
+                                fontWeight: FontWeight.w600,
+                              ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
             ],
           ),

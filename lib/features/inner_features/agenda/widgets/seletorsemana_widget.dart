@@ -4,18 +4,18 @@ import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
 
 /// Seletor horizontal de dias da semana
-/// 
+///
 /// Widget específico da feature Agenda
 /// Exibe uma semana com dias selecionáveis, indicadores de eventos
 /// e navegação por setas
-class WeekSelector extends StatelessWidget {
+class SeletorSemana extends StatelessWidget {
   final List<Map<String, dynamic>> dias;
   final DateTime dia_selecionado;
   final Function(DateTime) ao_selecionar_dia;
   final VoidCallback? ao_avancar;
   final VoidCallback? ao_voltar;
 
-  const WeekSelector({
+  const SeletorSemana({
     super.key,
     required this.dias,
     required this.dia_selecionado,
@@ -30,10 +30,7 @@ class WeekSelector extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(AppRadius.none),
-        border: Border.all(
-          color: AppColors.neutral20,
-          width: 1,
-        ),
+        border: Border.all(color: AppColors.neutral20, width: 1),
       ),
       child: IntrinsicHeight(
         child: Row(
@@ -53,48 +50,45 @@ class WeekSelector extends StatelessWidget {
                 ),
               ),
             ),
-            
+
             // Divisor após seta esquerda
-            Container(
-              width: 1,
-              color: AppColors.neutral20,
-            ),
-            
+            Container(width: 1, color: AppColors.neutral20),
+
             // Lista de dias responsiva
-            ...dias.asMap().entries.map((entry) {
-              final index = entry.key;
-              final dia = entry.value;
-              final data = dia['data'] as DateTime;
-              final tem_eventos = dia['tem_eventos'] as bool? ?? false;
-              final ativo = data.day == dia_selecionado.day &&
-                  data.month == dia_selecionado.month &&
-                  data.year == dia_selecionado.year;
-              final mostrar_divisor = index < dias.length - 1;
-              
-              return [
-                Expanded(
-                  child: _DiaItem(
-                    dia_semana: dia['dia_semana'] as String,
-                    numero: dia['numero'] as int,
-                    ativo: ativo,
-                    tem_eventos: tem_eventos,
-                    ao_pressionar: () => ao_selecionar_dia(data),
-                  ),
-                ),
-                if (mostrar_divisor)
-                  Container(
-                    width: 1,
-                    color: AppColors.neutral20,
-                  ),
-              ];
-            }).expand((element) => element).toList(),
-            
+            ...dias
+                .asMap()
+                .entries
+                .map((entry) {
+                  final index = entry.key;
+                  final dia = entry.value;
+                  final data = dia['data'] as DateTime;
+                  final tem_eventos = dia['tem_eventos'] as bool? ?? false;
+                  final ativo =
+                      data.day == dia_selecionado.day &&
+                      data.month == dia_selecionado.month &&
+                      data.year == dia_selecionado.year;
+                  final mostrar_divisor = index < dias.length - 1;
+
+                  return [
+                    Expanded(
+                      child: _DiaItem(
+                        dia_semana: dia['dia_semana'] as String,
+                        numero: dia['numero'] as int,
+                        ativo: ativo,
+                        tem_eventos: tem_eventos,
+                        ao_pressionar: () => ao_selecionar_dia(data),
+                      ),
+                    ),
+                    if (mostrar_divisor)
+                      Container(width: 1, color: AppColors.neutral20),
+                  ];
+                })
+                .expand((element) => element)
+                .toList(),
+
             // Divisor antes seta direita
-            Container(
-              width: 1,
-              color: AppColors.neutral20,
-            ),
-            
+            Container(width: 1, color: AppColors.neutral20),
+
             // Botão avançar
             GestureDetector(
               onTap: ao_avancar,
@@ -119,7 +113,7 @@ class WeekSelector extends StatelessWidget {
 
 /// Item individual de dia da semana
 ///
-/// Usado internamente pelo WeekSelector
+/// Usado internamente pelo SeletorSemana
 class _DiaItem extends StatelessWidget {
   final String dia_semana;
   final int numero;
@@ -141,9 +135,7 @@ class _DiaItem extends StatelessWidget {
       onTap: ao_pressionar,
       child: Container(
         color: ativo ? AppColors.textPrimary : Colors.transparent,
-        padding: const EdgeInsets.symmetric(
-          vertical: AppSpacing.space12,
-        ),
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.space12),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -185,10 +177,7 @@ class _DiaItem extends StatelessWidget {
               )
             // Espaço vazio quando não tem eventos (sem círculo)
             else
-              const SizedBox(
-                width: 4,
-                height: 4,
-              ),
+              const SizedBox(width: 4, height: 4),
           ],
         ),
       ),

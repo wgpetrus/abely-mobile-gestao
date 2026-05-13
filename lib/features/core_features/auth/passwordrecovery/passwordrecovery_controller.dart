@@ -6,7 +6,7 @@ import 'package:abely_mobile_gestao/core/helpers/snackbar_service.dart';
 class PasswordRecoveryController extends GetxController {
   final nova_senha_controller = TextEditingController();
   final confirmar_senha_controller = TextEditingController();
-  
+
   final is_loading = false.obs;
   final pode_redefinir = false.obs;
 
@@ -19,15 +19,17 @@ class PasswordRecoveryController extends GetxController {
 
   /// Atualiza o estado do botão baseado nos campos preenchidos
   void atualizarEstadoBotao() {
-    pode_redefinir.value = 
-        nova_senha_controller.text.isNotEmpty && 
+    pode_redefinir.value =
+        nova_senha_controller.text.isNotEmpty &&
         confirmar_senha_controller.text.isNotEmpty;
   }
 
   /// Redefine a senha do usuário
   void redefinirSenha() {
-    if (nova_senha_controller.text.isEmpty || confirmar_senha_controller.text.isEmpty) return;
-    
+    if (nova_senha_controller.text.isEmpty ||
+        confirmar_senha_controller.text.isEmpty)
+      return;
+
     // TODO: implementar validação das senhas
     // TODO: implementar redefinição de senha
     SnackbarService.info('Redefinição de senha está em desenvolvimento');

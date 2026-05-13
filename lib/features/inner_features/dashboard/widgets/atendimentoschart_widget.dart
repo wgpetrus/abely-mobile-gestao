@@ -5,7 +5,7 @@ import 'package:syncfusion_flutter_charts/charts.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
 
 /// Widget de gráfico de atendimentos
-/// 
+///
 /// Usado exclusivamente no Dashboard
 class AtendimentosChart extends StatelessWidget {
   final List<Map<String, dynamic>> dados;
@@ -79,13 +79,9 @@ class AtendimentosChart extends StatelessWidget {
             ],
           ),
         ),
-        
-        Divider(
-          height: 1,
-          thickness: 1,
-          color: AppColors.neutral20,
-        ),
-        
+
+        Divider(height: 1, thickness: 1, color: AppColors.neutral20),
+
         Padding(
           padding: const EdgeInsets.all(AppSpacing.space16),
           child: SizedBox(
@@ -103,7 +99,8 @@ class AtendimentosChart extends StatelessWidget {
                 minimum: 0,
                 maximum: _getAxisMaximum(),
                 interval: 14,
-                rangePadding: ChartRangePadding.none, // Impede linhas extras automáticas
+                rangePadding:
+                    ChartRangePadding.none, // Impede linhas extras automáticas
                 majorTickLines: const MajorTickLines(width: 0),
                 minorTickLines: const MinorTickLines(width: 0),
                 majorGridLines: const MajorGridLines(
@@ -115,7 +112,6 @@ class AtendimentosChart extends StatelessWidget {
                   fontSize: 0,
                   color: Colors.transparent,
                 ),
-
               ),
               series: <CartesianSeries>[
                 ColumnSeries<Map<String, dynamic>, String>(
@@ -145,15 +141,16 @@ class AtendimentosChart extends StatelessWidget {
   // Calculo automático para tamanho do gráfico
   double _getAxisMaximum() {
     if (dados.isEmpty) return 56; // Valor padrão caso não tenha dados
-  
+
     // Encontra o maior valor na sua lista
-    final maxValor = dados.map((e) => e['valor'] as int).reduce((a, b) => a > b ? a : b);
-  
+    final maxValor = dados
+        .map((e) => e['valor'] as int)
+        .reduce((a, b) => a > b ? a : b);
+
     // Arredonda para o próximo múltiplo de 14 (mínimo de 4 intervalos/5 linhas)
     double calculado = ((maxValor / 14).ceil() * 14).toDouble();
-  
+
     // Garante pelo menos 56 para manter a estética de 5 linhas se o valor for baixo
     return calculado < 56 ? 56 : calculado;
   }
-
 }

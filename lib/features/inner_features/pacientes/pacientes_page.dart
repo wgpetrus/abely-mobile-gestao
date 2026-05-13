@@ -26,9 +26,9 @@ class PacientesPage extends StatelessWidget {
                   is_search: true,
                 ),
               ),
-              
+
               const SizedBox(width: AppSpacing.space12),
-              
+
               GestureDetector(
                 onTap: controller.abrirOrdenacao,
                 child: Container(
@@ -45,9 +45,9 @@ class PacientesPage extends StatelessWidget {
                   ),
                 ),
               ),
-              
+
               const SizedBox(width: AppSpacing.space12),
-              
+
               GestureDetector(
                 onTap: controller.abrirFiltros,
                 child: Container(
@@ -67,20 +67,25 @@ class PacientesPage extends StatelessWidget {
             ],
           ),
         ),
-        
+
         Expanded(
-          child: Obx(() => ListView.builder(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.space16),
-            itemCount: controller.pacientes.length,
-            itemBuilder: (context, index) {
-              final paciente = controller.pacientes[index];
-              return _PacienteCard(
-                paciente: paciente,
-                ao_clicar: () => controller.abrirDetalhesPaciente(paciente),
-                ao_pressionar_menu: () => controller.abrirMenuPaciente(paciente),
-              );
-            },
-          )),
+          child: Obx(
+            () => ListView.builder(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.space16,
+              ),
+              itemCount: controller.pacientes.length,
+              itemBuilder: (context, index) {
+                final paciente = controller.pacientes[index];
+                return _PacienteCard(
+                  paciente: paciente,
+                  ao_clicar: () => controller.abrirDetalhesPaciente(paciente),
+                  ao_pressionar_menu: () =>
+                      controller.abrirMenuPaciente(paciente),
+                );
+              },
+            ),
+          ),
         ),
       ],
     );
@@ -117,8 +122,8 @@ class _PacienteCard extends StatelessWidget {
   Widget build(BuildContext context) {
     // Pega primeiro convênio da lista
     final convenios = paciente['convenios'] as List<dynamic>?;
-    final convenio = convenios != null && convenios.isNotEmpty 
-        ? convenios[0].toString() 
+    final convenio = convenios != null && convenios.isNotEmpty
+        ? convenios[0].toString()
         : 'Particular';
 
     return GestureDetector(
@@ -146,15 +151,15 @@ class _PacienteCard extends StatelessWidget {
                 child: Text(
                   paciente['iniciais'] ?? '',
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        color: AppColors.white,
-                        fontWeight: FontWeight.w600,
-                      ),
+                    color: AppColors.white,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ),
-            
+
             const SizedBox(width: AppSpacing.space12),
-            
+
             // Informações
             Expanded(
               child: Column(
@@ -163,16 +168,16 @@ class _PacienteCard extends StatelessWidget {
                   Text(
                     paciente['nome'] ?? '',
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          color: AppColors.textPrimary,
-                          fontWeight: FontWeight.w600,
-                        ),
+                      color: AppColors.textPrimary,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                   const SizedBox(height: AppSpacing.space4),
                   Text(
                     paciente['email'] ?? '',
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: AppColors.textSecondary,
-                        ),
+                      color: AppColors.textSecondary,
+                    ),
                   ),
                   const SizedBox(height: AppSpacing.space8),
                   Container(
@@ -187,17 +192,17 @@ class _PacienteCard extends StatelessWidget {
                     child: Text(
                       convenio,
                       style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                            color: _getConvenioColor(convenio),
-                            fontWeight: FontWeight.w500,
-                          ),
+                        color: _getConvenioColor(convenio),
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                   ),
                 ],
               ),
             ),
-            
+
             const SizedBox(width: AppSpacing.space8),
-            
+
             // Menu de ações
             GestureDetector(
               onTap: ao_pressionar_menu,
