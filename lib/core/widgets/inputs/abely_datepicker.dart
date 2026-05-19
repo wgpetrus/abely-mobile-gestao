@@ -22,6 +22,7 @@ class AbelyDatePicker extends StatelessWidget {
   final DateTime? data_inicial;
   final DateTime? data_minima;
   final DateTime? data_maxima;
+  final Color? cor_fundo;
 
   const AbelyDatePicker({
     super.key,
@@ -31,6 +32,7 @@ class AbelyDatePicker extends StatelessWidget {
     this.data_inicial,
     this.data_minima,
     this.data_maxima,
+    this.cor_fundo,
   });
 
   @override
@@ -62,9 +64,9 @@ class AbelyDatePicker extends StatelessWidget {
     return GestureDetector(
       onTap: () => _abrirDatePicker(context),
       child: Container(
-        decoration: const BoxDecoration(
-          color: AppColors.neutral10,
-          border: Border(
+        decoration: BoxDecoration(
+          color: cor_fundo ?? AppColors.white,
+          border: const Border(
             bottom: BorderSide(color: AppColors.textTertiary, width: 1),
           ),
         ),

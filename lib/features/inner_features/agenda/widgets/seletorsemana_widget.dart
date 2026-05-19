@@ -134,7 +134,7 @@ class _DiaItem extends StatelessWidget {
     return GestureDetector(
       onTap: ao_pressionar,
       child: Container(
-        color: ativo ? AppColors.textPrimary : Colors.transparent,
+        color: ativo ? AppColors.textPrimary : AppColors.white,
         padding: const EdgeInsets.symmetric(vertical: AppSpacing.space12),
         child: Column(
           mainAxisSize: MainAxisSize.min,

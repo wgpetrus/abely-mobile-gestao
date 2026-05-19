@@ -12,6 +12,8 @@ class AtendimentosChart extends StatelessWidget {
   final int total_atendimentos;
   final String titulo;
   final VoidCallback? ao_ver_relatorio;
+  final bool mostrar_botao_relatorio;
+  final double intervalo_eixo_y;
 
   const AtendimentosChart({
     super.key,
@@ -19,6 +21,8 @@ class AtendimentosChart extends StatelessWidget {
     required this.total_atendimentos,
     required this.titulo,
     this.ao_ver_relatorio,
+    this.mostrar_botao_relatorio = true,
+    this.intervalo_eixo_y = 14.0,
   });
 
   @override
@@ -56,26 +60,27 @@ class AtendimentosChart extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AppSpacing.space12),
-              GestureDetector(
-                onTap: ao_ver_relatorio,
-                child: Row(
-                  children: [
-                    Text(
-                      'Ver relatório',
-                      style: Get.textTheme.labelLarge?.copyWith(
-                        color: AppColors.info,
-                        fontWeight: FontWeight.w600,
+              if (mostrar_botao_relatorio)
+                GestureDetector(
+                  onTap: ao_ver_relatorio,
+                  child: Row(
+                    children: [
+                      Text(
+                        'Ver relatório',
+                        style: Get.textTheme.labelLarge?.copyWith(
+                          color: AppColors.info,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: AppSpacing.space4),
-                    Icon(
-                      CarbonIcons.arrow_right,
-                      color: AppColors.info,
-                      size: 16,
-                    ),
-                  ],
+                      const SizedBox(width: AppSpacing.space4),
+                      Icon(
+                        CarbonIcons.arrow_right,
+                        color: AppColors.info,
+                        size: 16,
+                      ),
+                    ],
+                  ),
                 ),
-              ),
             ],
           ),
         ),
@@ -98,7 +103,7 @@ class AtendimentosChart extends StatelessWidget {
               primaryYAxis: NumericAxis(
                 minimum: 0,
                 maximum: _getAxisMaximum(),
-                interval: 14,
+                interval: intervalo_eixo_y,
                 rangePadding:
                     ChartRangePadding.none, // Impede linhas extras automáticas
                 majorTickLines: const MajorTickLines(width: 0),
@@ -140,17 +145,18 @@ class AtendimentosChart extends StatelessWidget {
 
   // Calculo automático para tamanho do gráfico
   double _getAxisMaximum() {
-    if (dados.isEmpty) return 56; // Valor padrão caso não tenha dados
+    if (dados.isEmpty) return intervalo_eixo_y * 4; // Valor padrão (4 intervalos/5 linhas)
 
     // Encontra o maior valor na sua lista
     final maxValor = dados
         .map((e) => e['valor'] as int)
         .reduce((a, b) => a > b ? a : b);
 
-    // Arredonda para o próximo múltiplo de 14 (mínimo de 4 intervalos/5 linhas)
-    double calculado = ((maxValor / 14).ceil() * 14).toDouble();
+    // Arredonda para o próximo múltiplo do intervalo (mínimo de 4 intervalos/5 linhas)
+    double calculado = ((maxValor / intervalo_eixo_y).ceil() * intervalo_eixo_y).toDouble();
 
-    // Garante pelo menos 56 para manter a estética de 5 linhas se o valor for baixo
-    return calculado < 56 ? 56 : calculado;
+    // Garante pelo menos 4 intervalos para manter a estética de 5 linhas se o valor for baixo
+    final minimo = intervalo_eixo_y * 4;
+    return calculado < minimo ? minimo : calculado;
   }
 }

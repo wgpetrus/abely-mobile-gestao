@@ -41,8 +41,84 @@ AbelyAppBar(
 )
 ```
 
+### Inputs (campos de entrada)
+**Localização:** `lib/core/widgets/inputs/`
+
+#### AbelyToggle
+**Arquivo:** `inputs/abely_toggle.dart`
+**Descrição:** Toggle booleano com altura e tipografia alinhadas ao `AbelyButton`
+
+**Parâmetros:**
+- `texto` (String): rótulo exibido à esquerda
+- `valor` (bool): estado atual
+- `ao_alterar` (ValueChanged<bool>?): callback de alteração
+- `cor_fundo` (Color?): cor de fundo do container (padrão branco)
+
+**Visual:**
+- Borda fina `AppColors.neutral20`
+- Texto `titleMedium`
+- Switch sem contorno preto
+
+**Uso:**
+```dart
+AbelyToggle(
+  texto: 'Enviar notificação',
+  valor: controller.enviar_notificacao.value,
+  ao_alterar: controller.alterarEnviarNotificacao,
+  cor_fundo: AppColors.white,
+)
+```
+
+#### AbelyTextArea
+**Arquivo:** `inputs/abely_textarea.dart`
+**Descrição:** Campo de texto multilinha com fundo e linha inferior padronizados
+
+**Parâmetros:**
+- `label` (String?): rótulo acima do campo
+- `placeholder` (String): texto de placeholder
+- `controller` (TextEditingController?): controlador do texto
+- `onChanged` (ValueChanged<String>?): callback de alteração
+- `cor_fundo` (Color?): cor de fundo (padrão branco)
+- `min_linhas` (int): altura mínima em linhas (padrão 4)
+- `max_linhas` (int?): limite de linhas expansíveis
+
+**Uso:**
+```dart
+AbelyTextArea(
+  label: 'Observação',
+  placeholder: 'Descreva a observação...',
+  controller: observacao_controller,
+  cor_fundo: AppColors.neutral10,
+  min_linhas: 5,
+)
+```
+
 ### Buttons (botões e ações)
 **Localização:** `lib/core/widgets/buttons/`
+
+#### AbelyFabMenu
+**Arquivo:** `buttons/abely_fabmenu.dart`
+**Descrição:** FAB circular expansível com opções configuráveis por tela
+
+**Parâmetros:**
+- `itens` (List<AbelyFabMenuItem>): ações exibidas ao expandir
+- `padding` (EdgeInsetsGeometry): espaçamento externo (padrão compensa bottom nav)
+
+**AbelyFabMenuItem:**
+- `rotulo` (String): texto do chip à esquerda do botão secundário
+- `icone` (IconData): ícone Carbon do botão secundário
+- `ao_pressionar` (VoidCallback): ação ao tocar na opção
+
+**Comportamento:**
+- Fechado: ícone `+` no FAB principal
+- Aberto: ícone `X` e lista de ações secundárias circulares com rótulo
+
+**Uso:**
+```dart
+AbelyFabMenu(
+  itens: construirAgendaFabOpcoes(context),
+)
+```
 
 #### AbelyActionButton
 **Arquivo:** `buttons/abely_actionbutton.dart`
@@ -112,6 +188,34 @@ AbelyTabSelector(
 )
 ```
 
+### Dialogs (menus e overlays)
+**Localização:** `lib/core/widgets/dialogs/`
+
+#### AtendimentoMenu
+**Arquivos:** `dialogs/atendimentomenu_widget.dart`, `dialogs/atendimentomenu_controller.dart`
+**Descrição:** Menu de três pontos por status do atendimento (GetX, sem StatefulWidget)
+
+**Parâmetros:**
+- `id_instancia` (String): identificador único por item (obrigatório em listas)
+- `tipo` (TipoAtendimentoMenu): confirmado, emAtendimento, aguardando, cancelado
+- `child` (Widget): gatilho do menu (ícone overflow)
+- Callbacks opcionais por ação: `ao_iniciar`, `ao_reagendar`, `ao_enviar_lembrete`, `ao_confirmar`, `ao_finalizar`, `ao_pausar`, `ao_cancelar`, `ao_remover_da_agenda`
+
+**Opções por tipo:**
+- Confirmado: Iniciar, Reagendar, Enviar lembrete, Cancelar
+- Em atendimento: Finalizar, Pausar, Cancelar
+- Aguardando: Confirmar, Enviar lembrete, Reagendar, Cancelar
+- Cancelado: Reagendar, Remover da agenda
+
+**Uso:**
+```dart
+AtendimentoMenu(
+  tipo: TipoAtendimentoMenu.fromStatus(status)!,
+  ao_confirmar: () => controller.confirmarAtendimento(atendimento),
+  child: Icon(CarbonIcons.overflow_menu_vertical),
+)
+```
+
 ### Outros (utilitários)
 **Localização:** `lib/core/widgets/` (raiz)
 
@@ -158,7 +262,12 @@ AbelyChip(
 // Scaffold
 import 'package:abely_mobile_gestao/core/widgets/scaffold/abely_appbar.dart';
 
+// Inputs
+import 'package:abely_mobile_gestao/core/widgets/inputs/abely_toggle.dart';
+import 'package:abely_mobile_gestao/core/widgets/inputs/abely_textarea.dart';
+
 // Buttons
+import 'package:abely_mobile_gestao/core/widgets/buttons/abely_fabmenu.dart';
 import 'package:abely_mobile_gestao/core/widgets/buttons/abely_actionbutton.dart';
 
 // Media
@@ -176,11 +285,12 @@ import 'package:abely_mobile_gestao/core/widgets/abely_chip.dart';
 | Categoria | Quantidade | Localização |
 |-----------|------------|-------------|
 | Scaffold | 1 | `lib/core/widgets/scaffold/` |
-| Buttons | 1 | `lib/core/widgets/buttons/` |
+| Buttons | 2 | `lib/core/widgets/buttons/` |
 | Media | 1 | `lib/core/widgets/media/` |
 | Navigation | 1 | `lib/core/widgets/navigation/` |
 | Outros | 1 | `lib/core/widgets/` (raiz) |
-| **TOTAL** | **5** | |
+| Inputs | 1 | `lib/core/widgets/inputs/` |
+| **TOTAL** | **8** | |
 
 **Última atualização:** Hoje
 **Status:** Em desenvolvimento ativo

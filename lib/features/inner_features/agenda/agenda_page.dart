@@ -3,9 +3,11 @@ import 'package:get/get.dart';
 import 'package:carbon_icons/carbon_icons.dart';
 import 'package:abely_mobile_gestao/app_theme.dart';
 import 'package:abely_mobile_gestao/core/widgets/abely_divider.dart';
+import 'package:abely_mobile_gestao/core/widgets/inputs/abely_dropdown.dart';
+import 'package:abely_mobile_gestao/core/widgets/buttons/abely_button.dart';
 import 'package:abely_mobile_gestao/features/inner_features/agenda/agenda_controller.dart';
 import 'package:abely_mobile_gestao/features/inner_features/agenda/widgets/seletorsemana_widget.dart';
-import 'package:abely_mobile_gestao/features/inner_features/agenda/widgets/novoagendamento_dialog.dart';
+import 'package:abely_mobile_gestao/features/inner_features/agenda/widgets/agendafiltros_widget.dart';
 import 'package:abely_mobile_gestao/core/widgets/dialogs/atendimentomenu_widget.dart';
 
 /// Tela de Agenda com seletor de semana e lista de atendimentos
@@ -42,7 +44,31 @@ class AgendaPage extends StatelessWidget {
 
             const SizedBox(height: AppSpacing.space16),
 
-            // Container com header e lista de atendimentos
+            // Dropdown de profissionais
+            Obx(
+              () => AbelyDropdown<String>(
+                valor_selecionado: controller.profissional_selecionado.value,
+                itens: controller.profissionais_disponiveis,
+                ao_selecionar: controller.mudarProfissional,
+              ),
+            ),
+
+            // Widget de filtros (sem espaçamento)
+            Container(
+              decoration: BoxDecoration(
+                color: AppColors.white,
+                borderRadius: BorderRadius.circular(AppRadius.none),
+              ),
+              child: Obx(
+                () => AgendaFiltros(
+                  contadores_status: controller.getContadoresStatus(),
+                  filtro_selecionado: controller.filtro_status_selecionado.value,
+                  ao_selecionar_filtro: controller.mudarFiltroStatus,
+                ),
+              ),
+            ),
+
+            // Container com lista de atendimentos
             Container(
               decoration: BoxDecoration(
                 color: AppColors.white,
@@ -53,34 +79,6 @@ class AgendaPage extends StatelessWidget {
                 () => Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Header com data e contador
-                    Padding(
-                      padding: const EdgeInsets.all(AppSpacing.space16),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            controller.getDataFormatada(),
-                            style: Get.textTheme.headlineSmall?.copyWith(
-                              color: AppColors.textPrimary,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          const SizedBox(height: AppSpacing.space4),
-                          Text(
-                            controller.getContadorAtendimentos(),
-                            style: Get.textTheme.bodyMedium?.copyWith(
-                              color: AppColors.textTertiary,
-                              fontWeight: FontWeight.w400,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    // Divisor
-                    AbelyDivider.simples(),
-
                     // Lista de atendimentos ou estado vazio
                     if (controller.atendimentos_do_dia.isEmpty)
                       Padding(
@@ -120,6 +118,15 @@ class AgendaPage extends StatelessWidget {
                           ],
                         );
                       }).toList(),
+
+                    // Botão Imprimir Agenda (após lista)
+                    AbelyButton.primary(
+                      texto: 'Imprimir agenda',
+                      onTap: controller.imprimirAgenda,
+                      icone: CarbonIcons.printer,
+                      alinhar_texto_esquerda: true,
+                      cor_fundo: AppColors.textPrimary,
+                    ),
                   ],
                 ),
               ),
@@ -166,33 +173,21 @@ class _AtendimentoItem extends StatelessWidget {
     }
   }
 
-  Color _getStatusBackgroundColor() {
-    switch (status.toLowerCase()) {
-      case 'confirmado':
-        return AppColors.success.withOpacity(0.1);
-      case 'em atendimento':
-        return AppColors.info.withOpacity(0.1);
-      case 'aguardando':
-        return AppColors.warning.withOpacity(0.1);
-      case 'cancelado':
-        return AppColors.error.withOpacity(0.1);
-      default:
-        return AppColors.neutral10;
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final controller = Get.find<AgendaController>();
 
     return Container(
       height: 72,
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.space16,
-        vertical: AppSpacing.space12,
-      ),
       child: Row(
         children: [
+          // Linha vertical colorida
+          Container(
+            width: 4,
+            height: 72,
+            color: _getStatusColor(),
+          ),
+          const SizedBox(width: AppSpacing.space16),
           Text(
             horario,
             style: Get.textTheme.titleMedium?.copyWith(
@@ -229,33 +224,26 @@ class _AtendimentoItem extends StatelessWidget {
             ),
           ),
           const SizedBox(width: AppSpacing.space16),
-          Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.space8,
-              vertical: AppSpacing.space4,
-            ),
-            decoration: BoxDecoration(
-              color: _getStatusBackgroundColor(),
-              borderRadius: BorderRadius.circular(AppRadius.none),
-            ),
-            child: Text(
-              status,
-              style: Get.textTheme.labelMedium?.copyWith(
-                color: _getStatusColor(),
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-          const SizedBox(width: AppSpacing.space8),
           AtendimentoMenu(
+            key: ValueKey('${horario}_$paciente_nome'),
+            id_instancia: '${horario}_$paciente_nome',
+            tipo: TipoAtendimentoMenu.fromStatus(status) ??
+                TipoAtendimentoMenu.confirmado,
             ao_iniciar: () => controller.iniciarAtendimento(atendimento),
             ao_reagendar: () => controller.reagendar(atendimento),
             ao_enviar_lembrete: () => controller.enviarLembrete(atendimento),
+            ao_confirmar: () => controller.confirmarAtendimento(atendimento),
+            ao_finalizar: () => controller.finalizarAtendimento(atendimento),
+            ao_pausar: () => controller.pausarAtendimento(atendimento),
             ao_cancelar: () => controller.cancelar(atendimento),
-            child: Icon(
-              CarbonIcons.overflow_menu_vertical,
-              color: AppColors.textTertiary,
-              size: 20,
+            ao_remover_da_agenda: () => controller.removerDaAgenda(atendimento),
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.space8),
+              child: Icon(
+                CarbonIcons.overflow_menu_vertical,
+                color: AppColors.textTertiary,
+                size: 20,
+              ),
             ),
           ),
         ],

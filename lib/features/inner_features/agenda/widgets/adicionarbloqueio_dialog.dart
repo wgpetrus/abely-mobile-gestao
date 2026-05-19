@@ -5,47 +5,48 @@ import 'package:abely_mobile_gestao/app_theme.dart';
 import 'package:abely_mobile_gestao/core/widgets/inputs/abely_textfield.dart';
 import 'package:abely_mobile_gestao/core/widgets/inputs/abely_datepicker.dart';
 import 'package:abely_mobile_gestao/core/widgets/inputs/abely_timepicker.dart';
+import 'package:abely_mobile_gestao/core/widgets/inputs/abely_dropdown.dart';
 import 'package:abely_mobile_gestao/core/widgets/abely_divider.dart';
-import 'package:abely_mobile_gestao/features/inner_features/agenda/widgets/abely_seletorstatus.dart';
 import 'package:abely_mobile_gestao/features/inner_features/agenda/agenda_controller.dart';
 
-/// Dialog completo do formulário de novo agendamento
+/// Dialog do formulário de adicionar bloqueio na agenda.
 ///
-/// Contém todos os campos necessários para criar um agendamento:
-/// - Busca de paciente
-/// - Busca de profissional
-/// - Seleção de data
-/// - Seleção de hora
-/// - Seleção de status
+/// Campos:
+/// - Profissional
+/// - Data
+/// - Início e fim
+/// - Motivo
 ///
 /// Exemplo de uso:
 /// ```dart
+/// controller.prepararFormularioBloqueio();
 /// showDialog(
 ///   context: context,
-///   barrierColor: Colors.black.withOpacity(0.4),
+///   barrierColor: AppColors.neutral100.withValues(alpha: 0.4),
 ///   barrierDismissible: true,
-///   builder: (context) => const NovoAgendamentoDialog(),
+///   builder: (context) => const AdicionarBloqueioDialog(),
 /// )
 /// ```
-class NovoAgendamentoDialog extends StatelessWidget {
-  const NovoAgendamentoDialog({super.key});
+class AdicionarBloqueioDialog extends StatelessWidget {
+  const AdicionarBloqueioDialog({super.key});
+
+  static const _cor_fundo_input = AppColors.neutral10;
 
   @override
   Widget build(BuildContext context) {
     final controller = Get.find<AgendaController>();
 
     return Dialog(
-      backgroundColor: Colors.transparent,
+      backgroundColor: AppColors.white,
       insetPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.space16),
       child: Material(
-        color: Colors.transparent,
+        color: AppColors.white,
         child: Container(
           width: double.infinity,
           decoration: const BoxDecoration(color: AppColors.white),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              // Header
               Container(
                 padding: const EdgeInsets.all(AppSpacing.space16),
                 child: Row(
@@ -55,7 +56,7 @@ class NovoAgendamentoDialog extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'AGENDAMENTO',
+                            'AGENDA',
                             style: Get.textTheme.labelMedium?.copyWith(
                               color: AppColors.textTertiary,
                               fontWeight: FontWeight.w400,
@@ -63,7 +64,7 @@ class NovoAgendamentoDialog extends StatelessWidget {
                           ),
                           const SizedBox(height: AppSpacing.space4),
                           Text(
-                            'Novo agendamento',
+                            'Adicionar bloqueio',
                             style: Get.textTheme.headlineSmall?.copyWith(
                               color: AppColors.textPrimary,
                               fontWeight: FontWeight.bold,
@@ -73,7 +74,7 @@ class NovoAgendamentoDialog extends StatelessWidget {
                       ),
                     ),
                     GestureDetector(
-                      onTap: controller.fecharDialogNovoAgendamento,
+                      onTap: controller.fecharDialogBloqueio,
                       behavior: HitTestBehavior.opaque,
                       child: Padding(
                         padding: const EdgeInsets.all(AppSpacing.space4),
@@ -87,58 +88,45 @@ class NovoAgendamentoDialog extends StatelessWidget {
                   ],
                 ),
               ),
-
               AbelyDivider.simples(),
-
-              // Formulário
               Flexible(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.all(AppSpacing.space16),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // Paciente
-                      Text(
-                        'Paciente',
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: AppColors.textSecondary,
+                      Obx(
+                        () => AbelyDropdown<String>(
+                          label: 'Profissional',
+                          cor_fundo: _cor_fundo_input,
+                          valor_selecionado:
+                              controller.profissional_bloqueio_selecionado.value,
+                          itens: controller.profissionais_disponiveis,
+                          ao_selecionar: controller.mudarProfissionalBloqueio,
                         ),
                       ),
-                      const SizedBox(height: AppSpacing.space8),
-                      AbelyTextField(
-                        placeholder: 'Buscar paciente...',
-                        controller: controller.paciente_controller,
-                        is_search: true,
-                      ),
-
                       const SizedBox(height: AppSpacing.space16),
-
-                      // Profissional
-                      Text(
-                        'Profissional',
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: AppColors.textSecondary,
+                      Obx(
+                        () => AbelyDatePicker(
+                          label: 'Data',
+                          cor_fundo: _cor_fundo_input,
+                          data_selecionada: controller.data_bloqueio.value,
+                          ao_selecionar: controller.atualizarDataBloqueio,
                         ),
                       ),
-                      const SizedBox(height: AppSpacing.space8),
-                      AbelyTextField(
-                        placeholder: 'Buscar profissional...',
-                        controller: controller.profissional_controller,
-                        is_search: true,
-                      ),
-
                       const SizedBox(height: AppSpacing.space16),
-
-                      // Data e Hora
                       Row(
                         children: [
                           Expanded(
                             child: Obx(
-                              () => AbelyDatePicker(
-                                label: 'Data',
-                                data_selecionada:
-                                    controller.data_selecionada.value,
-                                ao_selecionar: controller.atualizarData,
+                              () => AbelyTimePicker(
+                                label: 'Início',
+                                cor_fundo: _cor_fundo_input,
+                                mostrar_icone: false,
+                                hora_selecionada:
+                                    controller.hora_inicio_bloqueio.value,
+                                ao_selecionar:
+                                    controller.atualizarHoraInicioBloqueio,
                               ),
                             ),
                           ),
@@ -146,40 +134,34 @@ class NovoAgendamentoDialog extends StatelessWidget {
                           Expanded(
                             child: Obx(
                               () => AbelyTimePicker(
-                                label: 'Hora',
+                                label: 'Fim',
+                                cor_fundo: _cor_fundo_input,
+                                mostrar_icone: false,
                                 hora_selecionada:
-                                    controller.hora_selecionada.value,
-                                ao_selecionar: controller.atualizarHora,
+                                    controller.hora_fim_bloqueio.value,
+                                ao_selecionar: controller.atualizarHoraFimBloqueio,
                               ),
                             ),
                           ),
                         ],
                       ),
-
                       const SizedBox(height: AppSpacing.space16),
-
-                      // Status
-                      Obx(
-                        () => AbelySeletorStatus(
-                          label: 'Status',
-                          status_selecionado:
-                              controller.status_selecionado.value,
-                          ao_selecionar: controller.atualizarStatus,
-                        ),
+                      AbelyTextField(
+                        label: 'Motivo',
+                        cor_fundo: _cor_fundo_input,
+                        placeholder: 'Ex: Reunião, Almoço...',
+                        controller: controller.motivo_bloqueio_controller,
                       ),
                     ],
                   ),
                 ),
               ),
-
-              // Rodapé com botões
               AbelyDivider.simples(),
-
               Row(
                 children: [
                   Expanded(
                     child: GestureDetector(
-                      onTap: controller.cancelarNovoAgendamento,
+                      onTap: controller.cancelarBloqueio,
                       behavior: HitTestBehavior.opaque,
                       child: Container(
                         padding: const EdgeInsets.symmetric(
@@ -187,10 +169,11 @@ class NovoAgendamentoDialog extends StatelessWidget {
                           horizontal: AppSpacing.space16,
                         ),
                         alignment: Alignment.centerLeft,
+                        color: AppColors.textPrimary,
                         child: Text(
                           'Cancelar',
                           style: Get.textTheme.titleMedium?.copyWith(
-                            color: AppColors.textSecondary,
+                            color: AppColors.white,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -199,7 +182,7 @@ class NovoAgendamentoDialog extends StatelessWidget {
                   ),
                   Expanded(
                     child: GestureDetector(
-                      onTap: controller.criarNovoAgendamento,
+                      onTap: controller.salvarBloqueio,
                       behavior: HitTestBehavior.opaque,
                       child: Container(
                         padding: const EdgeInsets.symmetric(
@@ -209,7 +192,7 @@ class NovoAgendamentoDialog extends StatelessWidget {
                         alignment: Alignment.centerLeft,
                         color: AppColors.primary,
                         child: Text(
-                          'Criar agendamento',
+                          'Salvar',
                           style: Get.textTheme.titleMedium?.copyWith(
                             color: AppColors.white,
                             fontWeight: FontWeight.w600,

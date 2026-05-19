@@ -8,8 +8,9 @@ import 'package:abely_mobile_gestao/features/inner_features/home/widgets/home_ap
 import 'package:abely_mobile_gestao/features/inner_features/dashboard/dashboard_page.dart';
 import 'package:abely_mobile_gestao/features/inner_features/agenda/agenda_page.dart';
 import 'package:abely_mobile_gestao/features/inner_features/pacientes/pacientes_page.dart';
-import 'package:abely_mobile_gestao/features/inner_features/pacientes/pacientes_controller.dart';
-import 'package:abely_mobile_gestao/features/inner_features/agenda/widgets/novoagendamento_dialog.dart';
+import 'package:abely_mobile_gestao/core/helpers/snackbar_service.dart';
+import 'package:abely_mobile_gestao/core/widgets/buttons/abely_fabmenu.dart';
+import 'package:abely_mobile_gestao/features/inner_features/agenda/widgets/agenda_fab_opcoes.dart';
 
 class HomeView extends StatelessWidget {
   const HomeView({super.key});
@@ -78,41 +79,23 @@ class HomeView extends StatelessWidget {
   Widget? _construir_fab(BuildContext context, int indice_aba) {
     switch (indice_aba) {
       case 1:
+        return AbelyFabMenu(
+          key: const ValueKey('fab_agenda'),
+          itens: construirAgendaFabOpcoes(context),
+        );
+      case 2:
         return Padding(
           padding: const EdgeInsets.only(bottom: 72.0),
           child: FloatingActionButton(
             onPressed: () {
-              showDialog(
-                context: context,
-                barrierColor: Colors.black.withOpacity(0.4),
-                barrierDismissible: true,
-                builder: (context) => const NovoAgendamentoDialog(),
-              );
+              SnackbarService.info('Pacientes em desenvolvimento');
             },
             backgroundColor: AppColors.primary,
-            shape: const RoundedRectangleBorder(
-              borderRadius: BorderRadius.all(Radius.circular(AppRadius.none)),
-            ),
+            foregroundColor: AppColors.white,
+            elevation: 4,
+            shape: const CircleBorder(),
             child: const Icon(
               CarbonIcons.add,
-              color: AppColors.white,
-              size: AppIconSize.button,
-            ),
-          ),
-        );
-      case 2:
-        final pacientes_controller = Get.find<PacientesController>();
-        return Padding(
-          padding: const EdgeInsets.only(bottom: 72.0),
-          child: FloatingActionButton(
-            onPressed: pacientes_controller.adicionarPaciente,
-            backgroundColor: AppColors.primary,
-            shape: const RoundedRectangleBorder(
-              borderRadius: BorderRadius.all(Radius.circular(AppRadius.none)),
-            ),
-            child: const Icon(
-              CarbonIcons.add,
-              color: AppColors.white,
               size: AppIconSize.button,
             ),
           ),

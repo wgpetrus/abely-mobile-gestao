@@ -27,6 +27,7 @@ class AbelyButton extends StatelessWidget {
     required VoidCallback? onTap,
     IconData? icone,
     bool alinhar_texto_esquerda = false,
+    Color? cor_fundo,
   }) {
     return AbelyButton(
       texto: texto,
@@ -34,7 +35,7 @@ class AbelyButton extends StatelessWidget {
       icone: icone != null
           ? Icon(icone, color: AppColors.white, size: AppIconSize.input)
           : null,
-      backgroundColor: AppColors.primary,
+      backgroundColor: cor_fundo ?? AppColors.primary,
       textColor: AppColors.white,
       alinhar_texto_esquerda: alinhar_texto_esquerda,
     );
@@ -80,7 +81,7 @@ class AbelyButton extends StatelessWidget {
         ),
         child: Row(
           mainAxisAlignment: alinhar_texto_esquerda 
-              ? MainAxisAlignment.start 
+              ? MainAxisAlignment.spaceBetween 
               : MainAxisAlignment.spaceBetween,
           children: [
             Text(
@@ -105,7 +106,7 @@ class AbelyButton extends StatelessWidget {
                       )
                     : icone!,
               )
-            else
+            else if (!alinhar_texto_esquerda)
               const SizedBox.shrink(),
           ],
         ),

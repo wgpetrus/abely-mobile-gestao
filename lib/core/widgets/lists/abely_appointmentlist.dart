@@ -31,7 +31,11 @@ class AbelyAppointmentList extends StatelessWidget {
   final Function(Map<String, dynamic>)? ao_iniciar;
   final Function(Map<String, dynamic>)? ao_reagendar;
   final Function(Map<String, dynamic>)? ao_enviar_lembrete;
+  final Function(Map<String, dynamic>)? ao_confirmar;
+  final Function(Map<String, dynamic>)? ao_finalizar;
+  final Function(Map<String, dynamic>)? ao_pausar;
   final Function(Map<String, dynamic>)? ao_cancelar;
+  final Function(Map<String, dynamic>)? ao_remover_da_agenda;
 
   const AbelyAppointmentList({
     super.key,
@@ -43,7 +47,11 @@ class AbelyAppointmentList extends StatelessWidget {
     this.ao_iniciar,
     this.ao_reagendar,
     this.ao_enviar_lembrete,
+    this.ao_confirmar,
+    this.ao_finalizar,
+    this.ao_pausar,
     this.ao_cancelar,
+    this.ao_remover_da_agenda,
   });
 
   @override
@@ -126,7 +134,11 @@ class AbelyAppointmentList extends StatelessWidget {
                 ao_iniciar: ao_iniciar,
                 ao_reagendar: ao_reagendar,
                 ao_enviar_lembrete: ao_enviar_lembrete,
+                ao_confirmar: ao_confirmar,
+                ao_finalizar: ao_finalizar,
+                ao_pausar: ao_pausar,
                 ao_cancelar: ao_cancelar,
+                ao_remover_da_agenda: ao_remover_da_agenda,
               ),
               if (mostrar_divisor)
                 Divider(height: 1, thickness: 1, color: AppColors.neutral20),
@@ -151,7 +163,11 @@ class _AbelyAppointmentItem extends StatelessWidget {
   final Function(Map<String, dynamic>)? ao_iniciar;
   final Function(Map<String, dynamic>)? ao_reagendar;
   final Function(Map<String, dynamic>)? ao_enviar_lembrete;
+  final Function(Map<String, dynamic>)? ao_confirmar;
+  final Function(Map<String, dynamic>)? ao_finalizar;
+  final Function(Map<String, dynamic>)? ao_pausar;
   final Function(Map<String, dynamic>)? ao_cancelar;
+  final Function(Map<String, dynamic>)? ao_remover_da_agenda;
 
   const _AbelyAppointmentItem({
     required this.horario,
@@ -163,7 +179,11 @@ class _AbelyAppointmentItem extends StatelessWidget {
     this.ao_iniciar,
     this.ao_reagendar,
     this.ao_enviar_lembrete,
+    this.ao_confirmar,
+    this.ao_finalizar,
+    this.ao_pausar,
     this.ao_cancelar,
+    this.ao_remover_da_agenda,
   });
 
   Color _getStatusColor() {
@@ -260,16 +280,33 @@ class _AbelyAppointmentItem extends StatelessWidget {
             ),
           ),
           const SizedBox(width: AppSpacing.space8),
-          // Só exibe menu se pelo menos uma ação foi fornecida
-          if (ao_iniciar != null ||
-              ao_reagendar != null ||
-              ao_enviar_lembrete != null ||
-              ao_cancelar != null)
-            AtendimentoMenu(
-              ao_iniciar: () => ao_iniciar?.call(atendimento),
-              ao_reagendar: () => ao_reagendar?.call(atendimento),
-              ao_enviar_lembrete: () => ao_enviar_lembrete?.call(atendimento),
-              ao_cancelar: () => ao_cancelar?.call(atendimento),
+          AtendimentoMenu(
+              key: ValueKey('${horario}_${paciente_nome}_menu'),
+              id_instancia: '${horario}_${paciente_nome}_menu',
+              tipo: TipoAtendimentoMenu.fromStatus(status) ??
+                  TipoAtendimentoMenu.confirmado,
+              ao_iniciar: ao_iniciar != null
+                  ? () => ao_iniciar!.call(atendimento)
+                  : null,
+              ao_reagendar: ao_reagendar != null
+                  ? () => ao_reagendar!.call(atendimento)
+                  : null,
+              ao_enviar_lembrete: ao_enviar_lembrete != null
+                  ? () => ao_enviar_lembrete!.call(atendimento)
+                  : null,
+              ao_confirmar: ao_confirmar != null
+                  ? () => ao_confirmar!.call(atendimento)
+                  : null,
+              ao_finalizar: ao_finalizar != null
+                  ? () => ao_finalizar!.call(atendimento)
+                  : null,
+              ao_pausar:
+                  ao_pausar != null ? () => ao_pausar!.call(atendimento) : null,
+              ao_cancelar:
+                  ao_cancelar != null ? () => ao_cancelar!.call(atendimento) : null,
+              ao_remover_da_agenda: ao_remover_da_agenda != null
+                  ? () => ao_remover_da_agenda!.call(atendimento)
+                  : null,
               child: Icon(
                 CarbonIcons.overflow_menu_vertical,
                 color: AppColors.textTertiary,

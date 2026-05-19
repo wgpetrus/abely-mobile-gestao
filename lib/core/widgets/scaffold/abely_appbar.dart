@@ -5,7 +5,7 @@ import 'package:abely_mobile_gestao/core/widgets/abely_logo.dart';
 import 'package:abely_mobile_gestao/core/widgets/abely_divider.dart';
 import 'package:carbon_icons/carbon_icons.dart';
 
-/// AppBar padrão do Abely com logo alinhada à esquerda
+/// AppBar padrão do Abely com logo à esquerda ou título centralizado
 ///
 /// REGRA DE USO:
 /// - Telas DENTRO do app (após login): usar esta AppBar COM botão voltar integrado
@@ -37,47 +37,9 @@ class AbelyAppBar extends StatelessWidget implements PreferredSizeWidget {
           Container(
             color: fundo_escuro ? AppColors.textPrimary : AppColors.white,
             padding: const EdgeInsets.all(AppSpacing.space16),
-            child: Row(
-              children: [
-                // Botão voltar (para telas dentro do app)
-                if (mostrar_voltar)
-                  GestureDetector(
-                    onTap: ao_voltar ?? () => Get.back(),
-                    child: Padding(
-                      padding: const EdgeInsets.only(right: AppSpacing.space12),
-                      child: Icon(
-                        CarbonIcons.arrow_left,
-                        color: fundo_escuro
-                            ? AppColors.white
-                            : AppColors.textPrimary,
-                        size: AppIconSize.button,
-                      ),
-                    ),
-                  ),
-
-                // Logo ou título
-                if (titulo != null)
-                  Text(
-                    titulo!,
-                    style: Get.textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: fundo_escuro
-                          ? AppColors.white
-                          : AppColors.textPrimary,
-                    ),
-                  )
-                else
-                  fundo_escuro
-                      ? AbelyLogo.dark()
-                      : AbelyLogo.light(),
-
-                const Spacer(),
-
-                // Ações à direita
-                if (acoes != null && acoes!.isNotEmpty)
-                  Row(mainAxisSize: MainAxisSize.min, children: acoes!),
-              ],
-            ),
+            child: titulo != null
+                ? _construirComTitulo()
+                : _construirComLogo(),
           ),
 
           if (mostrar_divisor)
@@ -90,6 +52,77 @@ class AbelyAppBar extends StatelessWidget implements PreferredSizeWidget {
         ],
       ),
     );
+  }
+
+  Widget _construirComLogo() {
+    return Row(
+      children: [
+        fundo_escuro ? AbelyLogo.dark() : AbelyLogo.light(),
+        const Spacer(),
+        if (acoes != null && acoes!.isNotEmpty)
+          Row(mainAxisSize: MainAxisSize.min, children: acoes!),
+      ],
+    );
+  }
+
+  Widget _construirComTitulo() {
+    return Stack(
+      alignment: Alignment.center,
+      children: [
+        Row(
+          children: [
+            if (mostrar_voltar) _construirBotaoVoltar(),
+            const Spacer(),
+            if (acoes != null && acoes!.isNotEmpty)
+              Row(mainAxisSize: MainAxisSize.min, children: acoes!),
+          ],
+        ),
+        Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: _paddingHorizontalTitulo(),
+          ),
+          child: Text(
+            titulo!,
+            textAlign: TextAlign.center,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: Get.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.w600,
+              color: fundo_escuro ? AppColors.white : AppColors.textPrimary,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _construirBotaoVoltar() {
+    return GestureDetector(
+      onTap: ao_voltar ?? () => Get.back(),
+      behavior: HitTestBehavior.opaque,
+      child: Padding(
+        padding: const EdgeInsets.only(right: AppSpacing.space12),
+        child: Icon(
+          CarbonIcons.arrow_left,
+          color: fundo_escuro ? AppColors.white : AppColors.textPrimary,
+          size: AppIconSize.button,
+        ),
+      ),
+    );
+  }
+
+  double _paddingHorizontalTitulo() {
+    var padding = AppSpacing.space16;
+
+    if (mostrar_voltar) {
+      padding += AppIconSize.button + AppSpacing.space12;
+    }
+
+    if (acoes != null && acoes!.isNotEmpty) {
+      padding += AppIconSize.button + AppSpacing.space12;
+    }
+
+    return padding;
   }
 
   @override

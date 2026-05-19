@@ -19,6 +19,8 @@ class AbelyTimePicker extends StatelessWidget {
   final TimeOfDay? hora_selecionada;
   final ValueChanged<TimeOfDay>? ao_selecionar;
   final TimeOfDay? hora_inicial;
+  final Color? cor_fundo;
+  final bool mostrar_icone;
 
   const AbelyTimePicker({
     super.key,
@@ -26,6 +28,8 @@ class AbelyTimePicker extends StatelessWidget {
     this.hora_selecionada,
     this.ao_selecionar,
     this.hora_inicial,
+    this.cor_fundo,
+    this.mostrar_icone = true,
   });
 
   @override
@@ -57,9 +61,9 @@ class AbelyTimePicker extends StatelessWidget {
     return GestureDetector(
       onTap: () => _abrirTimePicker(context),
       child: Container(
-        decoration: const BoxDecoration(
-          color: AppColors.neutral10,
-          border: Border(
+        decoration: BoxDecoration(
+          color: cor_fundo ?? AppColors.white,
+          border: const Border(
             bottom: BorderSide(color: AppColors.textTertiary, width: 1),
           ),
         ),
@@ -81,16 +85,17 @@ class AbelyTimePicker extends StatelessWidget {
                 ),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.only(right: AppSpacing.space12),
-              child: Icon(
-                CarbonIcons.time,
-                color: hora_formatada.isEmpty
-                    ? AppColors.textTertiary
-                    : AppColors.textPrimary,
-                size: AppIconSize.input,
+            if (mostrar_icone)
+              Padding(
+                padding: const EdgeInsets.only(right: AppSpacing.space12),
+                child: Icon(
+                  CarbonIcons.time,
+                  color: hora_formatada.isEmpty
+                      ? AppColors.textTertiary
+                      : AppColors.textPrimary,
+                  size: AppIconSize.input,
+                ),
               ),
-            ),
           ],
         ),
       ),

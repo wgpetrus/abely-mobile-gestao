@@ -13,6 +13,7 @@ class AbelyTextField extends StatefulWidget {
   final ValueChanged<String>? onChanged;
   final bool is_password;
   final bool is_search;
+  final Color? cor_fundo;
 
   const AbelyTextField({
     super.key,
@@ -23,6 +24,7 @@ class AbelyTextField extends StatefulWidget {
     this.onChanged,
     this.is_password = false,
     this.is_search = false,
+    this.cor_fundo,
   });
 
   @override
@@ -61,9 +63,9 @@ class _AbelyTextFieldState extends State<AbelyTextField> {
 
   Widget _buildTextField() {
     return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.neutral10,
-        border: Border(
+      decoration: BoxDecoration(
+        color: widget.cor_fundo ?? AppColors.white,
+        border: const Border(
           bottom: BorderSide(color: AppColors.textTertiary, width: 1),
         ),
       ),

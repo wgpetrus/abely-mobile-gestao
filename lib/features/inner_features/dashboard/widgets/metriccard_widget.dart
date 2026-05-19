@@ -42,7 +42,7 @@ class MetricCard extends StatelessWidget {
             valor,
             style: Get.textTheme.displaySmall?.copyWith(
               color: AppColors.textPrimary,
-              fontWeight: FontWeight.w600,
+              fontWeight: FontWeight.w500,
             ),
           ),
           const SizedBox(height: AppSpacing.space24),
